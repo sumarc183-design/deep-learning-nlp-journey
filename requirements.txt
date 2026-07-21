@@ -6,6 +6,8 @@ matplotlib
 jupyter
 transformers
 datasets
+accelerate
+sentencepiece
 sentence-transformers
 faiss-cpu
 

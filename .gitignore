@@ -27,6 +27,7 @@ checkpoints/
 runs/
 wandb/
 mlruns/
+resultats_finetuning/
 
 # Datasets (souvent trop volumineux pour git)
 data/raw/
