@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Deep Learning
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.onnx
+checkpoints/
+runs/
+wandb/
+mlruns/
+
+# Datasets (souvent trop volumineux pour git)
+data/raw/
+data/*.csv
+phase2_nlp_classique/data/*
+!phase2_nlp_classique/data/.gitkeep
+phase3_transformers/models/*
+!phase3_transformers/models/.gitkeep
+phase4_rag/corpus/*
+!phase4_rag/corpus/.gitkeep
+*.zip
+*.tar.gz
+
+# Environnement / secrets
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
