@@ -5,26 +5,26 @@ jusqu'aux briques les plus demandées sur le marché (Transformers, fine-tuning,
 
 ## Roadmap
 
-### ✅ Phase 1 — Fondamentaux (en cours)
+### ✅ Phase 1 — Fondamentaux
 - [x] Réseau de neurones from scratch en NumPy (`phase1_fondamentaux/01_reseau_from_scratch_numpy.py`)
 - [x] Le même réseau en PyTorch (`phase1_fondamentaux/02_reseau_pytorch.py`)
 - [ ] Exercice : adapter le réseau NumPy à un autre problème (ex: AND, OR)
 - [ ] Exercice : ajouter une couche cachée supplémentaire
 
-### ⬜ Phase 2 — NLP classique
-- [ ] Embeddings (Word2Vec / GloVe) — comprendre comment le texte devient des vecteurs
-- [ ] RNN / LSTM pour classification de texte sur un petit dataset
-- [ ] Comparer avec un modèle "bag of words" + régression logistique (baseline simple)
+### ✅ Phase 2 — NLP classique
+- [x] Baseline "bag of words" + régression logistique (`phase2_nlp_classique/src/01_bag_of_words_baseline.py`)
+- [x] Embeddings — comprendre comment le texte devient des vecteurs de sens (`phase2_nlp_classique/src/02_embeddings_explained.py`)
+- [x] LSTM pour classification de texte (`phase2_nlp_classique/src/03_lstm_classification.py`)
 
-### ⬜ Phase 3 — Transformers & fine-tuning
-- [ ] Comprendre le mécanisme d'attention (schéma + petit calcul à la main)
-- [ ] Fine-tuner un modèle Hugging Face (DistilBERT ou CamemBERT) sur une tâche de classification
+### ✅ Phase 3 — Transformers & fine-tuning
+- [x] Comprendre le mécanisme d'attention (`phase3_transformers/src/01_attention_from_scratch.py`)
+- [x] Fine-tuner CamemBERT sur une tâche de classification (`phase3_transformers/src/02_fine_tuning_camembert.py`)
 - [ ] Évaluer et comparer avec la baseline de la Phase 2
 
-### ⬜ Phase 4 — RAG (Retrieval-Augmented Generation)
-- [ ] Indexer un corpus avec FAISS ou Chroma
-- [ ] Construire un pipeline recherche + génération
-- [ ] Interface simple pour interroger le corpus
+### ✅ Phase 4 — RAG (Retrieval-Augmented Generation)
+- [x] Indexer un corpus avec FAISS (`phase4_rag/src/01_indexation_faiss.py`)
+- [x] Construire un pipeline recherche + génération (`phase4_rag/src/02_rag_pipeline.py`)
+- [ ] Interface simple pour interroger le corpus (ex: Streamlit/Gradio)
 
 ## Stack
 - Python 3, PyTorch, Hugging Face (transformers, datasets), FAISS/Chroma
