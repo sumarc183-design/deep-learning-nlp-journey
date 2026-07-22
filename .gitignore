@@ -28,6 +28,7 @@ runs/
 wandb/
 mlruns/
 resultats_finetuning/
+resultats_finetuning_allocine/
 
 # Datasets (souvent trop volumineux pour git)
 data/raw/

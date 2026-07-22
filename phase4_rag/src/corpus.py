@@ -1,47 +1,59 @@
 """
-Corpus de connaissances pour la démo RAG.
+Corpus de connaissances pour les demos RAG.
 
-On utilise ici des petits paragraphes sur des concepts de deep learning
-(un clin d'œil aux phases précédentes du projet) plutôt qu'un vrai corpus
-d'entreprise, pour rester cohérent avec le reste du projet et pouvoir
-tester facilement avec des questions dont on connaît déjà la réponse.
-
-Dans un vrai projet RAG, ce corpus serait remplacé par : de la documentation
-interne, des tickets support, des contrats, des articles de blog, etc.
+Le corpus contient des paragraphes courts sur les notions vues dans le
+projet, plus quelques notes issues des exercices realises.
 """
 
 DOCUMENTS = [
     "La backpropagation est l'algorithme qui permet de calculer les gradients "
-    "de la fonction de coût par rapport à chaque poids du réseau, en appliquant "
-    "la règle de dérivation en chaîne de la sortie vers l'entrée, couche par couche.",
+    "de la fonction de cout par rapport a chaque poids du reseau, en appliquant "
+    "la regle de derivation en chaine de la sortie vers l'entree, couche par couche.",
 
-    "Un embedding est une représentation vectorielle d'un mot ou d'un token, "
-    "apprise de telle sorte que des éléments au sens proche aient des vecteurs "
-    "proches dans l'espace vectoriel, mesurée par la similarité cosinus.",
+    "Un embedding est une representation vectorielle d'un mot ou d'un token, "
+    "apprise de telle sorte que des elements au sens proche aient des vecteurs "
+    "proches dans l'espace vectoriel, mesuree par la similarite cosinus.",
 
-    "Le mécanisme d'attention calcule, pour chaque mot d'une phrase, un score "
-    "de pertinence par rapport à tous les autres mots via la formule "
-    "softmax(QK^T / racine(d)) V, où Q, K et V sont des projections apprises.",
+    "Le mecanisme d'attention calcule, pour chaque mot d'une phrase, un score "
+    "de pertinence par rapport a tous les autres mots via la formule "
+    "softmax(QK^T / racine(d)) V, ou Q, K et V sont des projections apprises.",
 
-    "Un LSTM (Long Short-Term Memory) est un réseau de neurones récurrent qui "
-    "traite une séquence mot par mot en maintenant un état caché, ce qui lui "
-    "permet de capturer l'ordre des mots, contrairement à un simple bag-of-words.",
+    "Un LSTM (Long Short-Term Memory) est un reseau de neurones recurrent qui "
+    "traite une sequence mot par mot en maintenant un etat cache, ce qui lui "
+    "permet de capturer l'ordre des mots, contrairement a un simple bag-of-words.",
 
-    "Le fine-tuning consiste à repartir d'un modèle déjà pré-entraîné sur un "
-    "immense corpus, puis à l'adapter à une tâche spécifique avec peu de "
-    "données et un taux d'apprentissage faible, pour éviter d'oublier ce qu'il sait déjà.",
+    "Le fine-tuning consiste a repartir d'un modele deja pre-entraine sur un "
+    "immense corpus, puis a l'adapter a une tache specifique avec peu de "
+    "donnees et un taux d'apprentissage faible, pour eviter d'oublier ce qu'il sait deja.",
 
-    "Le RAG (Retrieval-Augmented Generation) combine un système de recherche "
-    "d'information (retrieval) avec un modèle de génération de texte (un LLM), "
-    "afin que les réponses générées s'appuient sur des documents réels plutôt "
-    "que sur la seule mémoire du modèle.",
+    "Le RAG (Retrieval-Augmented Generation) combine un systeme de recherche "
+    "d'information, appele retrieval, avec un modele de generation de texte, "
+    "afin que les reponses generees s'appuient sur des documents reels plutot "
+    "que sur la seule memoire du modele.",
 
-    "Le sur-apprentissage (overfitting) se produit quand un modèle mémorise "
-    "les données d'entraînement plutôt que d'apprendre des motifs généralisables, "
-    "ce qui se traduit par de bonnes performances à l'entraînement mais de "
-    "mauvaises performances sur des données jamais vues.",
+    "Le sur-apprentissage, ou overfitting, se produit quand un modele memorise "
+    "les donnees d'entrainement plutot que d'apprendre des motifs generalisables, "
+    "ce qui se traduit par de bonnes performances a l'entrainement mais de "
+    "mauvaises performances sur des donnees jamais vues.",
 
     "Un token n'est pas toujours un mot entier : les tokenizers modernes comme "
-    "SentencePiece ou BPE découpent le texte en sous-mots, ce qui permet de "
-    "gérer des mots rares ou inconnus en les décomposant en morceaux connus.",
+    "SentencePiece ou BPE decoupent le texte en sous-mots, ce qui permet de "
+    "gerer des mots rares ou inconnus en les decomposant en morceaux connus.",
+
+    "Dans la phase 1 du projet, les portes logiques AND, OR et XOR servent a "
+    "comprendre la capacite d'un reseau de neurones. AND et OR sont faciles, "
+    "mais XOR montre pourquoi une couche cachee et une non-linearite sont utiles.",
+
+    "Dans la phase 2 du projet, la baseline Bag of Words sur Allocine montre "
+    "qu'un modele simple peut etre tres performant avec assez de donnees. Avec "
+    "5000 avis d'entrainement, la regression logistique atteint environ 89% "
+    "d'accuracy sur un echantillon de test.",
+
+    "Dans la phase 3 du projet, CamemBERT est compare a Bag of Words sur "
+    "Allocine. Avec peu d'exemples et une seule epoch, le Transformer peut faire "
+    "moins bien que la baseline, car sa tete de classification doit encore apprendre.",
+
+    "Dans la phase 4 du projet, le mini chatbot RAG local utilise FAISS pour "
+    "retrouver les documents pertinents, construit un prompt avec le contexte, "
+    "puis produit une reponse extractive sans cle API.",
 ]

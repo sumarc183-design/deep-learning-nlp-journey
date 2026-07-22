@@ -1,17 +1,36 @@
 # Phase 1 - Fondamentaux
 
-Objectif : comprendre les bases d'un reseau de neurones avant d'utiliser des architectures plus avancees.
+Objectif : comprendre les bases d'un reseau de neurones avant d'utiliser
+des architectures plus avancees.
 
-Dans cette phase, tu travailles :
-- les tenseurs et matrices avec NumPy ;
-- la propagation avant ;
-- la fonction de perte ;
-- la retropropagation ;
-- la meme logique avec PyTorch.
+## Ce que tu apprends
 
-## Fichiers
+- representer des donnees avec des matrices ;
+- faire une propagation avant ;
+- mesurer l'erreur avec une loss ;
+- calculer les gradients par retropropagation ;
+- mettre a jour les poids avec la descente de gradient ;
+- comparer une implementation manuelle NumPy avec PyTorch.
 
-- `01_reseau_from_scratch_numpy.py` : reseau de neurones implemente a la main avec NumPy.
-- `02_reseau_pytorch.py` : version PyTorch du meme type de modele.
-- `exercices/` : variantes personnelles pour t'entrainer.
+## Fichiers principaux
 
+- `01_reseau_from_scratch_numpy.py` : reseau de neurones implemente a la main.
+- `02_reseau_pytorch.py` : meme logique avec PyTorch et autograd.
+- `exercices/` : exercices AND / OR / XOR, deux couches cachees, PyTorch.
+
+## Commandes utiles
+
+```bash
+python phase1_fondamentaux/01_reseau_from_scratch_numpy.py
+python phase1_fondamentaux/02_reseau_pytorch.py
+python phase1_fondamentaux/exercices/01_portes_logiques_numpy.py
+python phase1_fondamentaux/exercices/02_deux_couches_cachees_numpy.py
+python phase1_fondamentaux/exercices/03_deux_couches_cachees_pytorch.py
+```
+
+## A retenir
+
+- XOR montre pourquoi une couche cachee est utile.
+- Le nombre de neurones controle la capacite du modele.
+- Le learning rate controle la taille des pas d'apprentissage.
+- PyTorch remplace le backward manuel par `loss.backward()`.
