@@ -94,7 +94,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-train", type=int, default=100)
     parser.add_argument("--max-test", type=int, default=50)
-    parser.add_argument("--epochs", type=int, default=1)
+    # 1 epoch laisse la tete de classification (neuve) bloquee sous le hasard,
+    # meme bug que dans phase3_transformers/src/02_fine_tuning_camembert.py
+    parser.add_argument("--epochs", type=int, default=5)
     parser.add_argument(
         "--skip-camembert",
         action="store_true",
