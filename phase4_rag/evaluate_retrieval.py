@@ -74,11 +74,55 @@ def evaluate(k: int = 3) -> dict:
     return {"summary": summary, "details": details}
 
 
+def save_metrics_figure(summary: dict, output_path: Path) -> None:
+    """Sauvegarde un graphique construit avec les metriques calculees."""
+    import matplotlib.pyplot as plt
+
+    k = summary["k"]
+    labels = [f"Precision@{k}", f"Recall@{k}", "MRR"]
+    values = [
+        summary[f"mean_precision_at_{k}"],
+        summary[f"mean_recall_at_{k}"],
+        summary["mrr"],
+    ]
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fig, ax = plt.subplots(figsize=(8.5, 4.8))
+    bars = ax.barh(labels, values, color="#2563EB", edgecolor="#1E3A8A")
+    ax.set_xlim(0, 1.08)
+    ax.set_xlabel("Score")
+    ax.grid(axis="x", color="#E5E7EB", linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.bar_label(bars, labels=[f"{value:.3f}" for value in values], padding=5)
+    fig.tight_layout(rect=(0, 0, 1, 0.84))
+    left = ax.get_position().x0
+    fig.suptitle(
+        "Metriques de retrieval RAG offline",
+        x=left,
+        y=0.97,
+        ha="left",
+        fontsize=16,
+        weight="bold",
+    )
+    fig.text(
+        left,
+        0.89,
+        f"{summary['question_count']} questions annotees, top-k = {k}",
+        color="#4B5563",
+        fontsize=10,
+    )
+    fig.savefig(output_path, dpi=160, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print(f"Figure enregistree dans : {output_path}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--top-k", type=int, default=3)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH)
     parser.add_argument("--no-write", action="store_true")
+    parser.add_argument("--save-figure", type=Path)
     args = parser.parse_args()
 
     evaluation = evaluate(k=args.top_k)
@@ -87,6 +131,9 @@ def main() -> None:
     print(f"Precision@{args.top_k} moyenne : {summary[f'mean_precision_at_{args.top_k}']:.3f}")
     print(f"Recall@{args.top_k} moyenne : {summary[f'mean_recall_at_{args.top_k}']:.3f}")
     print(f"MRR : {summary['mrr']:.3f}")
+
+    if args.save_figure:
+        save_metrics_figure(summary, args.save_figure)
 
     if not args.no_write:
         args.output.parent.mkdir(parents=True, exist_ok=True)

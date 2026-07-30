@@ -32,10 +32,10 @@ une baseline plus simple.
 
 ## Commandes de demonstration
 
-```powershell
+```bash
 pytest -q
-python phase4_rag\exercices\03_mini_chatbot_rag_local.py --question "Qu'est-ce que le RAG ?"
-python phase4_rag\evaluate_retrieval.py --no-write
+python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Qu'est-ce que le RAG ?"
+python phase4_rag/evaluate_retrieval.py --no-write
 ```
 
 Le catalogue complet se trouve dans [commands.md](commands.md).

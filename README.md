@@ -12,10 +12,13 @@ Transformers, fine-tuning et RAG.
 
 ## Demonstration rapide
 
-```powershell
+Ces commandes fonctionnent dans PowerShell, Bash et zsh depuis la racine du
+depot :
+
+```bash
 pytest -q
-python phase4_rag\exercices\03_mini_chatbot_rag_local.py --question "Qu'est-ce que le RAG ?"
-python phase4_rag\evaluate_retrieval.py --no-write
+python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Qu'est-ce que le RAG ?"
+python phase4_rag/evaluate_retrieval.py --no-write
 ```
 
 Ces trois commandes verifient le projet, interrogent le mini RAG sans cle API
@@ -106,15 +109,15 @@ pytest -q
 
 Pour tester uniquement le RAG sans clé API :
 
-```powershell
-pytest -q tests\test_rag_offline.py -vv
-python phase4_rag\exercices\01_rag_sans_cle_api.py
+```bash
+pytest -q tests/test_rag_offline.py -vv
+python phase4_rag/exercices/01_rag_sans_cle_api.py
 ```
 
 Pour vérifier que les cinq principaux scripts offline s'exécutent entièrement :
 
-```powershell
-pytest -q tests\test_commands.py -vv
+```bash
+pytest -q tests/test_commands.py -vv
 ```
 
 Ces smoke tests lancent chaque script dans un nouveau processus et contrôlent
@@ -128,20 +131,24 @@ propres exercices et son README.
 
 Pour le rapport de synthese :
 
+```powershell
+Get-Content reports\synthese_deep_learning_nlp.md
+```
+
 ```bash
-type reports\synthese_deep_learning_nlp.md
+cat reports/synthese_deep_learning_nlp.md
 ```
 
 Pour le mini chatbot RAG local :
 
 ```bash
-python phase4_rag\exercices\03_mini_chatbot_rag_local.py
+python phase4_rag/exercices/03_mini_chatbot_rag_local.py
 ```
 
 Pour reproduire l'evaluation du retrieval sur les 12 questions annotees :
 
-```powershell
-python phase4_rag\evaluate_retrieval.py
+```bash
+python phase4_rag/evaluate_retrieval.py
 ```
 
 | Metrique RAG offline | Valeur |
@@ -155,3 +162,18 @@ resultats, ce qui explique la Precision@3 de 0.333. Toutes les sources sont
 retrouvees dans le top 3 et 11 questions sur 12 placent la bonne source au
 premier rang. Les resultats detailles sont publies dans
 `reports/rag_retrieval_metrics.json`.
+
+## Resultats visuels
+
+Les figures ci-dessous sont generees directement par les scripts du projet.
+
+![Courbe de loss du reseau XOR](reports/figures/xor_loss_curve.png)
+
+![Metriques de retrieval RAG offline](reports/figures/rag_retrieval_metrics.png)
+
+Pour les regenerer :
+
+```bash
+python phase1_fondamentaux/01_reseau_from_scratch_numpy.py --save-figure reports/figures/xor_loss_curve.png
+python phase4_rag/evaluate_retrieval.py --no-write --save-figure reports/figures/rag_retrieval_metrics.png
+```

@@ -14,6 +14,9 @@ qui NÉCESSITE une couche cachée (un modèle linéaire seul ne peut pas
 résoudre XOR, c'est un excellent exemple pédagogique).
 """
 
+import argparse
+from pathlib import Path
+
 import numpy as np
 
 np.random.seed(42)
@@ -140,12 +143,14 @@ learning_rate = 1.0
 n_epochs = 5000
 
 print("\n--- Début de l'entraînement ---")
+loss_history = []
 for epoch in range(n_epochs):
     # 1. Forward pass : on calcule la prédiction actuelle
     y_pred, cache = forward(X, W1, b1, W2, b2)
 
     # 2. On calcule la loss (juste pour l'affichage/suivi)
     loss = binary_cross_entropy(y, y_pred)
+    loss_history.append(loss)
 
     # 3. Backward pass : on calcule les gradients
     grads = backward(X, y, cache, W2)
@@ -171,3 +176,45 @@ print("\n--- Résultats finaux ---")
 for i in range(len(X)):
     print(f"Entrée {X[i]} -> Prédit : {y_pred_final[i][0]:.4f} "
           f"(arrondi: {round(y_pred_final[i][0])}) | Vrai : {y[i][0]}")
+
+
+def save_loss_figure(losses, output_path):
+    """Sauvegarde la courbe issue de l'entrainement qui vient de s'executer."""
+    import matplotlib.pyplot as plt
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    epochs = np.arange(1, len(losses) + 1)
+
+    fig, ax = plt.subplots(figsize=(9, 5.2))
+    ax.plot(epochs, losses, color="#2563EB", linewidth=2)
+    ax.set_xlabel("Epoch")
+    ax.set_ylabel("Loss")
+    ax.grid(axis="y", color="#E5E7EB", linewidth=0.8)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout(rect=(0, 0, 1, 0.84))
+    left = ax.get_position().x0
+    fig.suptitle(
+        "Courbe de loss - reseau XOR",
+        x=left,
+        y=0.97,
+        ha="left",
+        fontsize=16,
+        weight="bold",
+    )
+    fig.text(
+        left,
+        0.89,
+        "Binary cross-entropy sur 5 000 epochs, seed 42",
+        color="#4B5563",
+        fontsize=10,
+    )
+    fig.savefig(output_path, dpi=160, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print(f"Figure enregistree dans : {output_path}")
+
+
+parser = argparse.ArgumentParser(description="Entraine un reseau NumPy sur XOR.")
+parser.add_argument("--save-figure", type=Path)
+args = parser.parse_args()
+if args.save_figure:
+    save_loss_figure(loss_history, args.save_figure)

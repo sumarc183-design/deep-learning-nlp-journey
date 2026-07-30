@@ -47,7 +47,7 @@ print(f"Vecteur BoW (dense) : {X_train[0].toarray()}")
 # ============================================================
 # Une simple régression logistique : elle apprend un poids par mot,
 # indiquant à quel point ce mot "pousse" vers positif ou négatif.
-model = LogisticRegression()
+model = LogisticRegression(random_state=42)
 model.fit(X_train, LABELS)
 
 # ============================================================

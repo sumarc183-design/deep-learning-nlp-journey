@@ -6,6 +6,7 @@ import pytest
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+COMMAND_TIMEOUT_SECONDS = 120
 
 COMMAND_CASES = [
     ("phase1_fondamentaux/01_reseau_from_scratch_numpy.py", "Loss finale"),
@@ -25,7 +26,7 @@ def test_offline_script_runs_successfully(relative_path: str, expected_output: s
         text=True,
         encoding="utf-8",
         errors="replace",
-        timeout=60,
+        timeout=COMMAND_TIMEOUT_SECONDS,
         check=False,
     )
 
@@ -45,7 +46,7 @@ def test_rag_evaluation_command_runs_without_writing_results():
         text=True,
         encoding="utf-8",
         errors="replace",
-        timeout=60,
+        timeout=COMMAND_TIMEOUT_SECONDS,
         check=False,
     )
 

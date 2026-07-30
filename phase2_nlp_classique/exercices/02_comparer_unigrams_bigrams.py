@@ -61,7 +61,7 @@ def entrainer_et_afficher(nom, vectorizer):
     X_train = vectorizer.fit_transform(PHRASES)
     X_test = vectorizer.transform(PHRASES_TEST)
 
-    model = LogisticRegression()
+    model = LogisticRegression(random_state=42)
     model.fit(X_train, LABELS)
     predictions = model.predict(X_test)
     scores = model.predict_proba(X_test)[:, 1]

@@ -129,6 +129,7 @@ Points compris :
 Continuer a faire evoluer cette demo portfolio :
 
 - brancher un vrai corpus personnel ;
-- enrichir les tests automatises et l'evaluation RAG ;
+- elargir l'evaluation RAG au-dela des 12 questions annotees ;
+- ajouter une matrice de confusion CamemBERT ;
 - ajouter une interface web optionnelle ;
-- publier des captures d'ecran des principales experiences.
+- comparer les resultats sur plusieurs seeds.

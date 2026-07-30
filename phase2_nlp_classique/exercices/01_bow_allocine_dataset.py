@@ -61,7 +61,7 @@ def main():
     print(f"\nTaille du vocabulaire garde : {len(vectorizer.vocabulary_)} mots")
     print(f"Forme de X_train_bow : {X_train_bow.shape}")
 
-    model = LogisticRegression(max_iter=1000)
+    model = LogisticRegression(max_iter=1000, random_state=42)
     model.fit(X_train_bow, y_train)
 
     predictions = model.predict(X_test_bow)

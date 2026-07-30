@@ -22,15 +22,18 @@ from transformers import (
     AutoTokenizer,
     Trainer,
     TrainingArguments,
+    set_seed,
 )
 
 sys.stdout.reconfigure(encoding="utf-8")
 
+SEED = 42
+
 
 def charger_allocine(max_train, max_test):
     dataset = load_dataset("tblard/allocine")
-    train = dataset["train"].shuffle(seed=42).select(range(max_train))
-    test = dataset["test"].shuffle(seed=42).select(range(max_test))
+    train = dataset["train"].shuffle(seed=SEED).select(range(max_train))
+    test = dataset["test"].shuffle(seed=SEED).select(range(max_test))
     return train["review"], train["label"], test["review"], test["label"]
 
 
@@ -39,7 +42,7 @@ def evaluer_bow(X_train, y_train, X_test, y_test):
     X_train_bow = vectorizer.fit_transform(X_train)
     X_test_bow = vectorizer.transform(X_test)
 
-    model = LogisticRegression(max_iter=1000)
+    model = LogisticRegression(max_iter=1000, random_state=SEED)
     model.fit(X_train_bow, y_train)
 
     predictions = model.predict(X_test_bow)
@@ -47,6 +50,7 @@ def evaluer_bow(X_train, y_train, X_test, y_test):
 
 
 def evaluer_camembert(X_train, y_train, X_test, y_test, epochs):
+    set_seed(SEED)
     nom_modele = "camembert-base"
     tokenizer = AutoTokenizer.from_pretrained(nom_modele)
     model = AutoModelForSequenceClassification.from_pretrained(nom_modele, num_labels=2)
@@ -75,6 +79,8 @@ def evaluer_camembert(X_train, y_train, X_test, y_test, epochs):
         save_strategy="no",
         logging_steps=10,
         report_to="none",
+        seed=SEED,
+        data_seed=SEED,
     )
 
     trainer = Trainer(

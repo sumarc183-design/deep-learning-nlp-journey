@@ -21,6 +21,7 @@ from transformers import (
     AutoModelForSequenceClassification,
     TrainingArguments,
     Trainer,
+    set_seed,
 )
 import numpy as np
 
@@ -36,6 +37,9 @@ from dataset import PHRASES, LABELS, PHRASES_TEST, LABELS_TEST
 # (Facebook AI / Inria). "distilbert-base-multilingual-cased" serait
 # une alternative plus légère et multilingue.
 NOM_MODELE = "camembert-base"
+SEED = 42
+
+set_seed(SEED)
 
 print(f"Téléchargement du tokenizer et du modèle '{NOM_MODELE}'...")
 tokenizer = AutoTokenizer.from_pretrained(NOM_MODELE)
@@ -85,6 +89,8 @@ training_args = TrainingArguments(
     eval_strategy="epoch",
     logging_steps=5,
     report_to="none",
+    seed=SEED,
+    data_seed=SEED,
 )
 
 trainer = Trainer(

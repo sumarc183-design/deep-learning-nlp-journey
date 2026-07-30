@@ -33,8 +33,7 @@ gradient sur des exemples simples.
   diverger.
 
 **A ameliorer** :
-- ajouter des courbes de loss sauvegardees ;
-- tester plusieurs seeds ;
+- comparer les courbes de loss sur plusieurs seeds ;
 - formaliser les resultats dans un petit tableau comparatif.
 
 ## Phase 2 - NLP classique
@@ -122,7 +121,9 @@ fine-tuning d'un modele pre-entraine.
 ## Limites transverses
 
 **Reproductibilite** :
-- certaines experiences dependent de seeds non toujours fixees ;
+- les experiences versionnees fixent explicitement la seed `42` ;
+- certains calculs GPU peuvent malgre tout varier selon le materiel et les
+  bibliotheques installees ;
 - certains scripts peuvent telecharger datasets ou modeles externes ;
 - les resultats peuvent varier selon CPU/GPU et versions de dependances.
 
@@ -135,16 +136,16 @@ fine-tuning d'un modele pre-entraine.
   le fine-tuning CamemBERT de bout en bout.
 
 **Presentation portfolio** :
-- le projet montre bien la progression technique, mais pourrait etre renforce
-  par des captures, tableaux de resultats et explications plus visuelles ;
+- le README publie une courbe de loss et les metriques du retrieval RAG ;
+- une matrice de confusion CamemBERT completerait encore les resultats visuels ;
 - une interface demo ou un notebook final rendrait le parcours plus facile a
   presenter rapidement.
 
 ## A faire avant une version plus solide
 
 - Enrichir progressivement les tests des fonctions pedagogiques importantes.
-- Fixer les seeds dans les experiences comparatives.
-- Centraliser les resultats dans des fichiers de rapport.
-- Ajouter une evaluation RAG minimale.
+- Tester plusieurs seeds et publier la dispersion des resultats.
+- Centraliser davantage les resultats dans des fichiers de rapport.
+- Elargir l'evaluation RAG au-dela des 12 questions annotees.
 - Documenter les dependances qui telechargent des ressources externes.
 - Ajouter une petite demo finale qui interroge le mini corpus RAG.
