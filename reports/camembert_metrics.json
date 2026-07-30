@@ -1,0 +1,51 @@
+{
+  "configuration": {
+    "model": "camembert-base",
+    "epochs": 20,
+    "seed": 42,
+    "train_size": 20,
+    "test_size": 4
+  },
+  "metrics": {
+    "accuracy": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "f1_macro": 1.0
+  },
+  "confusion_matrix": [
+    [
+      2,
+      0
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "label_order": [
+    "negatif",
+    "positif"
+  ],
+  "predictions": [
+    {
+      "text": "excellent produit je suis ravi",
+      "expected_label": 1,
+      "predicted_label": 1
+    },
+    {
+      "text": "quel gâchis très mauvaise qualité",
+      "expected_label": 0,
+      "predicted_label": 0
+    },
+    {
+      "text": "parfait rapide et fiable",
+      "expected_label": 1,
+      "predicted_label": 1
+    },
+    {
+      "text": "décevant et mal emballé",
+      "expected_label": 0,
+      "predicted_label": 0
+    }
+  ]
+}

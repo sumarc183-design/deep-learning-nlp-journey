@@ -36,6 +36,7 @@ lancement. Elles ne sont pas executees dans la CI.
 
 ```powershell
 python phase2_nlp_classique/exercices/01_bow_allocine_dataset.py --max-train 1000 --max-test 200
+python phase3_transformers/src/02_fine_tuning_camembert.py --epochs 20 --metrics-output reports/camembert_metrics.json --save-confusion-matrix reports/figures/camembert_confusion_matrix.png
 python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py --max-train 100 --max-test 50 --epochs 1
 python phase4_rag/exercices/02_embeddings_semantiques.py
 ```

@@ -176,6 +176,14 @@ avec un ecart-type de `0.000400`.
 
 ![Stabilite du reseau XOR selon la seed](reports/figures/xor_seed_stability.png)
 
+Apres 20 epochs sur le mini corpus pedagogique, CamemBERT classe correctement
+les 2 avis negatifs et les 2 avis positifs du jeu de test. Accuracy, precision
+macro, recall macro et F1 macro valent `1.000`. Ce resultat illustre le
+fine-tuning, mais les 4 phrases de test sont insuffisantes pour estimer une
+performance generale.
+
+![Matrice de confusion CamemBERT](reports/figures/camembert_confusion_matrix.png)
+
 ![Metriques de retrieval RAG offline](reports/figures/rag_retrieval_metrics.png)
 
 Pour les regenerer :
@@ -183,5 +191,6 @@ Pour les regenerer :
 ```bash
 python phase1_fondamentaux/01_reseau_from_scratch_numpy.py --save-figure reports/figures/xor_loss_curve.png
 python phase1_fondamentaux/03_experience_seeds_numpy.py --output reports/xor_seed_results.json --save-figure reports/figures/xor_seed_stability.png
+python phase3_transformers/src/02_fine_tuning_camembert.py --epochs 20 --metrics-output reports/camembert_metrics.json --save-confusion-matrix reports/figures/camembert_confusion_matrix.png
 python phase4_rag/evaluate_retrieval.py --no-write --save-figure reports/figures/rag_retrieval_metrics.png
 ```

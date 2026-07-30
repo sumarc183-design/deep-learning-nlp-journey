@@ -25,6 +25,7 @@ une baseline plus simple.
 
 - 17 tests unitaires, d'integration et de commandes offline.
 - 5 seeds comparees sur XOR, avec 5 convergences sur 5 et une dispersion publiee.
+- Matrice de confusion CamemBERT publiee sur le mini jeu de test pedagogique.
 - GitHub Actions avec dependances minimales, sans telechargement de modele.
 - 24 questions RAG annotees et 12 documents avec identifiants stables.
 - Recall@3 = 1.000 et MRR = 0.958 sur l'evaluation locale publiee.

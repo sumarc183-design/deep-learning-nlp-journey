@@ -75,7 +75,10 @@ Points compris :
 Experience importante :
 
 - CamemBERT fine-tune sur le mini corpus pedagogique atteint 100% sur le
-  petit jeu de test ;
+  petit jeu de test, avec une matrice `[[2, 0], [0, 2]]` et un F1 macro de
+  1.000 ;
+- ce resultat porte sur seulement 4 phrases et ne mesure pas une performance
+  de generalisation ;
 - sur Allocine avec seulement 100 exemples et 1 epoch, CamemBERT peut faire
   moins bien que Bag of Words ;
 - un modele plus puissant demande souvent plus de donnees, plus de temps et
@@ -132,6 +135,6 @@ Continuer a faire evoluer cette demo portfolio :
 
 - brancher un vrai corpus personnel ;
 - ajouter des questions multi-sources et davantage de questions hors corpus ;
-- ajouter une matrice de confusion CamemBERT ;
+- evaluer CamemBERT sur un jeu de test beaucoup plus grand ;
 - ajouter une interface web optionnelle ;
 - confirmer la stabilite sur des problemes et datasets plus realistes.

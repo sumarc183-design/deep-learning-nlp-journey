@@ -15,7 +15,15 @@ personne ne réentraîne un Transformer depuis zéro (ça coûte des millions
 de dollars), on fine-tune plutôt un modèle existant.
 """
 
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+
 from datasets import Dataset
+import numpy as np
+from sklearn.metrics import confusion_matrix, precision_recall_fscore_support
 from transformers import (
     AutoTokenizer,
     AutoModelForSequenceClassification,
@@ -23,12 +31,17 @@ from transformers import (
     Trainer,
     set_seed,
 )
-import numpy as np
 
-import sys
-import os
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "..", "phase2_nlp_classique", "src"))
 from dataset import PHRASES, LABELS, PHRASES_TEST, LABELS_TEST
+
+
+parser = argparse.ArgumentParser(description="Fine-tune CamemBERT et evalue ses predictions.")
+parser.add_argument("--epochs", type=int, default=20)
+parser.add_argument("--output-dir", type=Path, default=Path("resultats_finetuning"))
+parser.add_argument("--metrics-output", type=Path)
+parser.add_argument("--save-confusion-matrix", type=Path)
+args = parser.parse_args()
 
 # ============================================================
 # 1. CHARGER LE MODÈLE PRÉ-ENTRAÎNÉ ET SON TOKENIZER
@@ -78,8 +91,8 @@ def compute_metrics(eval_pred):
 
 
 training_args = TrainingArguments(
-    output_dir="./resultats_finetuning",
-    num_train_epochs=20,          # la tête de classification est neuve (non pré-entraînée) :
+    output_dir=str(args.output_dir),
+    num_train_epochs=args.epochs,  # la tête de classification est neuve (non pré-entraînée) :
                                     # avec seulement 20 phrases, 5 epochs ne suffisent pas
                                     # pour qu'elle converge (accuracy restait bloquée à 0.5)
     per_device_train_batch_size=4,
@@ -87,6 +100,7 @@ training_args = TrainingArguments(
     learning_rate=2e-5,            # taux d'apprentissage BAS : on ne veut pas
                                     # "détruire" ce que le modèle a déjà appris
     eval_strategy="epoch",
+    save_strategy="no",
     logging_steps=5,
     report_to="none",
     seed=SEED,
@@ -113,6 +127,101 @@ trainer.train()
 resultats = trainer.evaluate()
 print(f"\n--- Résultats finaux ---")
 print(resultats)
+
+prediction_output = trainer.predict(test_dataset)
+predictions = np.argmax(prediction_output.predictions, axis=-1)
+matrix = confusion_matrix(LABELS_TEST, predictions, labels=[0, 1])
+precision, recall, f1, _ = precision_recall_fscore_support(
+    LABELS_TEST,
+    predictions,
+    average="macro",
+    zero_division=0,
+)
+
+print("\n--- Matrice de confusion ---")
+print("Lignes = vraies classes, colonnes = classes predites")
+print("Ordre des classes : 0=negatif, 1=positif")
+print(matrix)
+print(f"Accuracy        : {resultats['eval_accuracy']:.3f}")
+print(f"Precision macro : {precision:.3f}")
+print(f"Recall macro    : {recall:.3f}")
+print(f"F1 macro        : {f1:.3f}")
+
+metrics_payload = {
+    "configuration": {
+        "model": NOM_MODELE,
+        "epochs": args.epochs,
+        "seed": SEED,
+        "train_size": len(PHRASES),
+        "test_size": len(PHRASES_TEST),
+    },
+    "metrics": {
+        "accuracy": round(float(resultats["eval_accuracy"]), 4),
+        "precision_macro": round(float(precision), 4),
+        "recall_macro": round(float(recall), 4),
+        "f1_macro": round(float(f1), 4),
+    },
+    "confusion_matrix": matrix.tolist(),
+    "label_order": ["negatif", "positif"],
+    "predictions": [
+        {
+            "text": text,
+            "expected_label": int(expected),
+            "predicted_label": int(predicted),
+        }
+        for text, expected, predicted in zip(PHRASES_TEST, LABELS_TEST, predictions)
+    ],
+}
+
+if args.metrics_output:
+    args.metrics_output.parent.mkdir(parents=True, exist_ok=True)
+    args.metrics_output.write_text(
+        json.dumps(metrics_payload, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(f"Metriques ecrites dans : {args.metrics_output}")
+
+if args.save_confusion_matrix:
+    import matplotlib.pyplot as plt
+
+    args.save_confusion_matrix.parent.mkdir(parents=True, exist_ok=True)
+    fig, ax = plt.subplots(figsize=(6.4, 5.4))
+    image = ax.imshow(matrix, cmap="Blues", vmin=0, vmax=max(1, int(matrix.max())))
+    fig.colorbar(image, ax=ax, fraction=0.046, pad=0.04)
+    ax.set_xticks([0, 1], labels=["Negatif", "Positif"])
+    ax.set_yticks([0, 1], labels=["Negatif", "Positif"])
+    ax.set_xlabel("Classe predite")
+    ax.set_ylabel("Classe reelle")
+    for row in range(2):
+        for column in range(2):
+            value = matrix[row, column]
+            color = "white" if value > matrix.max() / 2 else "#111827"
+            ax.text(column, row, str(value), ha="center", va="center", color=color, fontsize=18)
+    fig.tight_layout(rect=(0, 0, 1, 0.82))
+    left = ax.get_position().x0
+    fig.suptitle(
+        "Matrice de confusion - CamemBERT",
+        x=left,
+        y=0.97,
+        ha="left",
+        fontsize=16,
+        weight="bold",
+    )
+    fig.text(
+        left,
+        0.89,
+        f"Jeu pedagogique : {len(PHRASES_TEST)} phrases de test, seed {SEED}",
+        color="#4B5563",
+        fontsize=10,
+    )
+    fig.savefig(
+        args.save_confusion_matrix,
+        dpi=160,
+        bbox_inches="tight",
+        facecolor="white",
+    )
+    plt.close(fig)
+    print(f"Matrice enregistree dans : {args.save_confusion_matrix}")
 
 print("""
 --- Points clés ---

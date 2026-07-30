@@ -84,7 +84,7 @@ fine-tuning d'un modele pre-entraine.
 
 **A ameliorer** :
 - journaliser les metriques d'entrainement ;
-- ajouter une matrice de confusion ;
+- evaluer la matrice de confusion sur un jeu de test beaucoup plus grand ;
 - comparer plusieurs tailles de jeu d'entrainement ;
 - sauvegarder clairement les modeles fine-tunes ou expliquer pourquoi ils ne
   sont pas versionnes.
@@ -136,8 +136,8 @@ fine-tuning d'un modele pre-entraine.
   le fine-tuning CamemBERT de bout en bout.
 
 **Presentation portfolio** :
-- le README publie une courbe de loss et les metriques du retrieval RAG ;
-- une matrice de confusion CamemBERT completerait encore les resultats visuels ;
+- le README publie des courbes XOR, une matrice de confusion CamemBERT et les
+  metriques du retrieval RAG ;
 - une interface demo ou un notebook final rendrait le parcours plus facile a
   presenter rapidement.
 
