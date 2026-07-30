@@ -10,3 +10,15 @@
 {"question": "Quelle accuracy la baseline Bag of Words atteint-elle avec 5000 avis Allocine ?", "expected_sources": ["bow_allocine"]}
 {"question": "Pourquoi CamemBERT peut-il faire moins bien que Bag of Words avec peu d'exemples ?", "expected_sources": ["camembert_comparison"]}
 {"question": "Comment le mini chatbot RAG local utilise-t-il FAISS sans cle API ?", "expected_sources": ["rag_local"]}
+{"question": "Quelle regle mathematique permet a la backpropagation de remonter de la sortie vers l'entree ?", "expected_sources": ["backpropagation"]}
+{"question": "Quelle mesure peut-on utiliser pour comparer la proximite de deux embeddings ?", "expected_sources": ["embeddings"]}
+{"question": "Quelle formule d'attention fait intervenir Q, K, V et la racine de la dimension ?", "expected_sources": ["attention"]}
+{"question": "Quel etat un LSTM maintient-il pendant le traitement d'une sequence mot par mot ?", "expected_sources": ["lstm"]}
+{"question": "Pourquoi utilise-t-on un faible taux d'apprentissage pendant le fine-tuning ?", "expected_sources": ["fine_tuning"]}
+{"question": "Pourquoi un systeme RAG s'appuie-t-il sur des documents reels plutot que sur la seule memoire du modele ?", "expected_sources": ["rag"]}
+{"question": "Comment appelle-t-on le cas ou les performances sont bonnes sur le train mais mauvaises sur des donnees jamais vues ?", "expected_sources": ["overfitting"]}
+{"question": "Comment BPE ou SentencePiece permettent-ils de gerer les mots rares ou inconnus ?", "expected_sources": ["tokenization"]}
+{"question": "Quelles portes logiques sont faciles a apprendre, contrairement a XOR ?", "expected_sources": ["xor"]}
+{"question": "Quel modele simple atteint environ 89% d'accuracy avec 5000 avis Allocine ?", "expected_sources": ["bow_allocine"]}
+{"question": "Quelle partie de CamemBERT doit encore apprendre quand on dispose de peu d'exemples et d'une seule epoch ?", "expected_sources": ["camembert_comparison"]}
+{"question": "Quel type de reponse le mini chatbot local produit-il lorsqu'aucune cle API n'est disponible ?", "expected_sources": ["rag_local"]}

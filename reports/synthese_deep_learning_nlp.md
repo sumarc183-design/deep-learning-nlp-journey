@@ -35,6 +35,8 @@ Experiences importantes :
 - trop peu de neurones limite la capacite du modele ;
 - un learning rate trop petit apprend lentement ;
 - un learning rate trop grand peut casser l'apprentissage.
+- sur cinq seeds, le reseau XOR converge cinq fois a 100% d'accuracy, avec
+  une loss finale moyenne de 0.001980 et un ecart-type de 0.000400.
 
 ## Phase 2 - NLP classique
 
@@ -99,7 +101,7 @@ Points compris :
 - TF-IDF est simple et rapide mais depend beaucoup des mots exacts ;
 - les embeddings semantiques capturent mieux le sens ;
 - le mini chatbot local permet de tester un RAG sans cle API.
-- l'evaluation annotee retrouve les 12 sources attendues dans le top 3, avec
+- l'evaluation annotee retrouve les 24 sources attendues dans le top 3, avec
   Recall@3 = 1.000 et MRR = 0.958.
 
 ## Competences acquises
@@ -129,7 +131,7 @@ Points compris :
 Continuer a faire evoluer cette demo portfolio :
 
 - brancher un vrai corpus personnel ;
-- elargir l'evaluation RAG au-dela des 12 questions annotees ;
+- ajouter des questions multi-sources et davantage de questions hors corpus ;
 - ajouter une matrice de confusion CamemBERT ;
 - ajouter une interface web optionnelle ;
-- comparer les resultats sur plusieurs seeds.
+- confirmer la stabilite sur des problemes et datasets plus realistes.

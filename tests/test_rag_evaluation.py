@@ -19,6 +19,6 @@ def test_annotated_dataset_retrieves_every_expected_source(load_script):
 
     results = evaluation.evaluate(k=3)
 
-    assert results["summary"]["question_count"] == 12
+    assert results["summary"]["question_count"] == 24
     assert results["summary"]["mean_recall_at_3"] == 1.0
     assert results["summary"]["mrr"] >= 0.9

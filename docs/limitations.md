@@ -33,7 +33,7 @@ gradient sur des exemples simples.
   diverger.
 
 **A ameliorer** :
-- comparer les courbes de loss sur plusieurs seeds ;
+- tester la stabilite sur des problemes plus realistes que XOR ;
 - formaliser les resultats dans un petit tableau comparatif.
 
 ## Phase 2 - NLP classique
@@ -112,7 +112,7 @@ fine-tuning d'un modele pre-entraine.
   mais fausse.
 
 **A ameliorer** :
-- elargir le jeu actuel de 12 questions annotees ;
+- diversifier les formulations au-dela des deux questions actuelles par document ;
 - comparer les metriques TF-IDF aux embeddings semantiques ;
 - tester des questions hors corpus ;
 - ajouter une evaluation de faithfulness ;
@@ -144,8 +144,8 @@ fine-tuning d'un modele pre-entraine.
 ## A faire avant une version plus solide
 
 - Enrichir progressivement les tests des fonctions pedagogiques importantes.
-- Tester plusieurs seeds et publier la dispersion des resultats.
+- Augmenter le nombre de seeds pour estimer plus finement la dispersion.
 - Centraliser davantage les resultats dans des fichiers de rapport.
-- Elargir l'evaluation RAG au-dela des 12 questions annotees.
+- Ajouter des questions multi-sources et davantage de questions hors corpus.
 - Documenter les dependances qui telechargent des ressources externes.
 - Ajouter une petite demo finale qui interroge le mini corpus RAG.

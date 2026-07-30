@@ -35,13 +35,16 @@ python phase4_rag/exercices/03_mini_chatbot_rag_local.py
 python phase4_rag/evaluate_retrieval.py
 ```
 
-Resultats publies sur 12 questions annotees avec `top-k=3` :
+Resultats publies sur 24 questions annotees avec `top-k=3` :
 
 | Metrique | Valeur |
 |---|---:|
 | Precision@3 moyenne | 0.333 |
 | Recall@3 moyenne | 1.000 |
 | MRR | 0.958 |
+
+Les 24 sources attendues sont retrouvees dans le top 3. La bonne source est
+classee premiere pour 22 questions et deuxieme pour 2 questions.
 
 ## Avec une cle API
 

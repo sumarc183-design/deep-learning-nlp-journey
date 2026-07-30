@@ -18,7 +18,7 @@ jobs:
           cache: pip
 
       - name: Install test dependencies
-        run: pip install numpy scikit-learn faiss-cpu pytest
+        run: pip install numpy scikit-learn faiss-cpu matplotlib pytest
 
       - name: Run offline tests
         run: pytest -q

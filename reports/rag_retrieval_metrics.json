@@ -1,6 +1,6 @@
 {
   "summary": {
-    "question_count": 12,
+    "question_count": 24,
     "k": 3,
     "mean_precision_at_3": 0.3333,
     "mean_recall_at_3": 1.0,
@@ -169,6 +169,174 @@
       "retrieved_sources": [
         "rag_local",
         "rag",
+        "attention"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Quelle regle mathematique permet a la backpropagation de remonter de la sortie vers l'entree ?",
+      "expected_sources": [
+        "backpropagation"
+      ],
+      "retrieved_sources": [
+        "backpropagation",
+        "lstm",
+        "tokenization"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Quelle mesure peut-on utiliser pour comparer la proximite de deux embeddings ?",
+      "expected_sources": [
+        "embeddings"
+      ],
+      "retrieved_sources": [
+        "attention",
+        "embeddings",
+        "backpropagation"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "question": "Quelle formule d'attention fait intervenir Q, K, V et la racine de la dimension ?",
+      "expected_sources": [
+        "attention"
+      ],
+      "retrieved_sources": [
+        "attention",
+        "embeddings",
+        "backpropagation"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Quel etat un LSTM maintient-il pendant le traitement d'une sequence mot par mot ?",
+      "expected_sources": [
+        "lstm"
+      ],
+      "retrieved_sources": [
+        "lstm",
+        "embeddings",
+        "attention"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Pourquoi utilise-t-on un faible taux d'apprentissage pendant le fine-tuning ?",
+      "expected_sources": [
+        "fine_tuning"
+      ],
+      "retrieved_sources": [
+        "fine_tuning",
+        "rag_local",
+        "xor"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Pourquoi un systeme RAG s'appuie-t-il sur des documents reels plutot que sur la seule memoire du modele ?",
+      "expected_sources": [
+        "rag"
+      ],
+      "retrieved_sources": [
+        "rag",
+        "rag_local",
+        "overfitting"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Comment appelle-t-on le cas ou les performances sont bonnes sur le train mais mauvaises sur des donnees jamais vues ?",
+      "expected_sources": [
+        "overfitting"
+      ],
+      "retrieved_sources": [
+        "overfitting",
+        "xor",
+        "attention"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Comment BPE ou SentencePiece permettent-ils de gerer les mots rares ou inconnus ?",
+      "expected_sources": [
+        "tokenization"
+      ],
+      "retrieved_sources": [
+        "tokenization",
+        "attention",
+        "embeddings"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Quelles portes logiques sont faciles a apprendre, contrairement a XOR ?",
+      "expected_sources": [
+        "xor"
+      ],
+      "retrieved_sources": [
+        "xor",
+        "lstm",
+        "attention"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Quel modele simple atteint environ 89% d'accuracy avec 5000 avis Allocine ?",
+      "expected_sources": [
+        "bow_allocine"
+      ],
+      "retrieved_sources": [
+        "bow_allocine",
+        "rag",
+        "camembert_comparison"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Quelle partie de CamemBERT doit encore apprendre quand on dispose de peu d'exemples et d'une seule epoch ?",
+      "expected_sources": [
+        "camembert_comparison"
+      ],
+      "retrieved_sources": [
+        "camembert_comparison",
+        "overfitting",
+        "fine_tuning"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Quel type de reponse le mini chatbot local produit-il lorsqu'aucune cle API n'est disponible ?",
+      "expected_sources": [
+        "rag_local"
+      ],
+      "retrieved_sources": [
+        "rag_local",
+        "overfitting",
         "attention"
       ],
       "precision_at_3": 0.3333,

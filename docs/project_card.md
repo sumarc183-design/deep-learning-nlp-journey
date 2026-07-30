@@ -23,9 +23,10 @@ une baseline plus simple.
 
 ## Preuves reproductibles
 
-- 15 tests unitaires, d'integration et de commandes offline.
+- 17 tests unitaires, d'integration et de commandes offline.
+- 5 seeds comparees sur XOR, avec 5 convergences sur 5 et une dispersion publiee.
 - GitHub Actions avec dependances minimales, sans telechargement de modele.
-- 12 questions RAG annotees et 12 documents avec identifiants stables.
+- 24 questions RAG annotees et 12 documents avec identifiants stables.
 - Recall@3 = 1.000 et MRR = 0.958 sur l'evaluation locale publiee.
 - Mini chatbot capable de citer le corpus et de refuser une question hors sujet.
 - Documentation des decisions techniques et des limites par phase.

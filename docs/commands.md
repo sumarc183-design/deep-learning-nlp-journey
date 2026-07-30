@@ -12,6 +12,7 @@ Ces commandes ne telechargent aucun modele et ne demandent aucune cle API.
 | Toute la suite de tests | `pytest -q` |
 | Smoke tests des commandes | `pytest -q tests/test_commands.py -vv` |
 | Reseau XOR NumPy | `python phase1_fondamentaux/01_reseau_from_scratch_numpy.py` |
+| Comparaison de seeds XOR | `python phase1_fondamentaux/03_experience_seeds_numpy.py` |
 | Baseline Bag of Words | `python phase2_nlp_classique/src/01_bag_of_words_baseline.py` |
 | Attention NumPy | `python phase3_transformers/src/01_attention_from_scratch.py` |
 | RAG extractif | `python phase4_rag/exercices/01_rag_sans_cle_api.py` |

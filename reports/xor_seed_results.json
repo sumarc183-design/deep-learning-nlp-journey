@@ -1,0 +1,43 @@
+{
+  "configuration": {
+    "epochs": 5000,
+    "learning_rate": 1.0,
+    "hidden_units": 4
+  },
+  "summary": {
+    "seed_count": 5,
+    "mean_final_loss": 0.00198,
+    "std_final_loss": 0.0004,
+    "min_final_loss": 0.001352,
+    "max_final_loss": 0.002592,
+    "mean_accuracy": 1.0,
+    "successful_runs": 5
+  },
+  "results": [
+    {
+      "seed": 1,
+      "final_loss": 0.002031,
+      "accuracy": 1.0
+    },
+    {
+      "seed": 7,
+      "final_loss": 0.002592,
+      "accuracy": 1.0
+    },
+    {
+      "seed": 21,
+      "final_loss": 0.001847,
+      "accuracy": 1.0
+    },
+    {
+      "seed": 42,
+      "final_loss": 0.002079,
+      "accuracy": 1.0
+    },
+    {
+      "seed": 99,
+      "final_loss": 0.001352,
+      "accuracy": 1.0
+    }
+  ]
+}

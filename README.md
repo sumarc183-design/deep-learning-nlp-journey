@@ -34,6 +34,7 @@ et reproduisent ses metriques annotees.
 - [x] Exercice : ajouter une couche cachee supplementaire
 - [x] Exercice : refaire la version deux couches cachees avec PyTorch
 - [x] Experience : comparer capacite du modele et learning rate
+- [x] Experience : mesurer la stabilite sur cinq seeds
 
 ### Phase 2 - NLP classique
 
@@ -145,7 +146,7 @@ Pour le mini chatbot RAG local :
 python phase4_rag/exercices/03_mini_chatbot_rag_local.py
 ```
 
-Pour reproduire l'evaluation du retrieval sur les 12 questions annotees :
+Pour reproduire l'evaluation du retrieval sur les 24 questions annotees :
 
 ```bash
 python phase4_rag/evaluate_retrieval.py
@@ -159,7 +160,7 @@ python phase4_rag/evaluate_retrieval.py
 
 Chaque question possede une seule source pertinente attendue parmi trois
 resultats, ce qui explique la Precision@3 de 0.333. Toutes les sources sont
-retrouvees dans le top 3 et 11 questions sur 12 placent la bonne source au
+retrouvees dans le top 3 et 22 questions sur 24 placent la bonne source au
 premier rang. Les resultats detailles sont publies dans
 `reports/rag_retrieval_metrics.json`.
 
@@ -169,11 +170,18 @@ Les figures ci-dessous sont generees directement par les scripts du projet.
 
 ![Courbe de loss du reseau XOR](reports/figures/xor_loss_curve.png)
 
+Sur cinq initialisations (`1, 7, 21, 42, 99`), le reseau XOR converge cinq
+fois sur cinq a 100% d'accuracy. La loss finale moyenne est de `0.001980`,
+avec un ecart-type de `0.000400`.
+
+![Stabilite du reseau XOR selon la seed](reports/figures/xor_seed_stability.png)
+
 ![Metriques de retrieval RAG offline](reports/figures/rag_retrieval_metrics.png)
 
 Pour les regenerer :
 
 ```bash
 python phase1_fondamentaux/01_reseau_from_scratch_numpy.py --save-figure reports/figures/xor_loss_curve.png
+python phase1_fondamentaux/03_experience_seeds_numpy.py --output reports/xor_seed_results.json --save-figure reports/figures/xor_seed_stability.png
 python phase4_rag/evaluate_retrieval.py --no-write --save-figure reports/figures/rag_retrieval_metrics.png
 ```

@@ -16,6 +16,19 @@ COMMAND_CASES = [
     ("phase4_rag/exercices/01_rag_sans_cle_api.py", "Je ne trouve pas assez d'information"),
 ]
 
+FIGURE_COMMAND_CASES = [
+    (
+        "phase1_fondamentaux/01_reseau_from_scratch_numpy.py",
+        [],
+        "xor_loss_curve.png",
+    ),
+    (
+        "phase4_rag/evaluate_retrieval.py",
+        ["--no-write"],
+        "rag_retrieval_metrics.png",
+    ),
+]
+
 
 @pytest.mark.parametrize(("relative_path", "expected_output"), COMMAND_CASES)
 def test_offline_script_runs_successfully(relative_path: str, expected_output: str):
@@ -54,3 +67,37 @@ def test_rag_evaluation_command_runs_without_writing_results():
     assert "Precision@3 moyenne : 0.333" in completed.stdout
     assert "Recall@3 moyenne : 1.000" in completed.stdout
     assert "MRR : 0.958" in completed.stdout
+
+
+@pytest.mark.parametrize(
+    ("relative_path", "extra_args", "output_name"),
+    FIGURE_COMMAND_CASES,
+)
+def test_figure_command_writes_png(
+    relative_path: str,
+    extra_args: list[str],
+    output_name: str,
+):
+    output_path = PROJECT_ROOT / "tests" / f".generated_{output_name}"
+    try:
+        completed = subprocess.run(
+            [
+                sys.executable,
+                str(PROJECT_ROOT / relative_path),
+                *extra_args,
+                "--save-figure",
+                str(output_path),
+            ],
+            cwd=PROJECT_ROOT,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=COMMAND_TIMEOUT_SECONDS,
+            check=False,
+        )
+
+        assert completed.returncode == 0, completed.stderr
+        assert output_path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    finally:
+        output_path.unlink(missing_ok=True)
