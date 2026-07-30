@@ -92,6 +92,16 @@ pytest -q tests\test_rag_offline.py -vv
 python phase4_rag\exercices\01_rag_sans_cle_api.py
 ```
 
+Pour vérifier que les cinq principaux scripts offline s'exécutent entièrement :
+
+```powershell
+pytest -q tests\test_commands.py -vv
+```
+
+Ces smoke tests lancent chaque script dans un nouveau processus et contrôlent
+son code de sortie ainsi qu'un résultat caractéristique. Les entraînements
+PyTorch et Hugging Face restent manuels afin de conserver une CI rapide.
+
 ## Parcours conseille
 
 Lance les scripts dans l'ordre de la roadmap. Chaque phase possede ses

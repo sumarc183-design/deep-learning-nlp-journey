@@ -1,0 +1,33 @@
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+COMMAND_CASES = [
+    ("phase1_fondamentaux/01_reseau_from_scratch_numpy.py", "Loss finale"),
+    ("phase2_nlp_classique/src/01_bag_of_words_baseline.py", "Accuracy :"),
+    ("phase3_transformers/src/01_attention_from_scratch.py", "Matrice des poids d'attention"),
+    ("phase3_transformers/exercices/01_multi_head_attention_numpy.py", "Sortie concatenee des tetes"),
+    ("phase4_rag/exercices/01_rag_sans_cle_api.py", "Je ne trouve pas assez d'information"),
+]
+
+
+@pytest.mark.parametrize(("relative_path", "expected_output"), COMMAND_CASES)
+def test_offline_script_runs_successfully(relative_path: str, expected_output: str):
+    completed = subprocess.run(
+        [sys.executable, str(PROJECT_ROOT / relative_path)],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=60,
+        check=False,
+    )
+
+    assert completed.returncode == 0, completed.stderr
+    assert expected_output in completed.stdout
