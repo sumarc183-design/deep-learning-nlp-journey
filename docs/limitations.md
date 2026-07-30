@@ -113,8 +113,8 @@ fine-tuning d'un modele pre-entraine.
   mais fausse.
 
 **A ameliorer** :
-- ajouter un jeu de questions/reponses attendu ;
-- mesurer Precision@K, Recall@K ou MRR ;
+- elargir le jeu actuel de 12 questions annotees ;
+- comparer les metriques TF-IDF aux embeddings semantiques ;
 - tester des questions hors corpus ;
 - ajouter une evaluation de faithfulness ;
 - separer clairement les sources citees de la reponse generee.

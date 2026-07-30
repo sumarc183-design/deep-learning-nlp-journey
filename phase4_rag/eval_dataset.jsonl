@@ -1,0 +1,12 @@
+{"question": "Comment la backpropagation calcule-t-elle les gradients du reseau ?", "expected_sources": ["backpropagation"]}
+{"question": "A quoi sert un embedding pour representer un mot ou un token ?", "expected_sources": ["embeddings"]}
+{"question": "Comment le mecanisme d'attention utilise-t-il les projections Q, K et V ?", "expected_sources": ["attention"]}
+{"question": "Comment un LSTM conserve-t-il l'ordre des mots d'une sequence ?", "expected_sources": ["lstm"]}
+{"question": "En quoi consiste le fine-tuning d'un modele pre-entraine ?", "expected_sources": ["fine_tuning"]}
+{"question": "Que combine le Retrieval-Augmented Generation pour produire une reponse ?", "expected_sources": ["rag"]}
+{"question": "Comment reconnaitre le sur-apprentissage d'un modele ?", "expected_sources": ["overfitting"]}
+{"question": "Pourquoi les tokenizers BPE et SentencePiece decoupent-ils certains mots en sous-mots ?", "expected_sources": ["tokenization"]}
+{"question": "Pourquoi XOR necessite-t-il une couche cachee et une non-linearite ?", "expected_sources": ["xor"]}
+{"question": "Quelle accuracy la baseline Bag of Words atteint-elle avec 5000 avis Allocine ?", "expected_sources": ["bow_allocine"]}
+{"question": "Pourquoi CamemBERT peut-il faire moins bien que Bag of Words avec peu d'exemples ?", "expected_sources": ["camembert_comparison"]}
+{"question": "Comment le mini chatbot RAG local utilise-t-il FAISS sans cle API ?", "expected_sources": ["rag_local"]}

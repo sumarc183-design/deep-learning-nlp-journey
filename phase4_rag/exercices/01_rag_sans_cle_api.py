@@ -15,7 +15,7 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "..", "src"))
 
 import faiss
 import numpy as np
-from corpus import DOCUMENTS
+from corpus import DOCUMENT_IDS, DOCUMENTS
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 
@@ -69,7 +69,11 @@ def rechercher(question, k=2):
 
     resultats = []
     for score, idx in zip(scores[0], indices[0]):
-        resultats.append({"document": DOCUMENTS[idx], "score": float(score)})
+        resultats.append({
+            "source": DOCUMENT_IDS[idx],
+            "document": DOCUMENTS[idx],
+            "score": float(score),
+        })
     return resultats
 
 

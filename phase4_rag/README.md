@@ -19,6 +19,8 @@ une reponse extractive simple.
 - `src/corpus.py` : corpus de connaissances du projet.
 - `src/01_indexation_faiss.py` : TF-IDF + FAISS.
 - `src/02_rag_pipeline.py` : pipeline RAG avec appel LLM optionnel.
+- `eval_dataset.jsonl` : questions annotees et sources attendues.
+- `evaluate_retrieval.py` : Precision@K, Recall@K et MRR sans cle API.
 - `exercices/01_rag_sans_cle_api.py` : RAG local sans cle API.
 - `exercices/02_embeddings_semantiques.py` : comparaison TF-IDF vs embeddings semantiques.
 - `exercices/03_mini_chatbot_rag_local.py` : mini chatbot RAG local.
@@ -30,7 +32,16 @@ python phase4_rag/src/01_indexation_faiss.py
 python phase4_rag/exercices/01_rag_sans_cle_api.py
 python phase4_rag/exercices/02_embeddings_semantiques.py
 python phase4_rag/exercices/03_mini_chatbot_rag_local.py
+python phase4_rag/evaluate_retrieval.py
 ```
+
+Resultats publies sur 12 questions annotees avec `top-k=3` :
+
+| Metrique | Valeur |
+|---|---:|
+| Precision@3 moyenne | 0.333 |
+| Recall@3 moyenne | 1.000 |
+| MRR | 0.958 |
 
 ## Avec une cle API
 

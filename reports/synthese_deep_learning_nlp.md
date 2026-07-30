@@ -99,6 +99,8 @@ Points compris :
 - TF-IDF est simple et rapide mais depend beaucoup des mots exacts ;
 - les embeddings semantiques capturent mieux le sens ;
 - le mini chatbot local permet de tester un RAG sans cle API.
+- l'evaluation annotee retrouve les 12 sources attendues dans le top 3, avec
+  Recall@3 = 1.000 et MRR = 0.958.
 
 ## Competences acquises
 

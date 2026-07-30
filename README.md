@@ -118,3 +118,21 @@ Pour le mini chatbot RAG local :
 ```bash
 python phase4_rag\exercices\03_mini_chatbot_rag_local.py
 ```
+
+Pour reproduire l'evaluation du retrieval sur les 12 questions annotees :
+
+```powershell
+python phase4_rag\evaluate_retrieval.py
+```
+
+| Metrique RAG offline | Valeur |
+|---|---:|
+| Precision@3 moyenne | 0.333 |
+| Recall@3 moyenne | 1.000 |
+| MRR | 0.958 |
+
+Chaque question possede une seule source pertinente attendue parmi trois
+resultats, ce qui explique la Precision@3 de 0.333. Toutes les sources sont
+retrouvees dans le top 3 et 11 questions sur 12 placent la bonne source au
+premier rang. Les resultats detailles sont publies dans
+`reports/rag_retrieval_metrics.json`.

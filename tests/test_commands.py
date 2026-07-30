@@ -31,3 +31,25 @@ def test_offline_script_runs_successfully(relative_path: str, expected_output: s
 
     assert completed.returncode == 0, completed.stderr
     assert expected_output in completed.stdout
+
+
+def test_rag_evaluation_command_runs_without_writing_results():
+    completed = subprocess.run(
+        [
+            sys.executable,
+            str(PROJECT_ROOT / "phase4_rag/evaluate_retrieval.py"),
+            "--no-write",
+        ],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=60,
+        check=False,
+    )
+
+    assert completed.returncode == 0, completed.stderr
+    assert "Precision@3 moyenne : 0.333" in completed.stdout
+    assert "Recall@3 moyenne : 1.000" in completed.stdout
+    assert "MRR : 0.958" in completed.stdout

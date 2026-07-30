@@ -1,0 +1,179 @@
+{
+  "summary": {
+    "question_count": 12,
+    "k": 3,
+    "mean_precision_at_3": 0.3333,
+    "mean_recall_at_3": 1.0,
+    "mrr": 0.9583
+  },
+  "details": [
+    {
+      "question": "Comment la backpropagation calcule-t-elle les gradients du reseau ?",
+      "expected_sources": [
+        "backpropagation"
+      ],
+      "retrieved_sources": [
+        "backpropagation",
+        "attention",
+        "lstm"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "A quoi sert un embedding pour representer un mot ou un token ?",
+      "expected_sources": [
+        "embeddings"
+      ],
+      "retrieved_sources": [
+        "embeddings",
+        "tokenization",
+        "attention"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Comment le mecanisme d'attention utilise-t-il les projections Q, K et V ?",
+      "expected_sources": [
+        "attention"
+      ],
+      "retrieved_sources": [
+        "attention",
+        "rag_local",
+        "embeddings"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Comment un LSTM conserve-t-il l'ordre des mots d'une sequence ?",
+      "expected_sources": [
+        "lstm"
+      ],
+      "retrieved_sources": [
+        "lstm",
+        "tokenization",
+        "attention"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "En quoi consiste le fine-tuning d'un modele pre-entraine ?",
+      "expected_sources": [
+        "fine_tuning"
+      ],
+      "retrieved_sources": [
+        "fine_tuning",
+        "rag",
+        "bow_allocine"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Que combine le Retrieval-Augmented Generation pour produire une reponse ?",
+      "expected_sources": [
+        "rag"
+      ],
+      "retrieved_sources": [
+        "rag",
+        "rag_local",
+        "attention"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Comment reconnaitre le sur-apprentissage d'un modele ?",
+      "expected_sources": [
+        "overfitting"
+      ],
+      "retrieved_sources": [
+        "fine_tuning",
+        "overfitting",
+        "rag"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "question": "Pourquoi les tokenizers BPE et SentencePiece decoupent-ils certains mots en sous-mots ?",
+      "expected_sources": [
+        "tokenization"
+      ],
+      "retrieved_sources": [
+        "tokenization",
+        "attention",
+        "lstm"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Pourquoi XOR necessite-t-il une couche cachee et une non-linearite ?",
+      "expected_sources": [
+        "xor"
+      ],
+      "retrieved_sources": [
+        "xor",
+        "backpropagation",
+        "attention"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Quelle accuracy la baseline Bag of Words atteint-elle avec 5000 avis Allocine ?",
+      "expected_sources": [
+        "bow_allocine"
+      ],
+      "retrieved_sources": [
+        "bow_allocine",
+        "camembert_comparison",
+        "lstm"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Pourquoi CamemBERT peut-il faire moins bien que Bag of Words avec peu d'exemples ?",
+      "expected_sources": [
+        "camembert_comparison"
+      ],
+      "retrieved_sources": [
+        "camembert_comparison",
+        "bow_allocine",
+        "lstm"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "Comment le mini chatbot RAG local utilise-t-il FAISS sans cle API ?",
+      "expected_sources": [
+        "rag_local"
+      ],
+      "retrieved_sources": [
+        "rag_local",
+        "rag",
+        "attention"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    }
+  ]
+}
