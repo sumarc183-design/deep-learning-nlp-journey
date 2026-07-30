@@ -11,4 +11,5 @@ sentencepiece
 sentence-transformers
 faiss-cpu
 anthropic
+pytest
 

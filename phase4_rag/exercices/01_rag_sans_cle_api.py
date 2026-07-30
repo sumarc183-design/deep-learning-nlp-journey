@@ -97,6 +97,12 @@ def generer_reponse_sans_llm(documents_pertinents, seuil_score=0.16):
     - si le meilleur score est trop bas, on refuse de repondre ;
     - sinon, on synthese les documents retrouves en les listant.
     """
+    if not documents_pertinents:
+        return (
+            "Je ne trouve pas assez d'information dans les documents fournis "
+            "pour repondre correctement."
+        )
+
     meilleur_score = documents_pertinents[0]["score"]
     if meilleur_score < seuil_score:
         return (

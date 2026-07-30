@@ -177,6 +177,17 @@ l'interet d'une baseline lexicale simple.
 
 ## Pratiques transverses
 
+### Tester les briques deterministes dans la CI
+
+**Decision** : executer dans GitHub Actions une suite legere couvrant
+l'attention NumPy, la coherence du dataset et le RAG local TF-IDF + FAISS.
+
+**Pourquoi** : ces tests donnent un retour rapide et reproductible sans
+telecharger de dataset ou de modele volumineux.
+
+**Alternative ecartee** : lancer le fine-tuning CamemBERT dans chaque CI. Ce
+serait lent, couteux en ressources et fragile face aux indisponibilites reseau.
+
 ### Construire le projet comme un parcours progressif
 
 **Decision** : organiser le repo en phases chronologiques plutot qu'en

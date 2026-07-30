@@ -1,5 +1,7 @@
 # Projet Deep Learning - NLP / Transformers / RAG
 
+[![Tests](https://github.com/sumarc183-design/deep-learning-nlp-journey/actions/workflows/tests.yml/badge.svg)](https://github.com/sumarc183-design/deep-learning-nlp-journey/actions/workflows/tests.yml)
+
 Projet fil rouge pour apprendre le deep learning applique au NLP, depuis
 les bases mathematiques jusqu'aux briques modernes : embeddings,
 Transformers, fine-tuning et RAG.
@@ -72,6 +74,23 @@ pip install -r requirements.txt
 
 Certains exercices utilisent Hugging Face et peuvent telecharger des
 datasets ou modeles lors de la premiere execution.
+
+## Tests offline
+
+La suite légère vérifie les briques déterministes sans télécharger de dataset
+ou de modèle : attention NumPy, cohérence du dataset NLP et RAG local TF-IDF +
+FAISS.
+
+```powershell
+pytest -q
+```
+
+Pour tester uniquement le RAG sans clé API :
+
+```powershell
+pytest -q tests\test_rag_offline.py -vv
+python phase4_rag\exercices\01_rag_sans_cle_api.py
+```
 
 ## Parcours conseille
 

@@ -128,6 +128,6 @@ Transformer ce projet en demo portfolio :
 
 - ajouter une interface CLI ou web plus propre ;
 - brancher un vrai corpus personnel ;
-- ajouter des tests automatises ;
+- enrichir les tests automatises et l'evaluation RAG ;
 - ajouter une evaluation RAG avec questions attendues ;
 - publier le projet avec captures d'ecran et explications.

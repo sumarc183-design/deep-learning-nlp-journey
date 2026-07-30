@@ -129,8 +129,10 @@ fine-tuning d'un modele pre-entraine.
 **Structure projet** :
 - le repo est organise comme un parcours d'apprentissage, pas comme une
   librairie Python packagee ;
-- il manque encore une suite de tests automatisee globale ;
-- il manque une CI pour verifier que les scripts principaux tournent.
+- la suite automatisee couvre les briques locales deterministes, mais pas les
+  entrainements longs ni les telechargements Hugging Face ;
+- la CI utilise volontairement des dependances minimales et ne valide donc pas
+  le fine-tuning CamemBERT de bout en bout.
 
 **Presentation portfolio** :
 - le projet montre bien la progression technique, mais pourrait etre renforce
@@ -140,7 +142,7 @@ fine-tuning d'un modele pre-entraine.
 
 ## A faire avant une version plus solide
 
-- Ajouter des tests automatises sur les fonctions pedagogiques importantes.
+- Enrichir progressivement les tests des fonctions pedagogiques importantes.
 - Fixer les seeds dans les experiences comparatives.
 - Centraliser les resultats dans des fichiers de rapport.
 - Ajouter une evaluation RAG minimale.
