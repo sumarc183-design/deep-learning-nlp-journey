@@ -4,7 +4,7 @@
     "k": 3,
     "mean_precision_at_3": 0.3333,
     "mean_recall_at_3": 1.0,
-    "mrr": 0.9583
+    "mrr": 1.0
   },
   "details": [
     {
@@ -15,7 +15,7 @@
       "retrieved_sources": [
         "backpropagation",
         "attention",
-        "lstm"
+        "xor"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -29,7 +29,7 @@
       "retrieved_sources": [
         "embeddings",
         "tokenization",
-        "attention"
+        "lstm"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -43,7 +43,7 @@
       "retrieved_sources": [
         "attention",
         "rag_local",
-        "embeddings"
+        "xor"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -70,8 +70,8 @@
       ],
       "retrieved_sources": [
         "fine_tuning",
-        "rag",
-        "bow_allocine"
+        "overfitting",
+        "rag"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -85,7 +85,7 @@
       "retrieved_sources": [
         "rag",
         "rag_local",
-        "attention"
+        "overfitting"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -97,13 +97,13 @@
         "overfitting"
       ],
       "retrieved_sources": [
-        "fine_tuning",
         "overfitting",
+        "fine_tuning",
         "rag"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
-      "reciprocal_rank": 0.5
+      "reciprocal_rank": 1.0
     },
     {
       "question": "Pourquoi les tokenizers BPE et SentencePiece decoupent-ils certains mots en sous-mots ?",
@@ -113,7 +113,7 @@
       "retrieved_sources": [
         "tokenization",
         "attention",
-        "lstm"
+        "xor"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -127,7 +127,7 @@
       "retrieved_sources": [
         "xor",
         "backpropagation",
-        "attention"
+        "lstm"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -169,7 +169,7 @@
       "retrieved_sources": [
         "rag_local",
         "rag",
-        "attention"
+        "tokenization"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -182,8 +182,8 @@
       ],
       "retrieved_sources": [
         "backpropagation",
-        "lstm",
-        "tokenization"
+        "embeddings",
+        "lstm"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -195,13 +195,13 @@
         "embeddings"
       ],
       "retrieved_sources": [
-        "attention",
         "embeddings",
-        "backpropagation"
+        "camembert_comparison",
+        "rag_local"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
-      "reciprocal_rank": 0.5
+      "reciprocal_rank": 1.0
     },
     {
       "question": "Quelle formule d'attention fait intervenir Q, K, V et la racine de la dimension ?",
@@ -210,7 +210,7 @@
       ],
       "retrieved_sources": [
         "attention",
-        "embeddings",
+        "bow_allocine",
         "backpropagation"
       ],
       "precision_at_3": 0.3333,
@@ -224,8 +224,8 @@
       ],
       "retrieved_sources": [
         "lstm",
-        "embeddings",
-        "attention"
+        "attention",
+        "embeddings"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -238,8 +238,8 @@
       ],
       "retrieved_sources": [
         "fine_tuning",
-        "rag_local",
-        "xor"
+        "xor",
+        "overfitting"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -267,7 +267,7 @@
       "retrieved_sources": [
         "overfitting",
         "xor",
-        "attention"
+        "bow_allocine"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -281,7 +281,7 @@
       "retrieved_sources": [
         "tokenization",
         "attention",
-        "embeddings"
+        "lstm"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -295,7 +295,7 @@
       "retrieved_sources": [
         "xor",
         "lstm",
-        "attention"
+        "overfitting"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -308,8 +308,8 @@
       ],
       "retrieved_sources": [
         "bow_allocine",
-        "rag",
-        "camembert_comparison"
+        "camembert_comparison",
+        "rag"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -337,7 +337,7 @@
       "retrieved_sources": [
         "rag_local",
         "overfitting",
-        "attention"
+        "rag"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,

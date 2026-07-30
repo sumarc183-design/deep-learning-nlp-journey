@@ -16,45 +16,10 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "..", "src"))
 import faiss
 import numpy as np
 from corpus import DOCUMENT_IDS, DOCUMENTS
-from sklearn.feature_extraction.text import TfidfVectorizer
+from lexical import build_lexical_vectorizer
 
 
-STOP_WORDS_FR = [
-    "a",
-    "au",
-    "aux",
-    "avec",
-    "ce",
-    "ces",
-    "comment",
-    "dans",
-    "de",
-    "des",
-    "du",
-    "elle",
-    "en",
-    "est",
-    "et",
-    "il",
-    "la",
-    "le",
-    "les",
-    "peut",
-    "pour",
-    "qu",
-    "que",
-    "quel",
-    "quelle",
-    "qui",
-    "se",
-    "son",
-    "sur",
-    "un",
-    "une",
-]
-
-
-vectorizer = TfidfVectorizer(stop_words=STOP_WORDS_FR)
+vectorizer = build_lexical_vectorizer()
 embeddings = vectorizer.fit_transform(DOCUMENTS).toarray().astype("float32")
 faiss.normalize_L2(embeddings)
 

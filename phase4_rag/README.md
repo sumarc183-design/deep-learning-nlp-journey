@@ -21,6 +21,7 @@ une reponse extractive simple.
 - `src/02_rag_pipeline.py` : pipeline RAG avec appel LLM optionnel.
 - `eval_dataset.jsonl` : questions annotees et sources attendues.
 - `evaluate_retrieval.py` : Precision@K, Recall@K et MRR sans cle API.
+- `evaluate_refusal.py` : acceptation valide et refus des questions hors corpus.
 - `exercices/01_rag_sans_cle_api.py` : RAG local sans cle API.
 - `exercices/02_embeddings_semantiques.py` : comparaison TF-IDF vs embeddings semantiques.
 - `exercices/03_mini_chatbot_rag_local.py` : mini chatbot RAG local.
@@ -33,6 +34,7 @@ python phase4_rag/exercices/01_rag_sans_cle_api.py
 python phase4_rag/exercices/02_embeddings_semantiques.py
 python phase4_rag/exercices/03_mini_chatbot_rag_local.py
 python phase4_rag/evaluate_retrieval.py
+python phase4_rag/evaluate_refusal.py --no-write
 ```
 
 Resultats publies sur 24 questions annotees avec `top-k=3` :
@@ -41,10 +43,21 @@ Resultats publies sur 24 questions annotees avec `top-k=3` :
 |---|---:|
 | Precision@3 moyenne | 0.333 |
 | Recall@3 moyenne | 1.000 |
-| MRR | 0.958 |
+| MRR | 1.000 |
 
-Les 24 sources attendues sont retrouvees dans le top 3. La bonne source est
-classee premiere pour 22 questions et deuxieme pour 2 questions.
+Les 24 sources attendues sont retrouvees dans le top 3 et classees premieres.
+
+Evaluation du refus au seuil `0.16` :
+
+| Metrique | Valeur |
+|---|---:|
+| Acceptation des 24 questions connues | 1.000 |
+| Refus des 10 questions hors corpus | 1.000 |
+| Balanced accuracy | 1.000 |
+
+Le score valide minimum est `0.1912` et le score hors corpus maximum `0.1523`.
+La separation est correcte sur ce jeu, mais le seuil doit etre revalide quand
+le corpus ou les formulations changent.
 
 ## Avec une cle API
 

@@ -21,4 +21,16 @@ def test_annotated_dataset_retrieves_every_expected_source(load_script):
 
     assert results["summary"]["question_count"] == 24
     assert results["summary"]["mean_recall_at_3"] == 1.0
-    assert results["summary"]["mrr"] >= 0.9
+    assert results["summary"]["mrr"] == 1.0
+
+
+def test_refusal_evaluation_separates_known_and_unknown_questions(load_script):
+    evaluation = load_script("phase4_rag/evaluate_refusal.py")
+
+    summary = evaluation.evaluate(threshold=0.16)["summary"]
+
+    assert summary["in_scope_count"] == 24
+    assert summary["out_of_scope_count"] == 10
+    assert summary["in_scope_acceptance_rate"] == 1.0
+    assert summary["out_of_scope_refusal_rate"] == 1.0
+    assert summary["balanced_accuracy"] == 1.0

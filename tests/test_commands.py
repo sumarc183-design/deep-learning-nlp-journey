@@ -27,6 +27,11 @@ FIGURE_COMMAND_CASES = [
         ["--no-write"],
         "rag_retrieval_metrics.png",
     ),
+    (
+        "phase4_rag/evaluate_refusal.py",
+        ["--no-write"],
+        "rag_refusal_metrics.png",
+    ),
 ]
 
 
@@ -66,7 +71,7 @@ def test_rag_evaluation_command_runs_without_writing_results():
     assert completed.returncode == 0, completed.stderr
     assert "Precision@3 moyenne : 0.333" in completed.stdout
     assert "Recall@3 moyenne : 1.000" in completed.stdout
-    assert "MRR : 0.958" in completed.stdout
+    assert "MRR : 1.000" in completed.stdout
 
 
 @pytest.mark.parametrize(

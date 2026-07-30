@@ -20,51 +20,16 @@ import sys
 
 import faiss
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "src"))
 from corpus import DOCUMENTS
-
-
-STOP_WORDS_FR = [
-    "a",
-    "au",
-    "aux",
-    "avec",
-    "ce",
-    "ces",
-    "comment",
-    "dans",
-    "de",
-    "des",
-    "du",
-    "elle",
-    "en",
-    "est",
-    "et",
-    "il",
-    "la",
-    "le",
-    "les",
-    "peut",
-    "pour",
-    "qu",
-    "que",
-    "quel",
-    "quelle",
-    "qui",
-    "se",
-    "son",
-    "sur",
-    "un",
-    "une",
-]
+from lexical import build_lexical_vectorizer
 
 
 class MiniRAG:
     def __init__(self, documents):
         self.documents = documents
-        self.vectorizer = TfidfVectorizer(stop_words=STOP_WORDS_FR)
+        self.vectorizer = build_lexical_vectorizer()
         self.embeddings = self.vectorizer.fit_transform(documents).toarray().astype("float32")
         faiss.normalize_L2(self.embeddings)
 

@@ -1,0 +1,320 @@
+{
+  "summary": {
+    "threshold": 0.16,
+    "in_scope_count": 24,
+    "out_of_scope_count": 10,
+    "in_scope_acceptance_rate": 1.0,
+    "out_of_scope_refusal_rate": 1.0,
+    "balanced_accuracy": 1.0,
+    "false_refusal_count": 0,
+    "false_acceptance_count": 0
+  },
+  "details": [
+    {
+      "question": "Comment la backpropagation calcule-t-elle les gradients du reseau ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.3262,
+      "top_source": "backpropagation",
+      "correct": true
+    },
+    {
+      "question": "A quoi sert un embedding pour representer un mot ou un token ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.3205,
+      "top_source": "embeddings",
+      "correct": true
+    },
+    {
+      "question": "Comment le mecanisme d'attention utilise-t-il les projections Q, K et V ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.3599,
+      "top_source": "attention",
+      "correct": true
+    },
+    {
+      "question": "Comment un LSTM conserve-t-il l'ordre des mots d'une sequence ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.3294,
+      "top_source": "lstm",
+      "correct": true
+    },
+    {
+      "question": "En quoi consiste le fine-tuning d'un modele pre-entraine ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.4277,
+      "top_source": "fine_tuning",
+      "correct": true
+    },
+    {
+      "question": "Que combine le Retrieval-Augmented Generation pour produire une reponse ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.5194,
+      "top_source": "rag",
+      "correct": true
+    },
+    {
+      "question": "Comment reconnaitre le sur-apprentissage d'un modele ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.2175,
+      "top_source": "overfitting",
+      "correct": true
+    },
+    {
+      "question": "Pourquoi les tokenizers BPE et SentencePiece decoupent-ils certains mots en sous-mots ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.4851,
+      "top_source": "tokenization",
+      "correct": true
+    },
+    {
+      "question": "Pourquoi XOR necessite-t-il une couche cachee et une non-linearite ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.485,
+      "top_source": "xor",
+      "correct": true
+    },
+    {
+      "question": "Quelle accuracy la baseline Bag of Words atteint-elle avec 5000 avis Allocine ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.485,
+      "top_source": "bow_allocine",
+      "correct": true
+    },
+    {
+      "question": "Pourquoi CamemBERT peut-il faire moins bien que Bag of Words avec peu d'exemples ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.5143,
+      "top_source": "camembert_comparison",
+      "correct": true
+    },
+    {
+      "question": "Comment le mini chatbot RAG local utilise-t-il FAISS sans cle API ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.5684,
+      "top_source": "rag_local",
+      "correct": true
+    },
+    {
+      "question": "Quelle regle mathematique permet a la backpropagation de remonter de la sortie vers l'entree ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.4576,
+      "top_source": "backpropagation",
+      "correct": true
+    },
+    {
+      "question": "Quelle mesure peut-on utiliser pour comparer la proximite de deux embeddings ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.1912,
+      "top_source": "embeddings",
+      "correct": true
+    },
+    {
+      "question": "Quelle formule d'attention fait intervenir Q, K, V et la racine de la dimension ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.3102,
+      "top_source": "attention",
+      "correct": true
+    },
+    {
+      "question": "Quel etat un LSTM maintient-il pendant le traitement d'une sequence mot par mot ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.4298,
+      "top_source": "lstm",
+      "correct": true
+    },
+    {
+      "question": "Pourquoi utilise-t-on un faible taux d'apprentissage pendant le fine-tuning ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.371,
+      "top_source": "fine_tuning",
+      "correct": true
+    },
+    {
+      "question": "Pourquoi un systeme RAG s'appuie-t-il sur des documents reels plutot que sur la seule memoire du modele ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.4829,
+      "top_source": "rag",
+      "correct": true
+    },
+    {
+      "question": "Comment appelle-t-on le cas ou les performances sont bonnes sur le train mais mauvaises sur des donnees jamais vues ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.5471,
+      "top_source": "overfitting",
+      "correct": true
+    },
+    {
+      "question": "Comment BPE ou SentencePiece permettent-ils de gerer les mots rares ou inconnus ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.5417,
+      "top_source": "tokenization",
+      "correct": true
+    },
+    {
+      "question": "Quelles portes logiques sont faciles a apprendre, contrairement a XOR ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.4168,
+      "top_source": "xor",
+      "correct": true
+    },
+    {
+      "question": "Quel modele simple atteint environ 89% d'accuracy avec 5000 avis Allocine ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.5568,
+      "top_source": "bow_allocine",
+      "correct": true
+    },
+    {
+      "question": "Quelle partie de CamemBERT doit encore apprendre quand on dispose de peu d'exemples et d'une seule epoch ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.5064,
+      "top_source": "camembert_comparison",
+      "correct": true
+    },
+    {
+      "question": "Quel type de reponse le mini chatbot local produit-il lorsqu'aucune cle API n'est disponible ?",
+      "scope": "in_scope",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "top_score": 0.4638,
+      "top_source": "rag_local",
+      "correct": true
+    },
+    {
+      "question": "Quel est le prix du Bitcoin aujourd'hui ?",
+      "scope": "out_of_scope",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "top_score": 0.0737,
+      "top_source": "tokenization",
+      "correct": true
+    },
+    {
+      "question": "Quel temps fera-t-il demain a Paris ?",
+      "scope": "out_of_scope",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "top_score": 0.064,
+      "top_source": "overfitting",
+      "correct": true
+    },
+    {
+      "question": "Comment preparer un gateau au chocolat ?",
+      "scope": "out_of_scope",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "top_score": 0.0873,
+      "top_source": "tokenization",
+      "correct": true
+    },
+    {
+      "question": "A quelle heure part le prochain train pour Lyon ?",
+      "scope": "out_of_scope",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "top_score": 0.1518,
+      "top_source": "embeddings",
+      "correct": true
+    },
+    {
+      "question": "Quel est le score du dernier match de football ?",
+      "scope": "out_of_scope",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "top_score": 0.1523,
+      "top_source": "attention",
+      "correct": true
+    },
+    {
+      "question": "Qui est le president actuel de la France ?",
+      "scope": "out_of_scope",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "top_score": 0.1227,
+      "top_source": "lstm",
+      "correct": true
+    },
+    {
+      "question": "Quelle est la derniere version stable de Python ?",
+      "scope": "out_of_scope",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "top_score": 0.1325,
+      "top_source": "backpropagation",
+      "correct": true
+    },
+    {
+      "question": "Quel traitement prendre contre une migraine ?",
+      "scope": "out_of_scope",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "top_score": 0.1476,
+      "top_source": "lstm",
+      "correct": true
+    },
+    {
+      "question": "Comment regler l'ouverture d'un appareil photo ?",
+      "scope": "out_of_scope",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "top_score": 0.0821,
+      "top_source": "backpropagation",
+      "correct": true
+    },
+    {
+      "question": "Quand faut-il planter des tomates dans un jardin ?",
+      "scope": "out_of_scope",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "top_score": 0.1439,
+      "top_source": "overfitting",
+      "correct": true
+    }
+  ]
+}

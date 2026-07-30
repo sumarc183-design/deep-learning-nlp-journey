@@ -17,6 +17,7 @@ Ces commandes ne telechargent aucun modele et ne demandent aucune cle API.
 | Attention NumPy | `python phase3_transformers/src/01_attention_from_scratch.py` |
 | RAG extractif | `python phase4_rag/exercices/01_rag_sans_cle_api.py` |
 | Evaluation RAG | `python phase4_rag/evaluate_retrieval.py --no-write` |
+| Evaluation du refus RAG | `python phase4_rag/evaluate_refusal.py --no-write` |
 | Chatbot, question unique | `python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Qu'est-ce que le RAG ?"` |
 
 ## PyTorch local

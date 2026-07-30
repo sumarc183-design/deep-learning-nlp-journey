@@ -114,7 +114,7 @@ fine-tuning d'un modele pre-entraine.
 **A ameliorer** :
 - diversifier les formulations au-dela des deux questions actuelles par document ;
 - comparer les metriques TF-IDF aux embeddings semantiques ;
-- tester des questions hors corpus ;
+- elargir les questions hors corpus avec des formulations plus adversariales ;
 - ajouter une evaluation de faithfulness ;
 - separer clairement les sources citees de la reponse generee.
 
@@ -146,6 +146,6 @@ fine-tuning d'un modele pre-entraine.
 - Enrichir progressivement les tests des fonctions pedagogiques importantes.
 - Augmenter le nombre de seeds pour estimer plus finement la dispersion.
 - Centraliser davantage les resultats dans des fichiers de rapport.
-- Ajouter des questions multi-sources et davantage de questions hors corpus.
+- Ajouter des questions multi-sources et recalibrer le seuil sur plus de donnees.
 - Documenter les dependances qui telechargent des ressources externes.
 - Ajouter une petite demo finale qui interroge le mini corpus RAG.

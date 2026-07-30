@@ -156,11 +156,11 @@ python phase4_rag/evaluate_retrieval.py
 |---|---:|
 | Precision@3 moyenne | 0.333 |
 | Recall@3 moyenne | 1.000 |
-| MRR | 0.958 |
+| MRR | 1.000 |
 
 Chaque question possede une seule source pertinente attendue parmi trois
 resultats, ce qui explique la Precision@3 de 0.333. Toutes les sources sont
-retrouvees dans le top 3 et 22 questions sur 24 placent la bonne source au
+retrouvees dans le top 3 et les 24 questions placent la bonne source au
 premier rang. Les resultats detailles sont publies dans
 `reports/rag_retrieval_metrics.json`.
 
@@ -186,6 +186,13 @@ performance generale.
 
 ![Metriques de retrieval RAG offline](reports/figures/rag_retrieval_metrics.png)
 
+Avec le seuil lexical `0.16`, les 24 questions connues sont acceptees et les
+10 questions hors corpus sont refusees : balanced accuracy `1.000`, sans faux
+refus ni fausse acceptation. Ce seuil reste calibre sur un petit jeu de 34
+questions et devra etre revalide si le corpus evolue.
+
+![Evaluation du refus RAG](reports/figures/rag_refusal_metrics.png)
+
 Pour les regenerer :
 
 ```bash
@@ -193,4 +200,5 @@ python phase1_fondamentaux/01_reseau_from_scratch_numpy.py --save-figure reports
 python phase1_fondamentaux/03_experience_seeds_numpy.py --output reports/xor_seed_results.json --save-figure reports/figures/xor_seed_stability.png
 python phase3_transformers/src/02_fine_tuning_camembert.py --epochs 20 --metrics-output reports/camembert_metrics.json --save-confusion-matrix reports/figures/camembert_confusion_matrix.png
 python phase4_rag/evaluate_retrieval.py --no-write --save-figure reports/figures/rag_retrieval_metrics.png
+python phase4_rag/evaluate_refusal.py --no-write --save-figure reports/figures/rag_refusal_metrics.png
 ```

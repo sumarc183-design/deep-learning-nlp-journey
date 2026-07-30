@@ -104,8 +104,10 @@ Points compris :
 - TF-IDF est simple et rapide mais depend beaucoup des mots exacts ;
 - les embeddings semantiques capturent mieux le sens ;
 - le mini chatbot local permet de tester un RAG sans cle API.
-- l'evaluation annotee retrouve les 24 sources attendues dans le top 3, avec
-  Recall@3 = 1.000 et MRR = 0.958.
+- l'evaluation annotee retrouve les 24 sources attendues au premier rang, avec
+  Recall@3 = 1.000 et MRR = 1.000 ;
+- au seuil 0.16, les 24 questions connues sont acceptees et les 10 questions
+  hors corpus sont refusees, soit une balanced accuracy de 1.000.
 
 ## Competences acquises
 
@@ -134,7 +136,7 @@ Points compris :
 Continuer a faire evoluer cette demo portfolio :
 
 - brancher un vrai corpus personnel ;
-- ajouter des questions multi-sources et davantage de questions hors corpus ;
+- ajouter des questions multi-sources et recalibrer le seuil sur plus de donnees ;
 - evaluer CamemBERT sur un jeu de test beaucoup plus grand ;
 - ajouter une interface web optionnelle ;
 - confirmer la stabilite sur des problemes et datasets plus realistes.
