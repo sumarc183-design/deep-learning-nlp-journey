@@ -126,10 +126,9 @@ Points compris :
 
 ## Prochaine evolution possible
 
-Transformer ce projet en demo portfolio :
+Continuer a faire evoluer cette demo portfolio :
 
-- ajouter une interface CLI ou web plus propre ;
 - brancher un vrai corpus personnel ;
 - enrichir les tests automatises et l'evaluation RAG ;
-- ajouter une evaluation RAG avec questions attendues ;
-- publier le projet avec captures d'ecran et explications.
+- ajouter une interface web optionnelle ;
+- publier des captures d'ecran des principales experiences.

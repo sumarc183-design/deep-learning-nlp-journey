@@ -1,0 +1,57 @@
+# Project Card - Deep Learning NLP Journey
+
+## Resume en une phrase
+
+Parcours pedagogique executable qui reconstruit progressivement les briques du
+deep learning applique au NLP : reseaux NumPy, PyTorch, Bag of Words, LSTM,
+attention, CamemBERT et RAG local avec evaluation annotee.
+
+## Objectif
+
+Montrer non seulement comment utiliser des bibliotheques modernes, mais aussi
+comprendre les mecanismes qu'elles automatisent et comparer chaque approche a
+une baseline plus simple.
+
+## Progression technique
+
+1. Implementer forward pass, loss et backpropagation avec NumPy.
+2. Reproduire le meme apprentissage avec l'autograd PyTorch.
+3. Construire une baseline NLP Bag of Words avant le LSTM.
+4. Coder scaled dot-product attention et multi-head attention a la main.
+5. Fine-tuner CamemBERT et le comparer a une baseline classique.
+6. Construire un RAG TF-IDF + FAISS, avec et sans generation LLM.
+
+## Preuves reproductibles
+
+- 15 tests unitaires, d'integration et de commandes offline.
+- GitHub Actions avec dependances minimales, sans telechargement de modele.
+- 12 questions RAG annotees et 12 documents avec identifiants stables.
+- Recall@3 = 1.000 et MRR = 0.958 sur l'evaluation locale publiee.
+- Mini chatbot capable de citer le corpus et de refuser une question hors sujet.
+- Documentation des decisions techniques et des limites par phase.
+
+## Commandes de demonstration
+
+```powershell
+pytest -q
+python phase4_rag\exercices\03_mini_chatbot_rag_local.py --question "Qu'est-ce que le RAG ?"
+python phase4_rag\evaluate_retrieval.py --no-write
+```
+
+Le catalogue complet se trouve dans [commands.md](commands.md).
+
+## Limites assumees
+
+- Le corpus et les datasets locaux sont pedagogiques et de petite taille.
+- Les performances ne sont pas transposables directement en production.
+- CamemBERT et les embeddings semantiques demandent des telechargements.
+- Les appels LLM dependent d'une cle API creditee.
+- La CI ne lance volontairement pas les entrainements lourds.
+
+## Ce que le projet demontre
+
+- comprehension des fondations mathematiques du deep learning ;
+- comparaison rigoureuse entre baseline et modele complexe ;
+- manipulation de PyTorch, Hugging Face, FAISS et scikit-learn ;
+- conception d'un RAG local testable sans cle API ;
+- evaluation, reproductibilite, CI et communication des limites.

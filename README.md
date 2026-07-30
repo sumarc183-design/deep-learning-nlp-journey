@@ -6,6 +6,21 @@ Projet fil rouge pour apprendre le deep learning applique au NLP, depuis
 les bases mathematiques jusqu'aux briques modernes : embeddings,
 Transformers, fine-tuning et RAG.
 
+**Commencer ici** : [Project Card](docs/project_card.md) ·
+[Catalogue des commandes](docs/commands.md) ·
+[Limites](docs/limitations.md) · [Decisions techniques](docs/decisions.md)
+
+## Demonstration rapide
+
+```powershell
+pytest -q
+python phase4_rag\exercices\03_mini_chatbot_rag_local.py --question "Qu'est-ce que le RAG ?"
+python phase4_rag\evaluate_retrieval.py --no-write
+```
+
+Ces trois commandes verifient le projet, interrogent le mini RAG sans cle API
+et reproduisent ses metriques annotees.
+
 ## Roadmap
 
 ### Phase 1 - Fondamentaux
@@ -40,6 +55,7 @@ Transformers, fine-tuning et RAG.
 - [x] Exercice : remplacer TF-IDF par des embeddings semantiques
 - [x] Bonus : mini chatbot RAG local
 - [x] Bonus : corpus enrichi avec des notes du projet
+- [x] Evaluation annotee avec Precision@K, Recall@K et MRR
 
 ## Structure
 
@@ -64,6 +80,9 @@ phase4_rag/
 
 reports/
   synthese_deep_learning_nlp.md
+
+tests/
+  tests unitaires, RAG et smoke tests de commandes
 ```
 
 ## Installation
