@@ -46,3 +46,27 @@ PHRASES_TEST = [
     "décevant et mal emballé",
 ]
 LABELS_TEST = [1, 0, 1, 0]
+
+# Jeu plus large reserve a l'evaluation CamemBERT. Il reste pedagogique, mais
+# evite de publier une matrice de confusion fondee sur seulement 4 exemples.
+PHRASES_TEST_CAMEMBERT = PHRASES_TEST + [
+    # Positifs
+    "service impeccable et equipe tres reactive",
+    "colis recu rapidement en parfait etat",
+    "article robuste et agreable a utiliser",
+    "achat reussi je suis pleinement satisfait",
+    "fonctionne parfaitement depuis le premier jour",
+    "qualite remarquable pour ce tarif",
+    "experience fluide et tres positive",
+    "je racheterais ce produit sans hesiter",
+    # Negatifs
+    "produit inutilisable des la premiere utilisation",
+    "colis arrive en retard et fortement endommage",
+    "article fragile et desagreable a utiliser",
+    "je regrette vraiment cet achat",
+    "service lent et equipe impossible a joindre",
+    "ne fonctionne deja plus apres un jour",
+    "qualite mediocre pour un prix excessif",
+    "experience penible je ne recommande absolument pas",
+]
+LABELS_TEST_CAMEMBERT = LABELS_TEST + [1] * 8 + [0] * 8

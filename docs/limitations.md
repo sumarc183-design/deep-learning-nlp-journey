@@ -83,8 +83,8 @@ fine-tuning d'un modele pre-entraine.
   evalue correctement.
 
 **A ameliorer** :
-- journaliser les metriques d'entrainement ;
-- evaluer la matrice de confusion sur un jeu de test beaucoup plus grand ;
+- journaliser l'historique complet des metriques d'entrainement ;
+- evaluer le modele sur un dataset reel beaucoup plus grand ;
 - comparer plusieurs tailles de jeu d'entrainement ;
 - sauvegarder clairement les modeles fine-tunes ou expliquer pourquoi ils ne
   sont pas versionnes.

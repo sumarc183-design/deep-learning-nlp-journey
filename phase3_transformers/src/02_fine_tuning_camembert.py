@@ -33,7 +33,12 @@ from transformers import (
 )
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "..", "phase2_nlp_classique", "src"))
-from dataset import PHRASES, LABELS, PHRASES_TEST, LABELS_TEST
+from dataset import (
+    PHRASES,
+    LABELS,
+    PHRASES_TEST_CAMEMBERT,
+    LABELS_TEST_CAMEMBERT,
+)
 
 
 parser = argparse.ArgumentParser(description="Fine-tune CamemBERT et evalue ses predictions.")
@@ -66,7 +71,10 @@ print("Modèle chargé avec succès.")
 # il utilise du "subword tokenization" (SentencePiece), qui découpe même
 # les mots inconnus en morceaux plus petits mais reconnaissables.
 train_dataset = Dataset.from_dict({"text": PHRASES, "label": LABELS})
-test_dataset = Dataset.from_dict({"text": PHRASES_TEST, "label": LABELS_TEST})
+test_dataset = Dataset.from_dict({
+    "text": PHRASES_TEST_CAMEMBERT,
+    "label": LABELS_TEST_CAMEMBERT,
+})
 
 
 def tokenize(batch):
@@ -130,9 +138,9 @@ print(resultats)
 
 prediction_output = trainer.predict(test_dataset)
 predictions = np.argmax(prediction_output.predictions, axis=-1)
-matrix = confusion_matrix(LABELS_TEST, predictions, labels=[0, 1])
+matrix = confusion_matrix(LABELS_TEST_CAMEMBERT, predictions, labels=[0, 1])
 precision, recall, f1, _ = precision_recall_fscore_support(
-    LABELS_TEST,
+    LABELS_TEST_CAMEMBERT,
     predictions,
     average="macro",
     zero_division=0,
@@ -153,7 +161,7 @@ metrics_payload = {
         "epochs": args.epochs,
         "seed": SEED,
         "train_size": len(PHRASES),
-        "test_size": len(PHRASES_TEST),
+        "test_size": len(PHRASES_TEST_CAMEMBERT),
     },
     "metrics": {
         "accuracy": round(float(resultats["eval_accuracy"]), 4),
@@ -169,7 +177,11 @@ metrics_payload = {
             "expected_label": int(expected),
             "predicted_label": int(predicted),
         }
-        for text, expected, predicted in zip(PHRASES_TEST, LABELS_TEST, predictions)
+        for text, expected, predicted in zip(
+            PHRASES_TEST_CAMEMBERT,
+            LABELS_TEST_CAMEMBERT,
+            predictions,
+        )
     ],
 }
 
@@ -210,7 +222,7 @@ if args.save_confusion_matrix:
     fig.text(
         left,
         0.89,
-        f"Jeu pedagogique : {len(PHRASES_TEST)} phrases de test, seed {SEED}",
+        f"Jeu pedagogique : {len(PHRASES_TEST_CAMEMBERT)} phrases de test, seed {SEED}",
         color="#4B5563",
         fontsize=10,
     )

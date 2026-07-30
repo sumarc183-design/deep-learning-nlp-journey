@@ -7,6 +7,7 @@ les bases mathematiques jusqu'aux briques modernes : embeddings,
 Transformers, fine-tuning et RAG.
 
 **Commencer ici** : [Project Card](docs/project_card.md) ·
+[Synthese finale](docs/synthese_finale.md) ·
 [Catalogue des commandes](docs/commands.md) ·
 [Limites](docs/limitations.md) · [Decisions techniques](docs/decisions.md)
 
@@ -177,10 +178,11 @@ avec un ecart-type de `0.000400`.
 ![Stabilite du reseau XOR selon la seed](reports/figures/xor_seed_stability.png)
 
 Apres 20 epochs sur le mini corpus pedagogique, CamemBERT classe correctement
-les 2 avis negatifs et les 2 avis positifs du jeu de test. Accuracy, precision
-macro, recall macro et F1 macro valent `1.000`. Ce resultat illustre le
-fine-tuning, mais les 4 phrases de test sont insuffisantes pour estimer une
-performance generale.
+les 10 avis negatifs et les 10 avis positifs du jeu de test. Accuracy,
+precision macro, recall macro et F1 macro valent `1.000`, avec une matrice de
+confusion `[[10, 0], [0, 10]]`. Ce resultat illustre le fine-tuning sur un jeu
+equilibre jamais vu pendant l'entrainement, mais 20 phrases pedagogiques restent
+insuffisantes pour estimer une performance generale.
 
 ![Matrice de confusion CamemBERT](reports/figures/camembert_confusion_matrix.png)
 
