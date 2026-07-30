@@ -77,6 +77,8 @@ Experience importante :
 - CamemBERT fine-tune sur le mini corpus pedagogique atteint 100% sur les
   20 phrases du jeu de test equilibre, avec une matrice
   `[[10, 0], [0, 10]]` et un F1 macro de 1.000 ;
+- l'accuracy passe de 0.50 a 0.80 a l'epoch 9, puis a 1.00 a l'epoch 10,
+  tandis que les losses d'entrainement et d'evaluation diminuent ensemble ;
 - ce resultat porte encore sur un petit jeu pedagogique et ne mesure pas une
   performance de generalisation ;
 - sur Allocine avec seulement 100 exemples et 1 epoch, CamemBERT peut faire

@@ -186,6 +186,13 @@ insuffisantes pour estimer une performance generale.
 
 ![Matrice de confusion CamemBERT](reports/figures/camembert_confusion_matrix.png)
 
+L'historique par epoch montre une accuracy de `0.50` jusqu'a l'epoch 8, `0.80`
+a l'epoch 9, puis `1.00` a partir de l'epoch 10. Les losses d'entrainement et
+d'evaluation diminuent ensemble jusqu'a environ `0.46`, sans divergence visible
+sur cette experience.
+
+![Courbes d'apprentissage CamemBERT](reports/figures/camembert_training_curve.png)
+
 ![Metriques de retrieval RAG offline](reports/figures/rag_retrieval_metrics.png)
 
 Avec le seuil lexical `0.16`, les 24 questions connues sont acceptees et les
@@ -200,7 +207,7 @@ Pour les regenerer :
 ```bash
 python phase1_fondamentaux/01_reseau_from_scratch_numpy.py --save-figure reports/figures/xor_loss_curve.png
 python phase1_fondamentaux/03_experience_seeds_numpy.py --output reports/xor_seed_results.json --save-figure reports/figures/xor_seed_stability.png
-python phase3_transformers/src/02_fine_tuning_camembert.py --epochs 20 --metrics-output reports/camembert_metrics.json --save-confusion-matrix reports/figures/camembert_confusion_matrix.png
+python phase3_transformers/src/02_fine_tuning_camembert.py --epochs 20 --metrics-output reports/camembert_metrics.json --history-output reports/camembert_training_history.json --save-confusion-matrix reports/figures/camembert_confusion_matrix.png --save-training-curve reports/figures/camembert_training_curve.png
 python phase4_rag/evaluate_retrieval.py --no-write --save-figure reports/figures/rag_retrieval_metrics.png
 python phase4_rag/evaluate_refusal.py --no-write --save-figure reports/figures/rag_refusal_metrics.png
 ```

@@ -83,8 +83,9 @@ fine-tuning d'un modele pre-entraine.
   evalue correctement.
 
 **A ameliorer** :
-- journaliser l'historique complet des metriques d'entrainement ;
 - evaluer le modele sur un dataset reel beaucoup plus grand ;
+- separer un jeu de validation pour le suivi par epoch et un jeu de test final
+  consulte une seule fois ;
 - comparer plusieurs tailles de jeu d'entrainement ;
 - sauvegarder clairement les modeles fine-tunes ou expliquer pourquoi ils ne
   sont pas versionnes.
@@ -137,7 +138,7 @@ fine-tuning d'un modele pre-entraine.
 
 **Presentation portfolio** :
 - le README publie des courbes XOR, une matrice de confusion CamemBERT et les
-  metriques du retrieval RAG ;
+  courbes d'apprentissage CamemBERT et les metriques du retrieval RAG ;
 - une interface demo ou un notebook final rendrait le parcours plus facile a
   presenter rapidement.
 

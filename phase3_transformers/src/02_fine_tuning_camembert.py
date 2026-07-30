@@ -39,6 +39,7 @@ from dataset import (
     PHRASES_TEST_CAMEMBERT,
     LABELS_TEST_CAMEMBERT,
 )
+from training_history import extract_training_history, save_training_curve
 
 
 parser = argparse.ArgumentParser(description="Fine-tune CamemBERT et evalue ses predictions.")
@@ -46,6 +47,8 @@ parser.add_argument("--epochs", type=int, default=20)
 parser.add_argument("--output-dir", type=Path, default=Path("resultats_finetuning"))
 parser.add_argument("--metrics-output", type=Path)
 parser.add_argument("--save-confusion-matrix", type=Path)
+parser.add_argument("--history-output", type=Path)
+parser.add_argument("--save-training-curve", type=Path)
 args = parser.parse_args()
 
 # ============================================================
@@ -138,6 +141,7 @@ print(resultats)
 
 prediction_output = trainer.predict(test_dataset)
 predictions = np.argmax(prediction_output.predictions, axis=-1)
+training_history = extract_training_history(trainer.state.log_history)
 matrix = confusion_matrix(LABELS_TEST_CAMEMBERT, predictions, labels=[0, 1])
 precision, recall, f1, _ = precision_recall_fscore_support(
     LABELS_TEST_CAMEMBERT,
@@ -171,6 +175,7 @@ metrics_payload = {
     },
     "confusion_matrix": matrix.tolist(),
     "label_order": ["negatif", "positif"],
+    "training_history": training_history,
     "predictions": [
         {
             "text": text,
@@ -192,6 +197,27 @@ if args.metrics_output:
         encoding="utf-8",
     )
     print(f"Metriques ecrites dans : {args.metrics_output}")
+
+if args.history_output:
+    args.history_output.parent.mkdir(parents=True, exist_ok=True)
+    history_payload = {
+        "configuration": metrics_payload["configuration"],
+        "history": training_history,
+    }
+    args.history_output.write_text(
+        json.dumps(history_payload, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(f"Historique ecrit dans : {args.history_output}")
+
+if args.save_training_curve:
+    save_training_curve(
+        training_history,
+        args.save_training_curve,
+        model_name=NOM_MODELE,
+        seed=SEED,
+    )
+    print(f"Courbe d'apprentissage enregistree dans : {args.save_training_curve}")
 
 if args.save_confusion_matrix:
     import matplotlib.pyplot as plt

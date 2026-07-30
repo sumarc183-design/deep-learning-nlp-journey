@@ -9,7 +9,7 @@ par phase dans `docs/limitations.md`.
 
 Le projet fournit un parcours executable allant d'un reseau NumPy code a la
 main jusqu'a CamemBERT et a un RAG local TF-IDF + FAISS. Les experiences
-offline sont reproductibles sans cle API et couvertes par 19 tests. Le
+offline sont reproductibles sans cle API et couvertes par 22 tests. Le
 retrieval retrouve la bonne source au premier rang sur 24 questions annotees.
 Au seuil lexical `0.16`, les 24 questions connues sont acceptees et les 10
 questions hors corpus sont refusees.
@@ -22,7 +22,7 @@ donnees reelles de grande taille.
 
 | Composant | Mesure | Resultat | Perimetre |
 |---|---|---:|---|
-| Tests offline | Suite pytest | 19 tests passes | Sans modele ou dataset a telecharger |
+| Tests offline | Suite pytest | 22 tests passes | Sans modele ou dataset a telecharger |
 | Reseau XOR | Convergences | 5/5 | Seeds 1, 7, 21, 42, 99 |
 | Reseau XOR | Loss finale | 0.001980 +/- 0.000400 | Moyenne et ecart-type sur 5 seeds |
 | CamemBERT | Accuracy / F1 macro | 1.000 / 1.000 | 20 phrases de test equilibrees, matrice `[[10, 0], [0, 10]]` |
@@ -45,6 +45,7 @@ classement.
 | CI sans verification des figures | Installation de Matplotlib et generation reelle de PNG en test | Courbes XOR et figures RAG couvertes en CI |
 | Resultats lies a une seule initialisation | Seeds explicites et experience sur 5 seeds | 5/5 convergences XOR, dispersion publiee |
 | Evaluation CamemBERT limitee a 4 phrases | Jeu de test dedie porte a 20 phrases equilibrees | 20/20 predictions correctes, F1 macro = 1.000 |
+| Apprentissage CamemBERT peu observable | Historique JSON et courbes par epoch | Accuracy de 0.50 a 1.00, losses de ~0.70 a ~0.46 |
 | Evaluation RAG limitee a 12 formulations | Jeu porte a 24 questions annotees | Recall@3 = 1.000 |
 | Deux sources parfois classees deuxiemes | Retrieval lexical mots + caracteres et normalisation NFKD | MRR passe de 0.958 a 1.000 |
 | Refus teste sur une seule question | 10 questions hors corpus et metrique equilibree | Balanced accuracy passe de 0.879 a 1.000 apres amelioration lexicale |
@@ -71,6 +72,8 @@ reste faible et devra etre revalidee si le corpus change.
 classification binaire. Le fine-tuning utilise une seed fixe, un faible taux
 d'apprentissage et 20 epochs sur 20 phrases d'entrainement. L'evaluation porte
 sur 20 autres phrases, equilibrees entre 10 avis positifs et 10 negatifs.
+L'accuracy atteint 0.80 a l'epoch 9 puis 1.00 a l'epoch 10 ; les losses
+d'entrainement et d'evaluation diminuent ensuite sans divergence visible.
 
 ## Limites assumees
 
@@ -85,6 +88,8 @@ sur 20 autres phrases, equilibrees entre 10 avis positifs et 10 negatifs.
 - La preuve CamemBERT porte sur seulement 20 phrases pedagogiques construites
   manuellement. Le score parfait doit etre confirme sur un dataset reel plus
   grand, plus varie et totalement independant.
+- Le meme jeu CamemBERT est observe a chaque epoch puis utilise pour les
+  metriques finales. Une evaluation rigoureuse doit separer validation et test.
 - Les entrainements Hugging Face sont lents sur CPU et absents de la CI pour
   eviter les telechargements lourds.
 - La generation avec un LLM externe depend d'une cle API creditee ; les
@@ -111,7 +116,7 @@ sur 20 autres phrases, equilibrees entre 10 avis positifs et 10 negatifs.
 ```bash
 pytest -q
 python phase1_fondamentaux/03_experience_seeds_numpy.py --output reports/xor_seed_results.json --save-figure reports/figures/xor_seed_stability.png
-python phase3_transformers/src/02_fine_tuning_camembert.py --epochs 20 --metrics-output reports/camembert_metrics.json --save-confusion-matrix reports/figures/camembert_confusion_matrix.png
+python phase3_transformers/src/02_fine_tuning_camembert.py --epochs 20 --metrics-output reports/camembert_metrics.json --history-output reports/camembert_training_history.json --save-confusion-matrix reports/figures/camembert_confusion_matrix.png --save-training-curve reports/figures/camembert_training_curve.png
 python phase4_rag/evaluate_retrieval.py --output reports/rag_retrieval_metrics.json --save-figure reports/figures/rag_retrieval_metrics.png
 python phase4_rag/evaluate_refusal.py --output reports/rag_refusal_metrics.json --save-figure reports/figures/rag_refusal_metrics.png
 ```
