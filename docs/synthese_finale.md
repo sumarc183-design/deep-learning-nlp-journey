@@ -25,7 +25,8 @@ donnees reelles de grande taille.
 | Tests offline | Suite pytest | 22 tests passes | Sans modele ou dataset a telecharger |
 | Reseau XOR | Convergences | 5/5 | Seeds 1, 7, 21, 42, 99 |
 | Reseau XOR | Loss finale | 0.001980 +/- 0.000400 | Moyenne et ecart-type sur 5 seeds |
-| CamemBERT | Accuracy / F1 macro | 1.000 / 1.000 | 20 phrases de test equilibrees, matrice `[[10, 0], [0, 10]]` |
+| CamemBERT | Accuracy validation | 0.900 | 10 phrases distinctes de l'entrainement et du test final |
+| CamemBERT | Accuracy / F1 macro test | 1.000 / 1.000 | 20 phrases de test final, matrice `[[10, 0], [0, 10]]` |
 | Retrieval RAG | Precision@3 | 0.333 | Une source pertinente sur 3 resultats |
 | Retrieval RAG | Recall@3 / MRR | 1.000 / 1.000 | 24 questions, bonne source toujours premiere |
 | Refus RAG | Acceptation valide | 1.000 | 24 questions connues |
@@ -45,7 +46,8 @@ classement.
 | CI sans verification des figures | Installation de Matplotlib et generation reelle de PNG en test | Courbes XOR et figures RAG couvertes en CI |
 | Resultats lies a une seule initialisation | Seeds explicites et experience sur 5 seeds | 5/5 convergences XOR, dispersion publiee |
 | Evaluation CamemBERT limitee a 4 phrases | Jeu de test dedie porte a 20 phrases equilibrees | 20/20 predictions correctes, F1 macro = 1.000 |
-| Apprentissage CamemBERT peu observable | Historique JSON et courbes par epoch | Accuracy de 0.50 a 1.00, losses de ~0.70 a ~0.46 |
+| Apprentissage CamemBERT peu observable | Historique JSON et courbes par epoch | Accuracy de validation de 0.50 a 0.90, losses journalisees |
+| Validation et test confondus | 10 phrases de validation et 20 phrases de test final distinctes | Suivi sans consulter le test final pendant les epochs |
 | Evaluation RAG limitee a 12 formulations | Jeu porte a 24 questions annotees | Recall@3 = 1.000 |
 | Deux sources parfois classees deuxiemes | Retrieval lexical mots + caracteres et normalisation NFKD | MRR passe de 0.958 a 1.000 |
 | Refus teste sur une seule question | 10 questions hors corpus et metrique equilibree | Balanced accuracy passe de 0.879 a 1.000 apres amelioration lexicale |
@@ -70,10 +72,11 @@ reste faible et devra etre revalidee si le corpus change.
 
 **CamemBERT** : le modele pre-entraine recoit une nouvelle tete de
 classification binaire. Le fine-tuning utilise une seed fixe, un faible taux
-d'apprentissage et 20 epochs sur 20 phrases d'entrainement. L'evaluation porte
-sur 20 autres phrases, equilibrees entre 10 avis positifs et 10 negatifs.
-L'accuracy atteint 0.80 a l'epoch 9 puis 1.00 a l'epoch 10 ; les losses
-d'entrainement et d'evaluation diminuent ensuite sans divergence visible.
+d'apprentissage et 20 epochs sur 20 phrases d'entrainement. Le suivi porte sur
+10 phrases de validation, puis l'evaluation finale sur 20 autres phrases,
+equilibrees entre 10 avis positifs et 10 negatifs. L'accuracy de validation
+atteint 0.90 a l'epoch 9 et reste stable ; les losses d'entrainement et de
+validation diminuent ensuite sans degradation visible de la validation.
 
 ## Limites assumees
 
@@ -88,8 +91,6 @@ d'entrainement et d'evaluation diminuent ensuite sans divergence visible.
 - La preuve CamemBERT porte sur seulement 20 phrases pedagogiques construites
   manuellement. Le score parfait doit etre confirme sur un dataset reel plus
   grand, plus varie et totalement independant.
-- Le meme jeu CamemBERT est observe a chaque epoch puis utilise pour les
-  metriques finales. Une evaluation rigoureuse doit separer validation et test.
 - Les entrainements Hugging Face sont lents sur CPU et absents de la CI pour
   eviter les telechargements lourds.
 - La generation avec un LLM externe depend d'une cle API creditee ; les

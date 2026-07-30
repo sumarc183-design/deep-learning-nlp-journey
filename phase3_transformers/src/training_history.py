@@ -70,13 +70,13 @@ def save_training_curve(
     if train_points:
         loss_ax.plot(*zip(*train_points), marker="o", label="Loss entrainement")
     if eval_points:
-        loss_ax.plot(*zip(*eval_points), marker="o", label="Loss evaluation")
+        loss_ax.plot(*zip(*eval_points), marker="o", label="Loss validation")
     if accuracy_points:
         accuracy_ax.plot(
             *zip(*accuracy_points),
             marker="o",
             color="#15803D",
-            label="Accuracy evaluation",
+            label="Accuracy validation",
         )
 
     loss_ax.set_ylabel("Loss")

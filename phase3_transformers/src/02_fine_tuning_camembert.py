@@ -36,6 +36,8 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "..", "..", "phase2_nlp_
 from dataset import (
     PHRASES,
     LABELS,
+    PHRASES_VALIDATION_CAMEMBERT,
+    LABELS_VALIDATION_CAMEMBERT,
     PHRASES_TEST_CAMEMBERT,
     LABELS_TEST_CAMEMBERT,
 )
@@ -74,6 +76,10 @@ print("Modèle chargé avec succès.")
 # il utilise du "subword tokenization" (SentencePiece), qui découpe même
 # les mots inconnus en morceaux plus petits mais reconnaissables.
 train_dataset = Dataset.from_dict({"text": PHRASES, "label": LABELS})
+validation_dataset = Dataset.from_dict({
+    "text": PHRASES_VALIDATION_CAMEMBERT,
+    "label": LABELS_VALIDATION_CAMEMBERT,
+})
 test_dataset = Dataset.from_dict({
     "text": PHRASES_TEST_CAMEMBERT,
     "label": LABELS_TEST_CAMEMBERT,
@@ -85,6 +91,7 @@ def tokenize(batch):
 
 
 train_dataset = train_dataset.map(tokenize, batched=True)
+validation_dataset = validation_dataset.map(tokenize, batched=True)
 test_dataset = test_dataset.map(tokenize, batched=True)
 
 # Exemple de tokenisation pour illustrer le "subword tokenization"
@@ -122,7 +129,7 @@ trainer = Trainer(
     model=model,
     args=training_args,
     train_dataset=train_dataset,
-    eval_dataset=test_dataset,
+    eval_dataset=validation_dataset,
     compute_metrics=compute_metrics,
 )
 
@@ -135,11 +142,12 @@ trainer.train()
 # ============================================================
 # 5. ÉVALUATION FINALE
 # ============================================================
-resultats = trainer.evaluate()
+validation_results = trainer.evaluate()
 print(f"\n--- Résultats finaux ---")
-print(resultats)
+print(validation_results)
+print("Jeu de validation suivi pendant l'entrainement")
 
-prediction_output = trainer.predict(test_dataset)
+prediction_output = trainer.predict(test_dataset, metric_key_prefix="test")
 predictions = np.argmax(prediction_output.predictions, axis=-1)
 training_history = extract_training_history(trainer.state.log_history)
 matrix = confusion_matrix(LABELS_TEST_CAMEMBERT, predictions, labels=[0, 1])
@@ -151,10 +159,11 @@ precision, recall, f1, _ = precision_recall_fscore_support(
 )
 
 print("\n--- Matrice de confusion ---")
+print("Jeu de test final, distinct de la validation")
 print("Lignes = vraies classes, colonnes = classes predites")
 print("Ordre des classes : 0=negatif, 1=positif")
 print(matrix)
-print(f"Accuracy        : {resultats['eval_accuracy']:.3f}")
+print(f"Accuracy        : {prediction_output.metrics['test_accuracy']:.3f}")
 print(f"Precision macro : {precision:.3f}")
 print(f"Recall macro    : {recall:.3f}")
 print(f"F1 macro        : {f1:.3f}")
@@ -165,10 +174,15 @@ metrics_payload = {
         "epochs": args.epochs,
         "seed": SEED,
         "train_size": len(PHRASES),
+        "validation_size": len(PHRASES_VALIDATION_CAMEMBERT),
         "test_size": len(PHRASES_TEST_CAMEMBERT),
     },
+    "validation_metrics": {
+        "loss": round(float(validation_results["eval_loss"]), 4),
+        "accuracy": round(float(validation_results["eval_accuracy"]), 4),
+    },
     "metrics": {
-        "accuracy": round(float(resultats["eval_accuracy"]), 4),
+        "accuracy": round(float(prediction_output.metrics["test_accuracy"]), 4),
         "precision_macro": round(float(precision), 4),
         "recall_macro": round(float(recall), 4),
         "f1_macro": round(float(f1), 4),

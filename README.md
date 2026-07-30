@@ -177,19 +177,19 @@ avec un ecart-type de `0.000400`.
 
 ![Stabilite du reseau XOR selon la seed](reports/figures/xor_seed_stability.png)
 
-Apres 20 epochs sur le mini corpus pedagogique, CamemBERT classe correctement
-les 10 avis negatifs et les 10 avis positifs du jeu de test. Accuracy,
-precision macro, recall macro et F1 macro valent `1.000`, avec une matrice de
-confusion `[[10, 0], [0, 10]]`. Ce resultat illustre le fine-tuning sur un jeu
-equilibre jamais vu pendant l'entrainement, mais 20 phrases pedagogiques restent
-insuffisantes pour estimer une performance generale.
+Apres 20 epochs sur le mini corpus pedagogique, CamemBERT atteint `0.900`
+d'accuracy sur 10 phrases de validation. Sur le test final distinct, il classe
+correctement les 10 avis negatifs et les 10 avis positifs : accuracy, precision
+macro, recall macro et F1 macro valent `1.000`, avec une matrice de confusion
+`[[10, 0], [0, 10]]`. Ces petits jeux pedagogiques restent insuffisants pour
+estimer une performance generale.
 
 ![Matrice de confusion CamemBERT](reports/figures/camembert_confusion_matrix.png)
 
-L'historique par epoch montre une accuracy de `0.50` jusqu'a l'epoch 8, `0.80`
-a l'epoch 9, puis `1.00` a partir de l'epoch 10. Les losses d'entrainement et
-d'evaluation diminuent ensemble jusqu'a environ `0.46`, sans divergence visible
-sur cette experience.
+L'historique par epoch montre une accuracy de validation de `0.50` jusqu'a
+l'epoch 8, puis `0.90` a partir de l'epoch 9. Les losses d'entrainement et de
+validation diminuent ensemble jusqu'a `0.4561` et `0.5361`, sans degradation
+visible de la validation sur cette experience.
 
 ![Courbes d'apprentissage CamemBERT](reports/figures/camembert_training_curve.png)
 

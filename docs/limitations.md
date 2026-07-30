@@ -84,8 +84,6 @@ fine-tuning d'un modele pre-entraine.
 
 **A ameliorer** :
 - evaluer le modele sur un dataset reel beaucoup plus grand ;
-- separer un jeu de validation pour le suivi par epoch et un jeu de test final
-  consulte une seule fois ;
 - comparer plusieurs tailles de jeu d'entrainement ;
 - sauvegarder clairement les modeles fine-tunes ou expliquer pourquoi ils ne
   sont pas versionnes.

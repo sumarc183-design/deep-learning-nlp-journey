@@ -25,7 +25,8 @@ une baseline plus simple.
 
 - 22 tests unitaires, d'integration et de commandes offline.
 - 5 seeds comparees sur XOR, avec 5 convergences sur 5 et une dispersion publiee.
-- Matrice de confusion CamemBERT publiee sur 20 phrases de test equilibrees.
+- Validation CamemBERT sur 10 phrases, puis matrice publiee sur 20 phrases de
+  test final distinctes et equilibrees.
 - Historique JSON et courbes CamemBERT publies pour les 20 epochs.
 - GitHub Actions avec dependances minimales, sans telechargement de modele.
 - 24 questions RAG annotees et 12 documents avec identifiants stables.

@@ -47,6 +47,24 @@ PHRASES_TEST = [
 ]
 LABELS_TEST = [1, 0, 1, 0]
 
+# Jeu de validation CamemBERT utilise pour suivre l'apprentissage par epoch.
+# Il est distinct de l'entrainement et du test final publie ci-dessous.
+PHRASES_VALIDATION_CAMEMBERT = [
+    # Positifs
+    "interface claire et prise en main immediate",
+    "commande conforme et finitions soignees",
+    "support aimable et solution trouvee rapidement",
+    "tres bonne surprise a la reception",
+    "resultat au dela de mes attentes",
+    # Negatifs
+    "notice incomprehensible et installation impossible",
+    "commande incomplete et finitions baclees",
+    "support desagreable et aucune solution proposee",
+    "tres mauvaise surprise a la reception",
+    "resultat bien en dessous de mes attentes",
+]
+LABELS_VALIDATION_CAMEMBERT = [1] * 5 + [0] * 5
+
 # Jeu plus large reserve a l'evaluation CamemBERT. Il reste pedagogique, mais
 # evite de publier une matrice de confusion fondee sur seulement 4 exemples.
 PHRASES_TEST_CAMEMBERT = PHRASES_TEST + [
