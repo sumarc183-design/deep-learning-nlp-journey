@@ -1,19 +1,20 @@
 """Evaluation reproductible du retrieval TF-IDF + FAISS, sans cle API."""
 
 import argparse
-import importlib
 import json
 import sys
 from pathlib import Path
 
 
 PHASE_DIR = Path(__file__).resolve().parent
-EXERCISES_DIR = PHASE_DIR / "exercices"
 EVAL_DATASET_PATH = PHASE_DIR / "eval_dataset.jsonl"
 DEFAULT_OUTPUT_PATH = PHASE_DIR.parent / "reports" / "rag_retrieval_metrics.json"
 
-sys.path.insert(0, str(EXERCISES_DIR))
-rag = importlib.import_module("01_rag_sans_cle_api")
+sys.path.insert(0, str(PHASE_DIR.parent))
+from phase4_rag.src.local_rag import build_default_rag
+
+
+rag = build_default_rag()
 
 
 def retrieval_metrics(

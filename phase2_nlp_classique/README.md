@@ -15,7 +15,8 @@ modeles NLP simples avant les Transformers.
 ## Organisation
 
 - `src/` : scripts pedagogiques principaux.
-- `notebooks/` : exploration de datasets.
+- `notebooks/` : exploration executable du corpus pedagogique (classes,
+  longueurs, frequences et visualisations).
 - `data/` : donnees locales ignorees par Git si volumineuses.
 - `exercices/` : exercices sur vrais datasets et n-grams.
 

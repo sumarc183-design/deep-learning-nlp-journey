@@ -24,7 +24,7 @@ une baseline plus simple.
 
 ## Preuves reproductibles
 
-- 30 tests unitaires, d'integration et de commandes offline.
+- 32 tests unitaires, d'integration et de commandes offline.
 - 5 seeds comparees sur XOR, avec 5 convergences sur 5 et une dispersion publiee.
 - Validation CamemBERT sur 10 phrases, puis matrice publiee sur 20 phrases de
   test final distinctes et equilibrees.
@@ -32,6 +32,7 @@ une baseline plus simple.
 - Comparaison sur Allocine reel : classifieur CamemBERT `0.905` contre pipeline BoW + regression logistique `0.775`
   d'accuracy sur un test final commun de 200 avis.
 - GitHub Actions avec dependances minimales, sans telechargement de modele.
+- Environnements complet et CI legere avec versions de dependances epinglees.
 - 24 questions RAG annotees et 12 documents avec identifiants stables.
 - Recall@3 = 1.000 et MRR = 1.000 sur l'evaluation locale publiee.
 - 24 questions connues acceptees et 10 questions hors corpus refusees.

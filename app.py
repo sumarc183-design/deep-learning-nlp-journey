@@ -98,6 +98,8 @@ def render_overview() -> None:
     retrieval = load_report("rag_retrieval_metrics.json")["summary"]
     refusal = load_report("rag_refusal_metrics.json")["summary"]
     xor = load_report("xor_seed_results.json")["summary"]
+    retrieval_k = retrieval["k"]
+    recall = retrieval[f"mean_recall_at_{retrieval_k}"]
 
     cols = st.columns(4)
     cols[0].metric("Phases réalisées", "4 / 4")
@@ -107,8 +109,8 @@ def render_overview() -> None:
         "vs 77.5 % pipeline lexical",
     )
     cols[2].metric(
-        f"Recall@{retrieval['k']} · RAG",
-        percent(retrieval[f"mean_recall_at_{retrieval['k']}"]),
+        f"Recall@{retrieval_k} · RAG",
+        percent(recall),
         f"MRR {retrieval['mrr']:.3f}",
     )
     cols[3].metric(
@@ -189,9 +191,12 @@ def render_experiments() -> None:
     else:
         retrieval = load_report("rag_retrieval_metrics.json")["summary"]
         refusal = load_report("rag_refusal_metrics.json")["summary"]
+        retrieval_k = retrieval["k"]
+        precision = retrieval[f"mean_precision_at_{retrieval_k}"]
+        recall = retrieval[f"mean_recall_at_{retrieval_k}"]
         cols = st.columns(3)
-        cols[0].metric(f"Precision@{retrieval['k']}", f"{retrieval[f'mean_precision_at_{retrieval['k']}']:.3f}")
-        cols[1].metric(f"Recall@{retrieval['k']}", f"{retrieval[f'mean_recall_at_{retrieval['k']}']:.3f}")
+        cols[0].metric(f"Precision@{retrieval_k}", f"{precision:.3f}")
+        cols[1].metric(f"Recall@{retrieval_k}", f"{recall:.3f}")
         cols[2].metric("Balanced accuracy · refus", f"{refusal['balanced_accuracy']:.3f}")
         left, right = st.columns(2)
         left.image(str(FIGURES / "rag_retrieval_metrics.png"), width="stretch")

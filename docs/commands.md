@@ -3,6 +3,10 @@
 Toutes les commandes ci-dessous sont a lancer depuis la racine du depot. Les
 chemins avec `/` fonctionnent dans PowerShell, Bash et zsh.
 
+Le projet cible Python `3.11` a `3.13`. L'environnement complet est defini par
+`requirements.txt`; `requirements-ci.txt` contient uniquement les dependances
+des tests offline.
+
 ## Verification rapide et offline
 
 Ces commandes ne telechargent aucun modele et ne demandent aucune cle API.

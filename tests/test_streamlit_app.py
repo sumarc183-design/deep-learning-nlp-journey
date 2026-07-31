@@ -27,3 +27,16 @@ def test_streamlit_rag_returns_a_corpus_answer():
     assert not app.exception
     assert app.success[0].value == "Réponse fondée sur le corpus local"
     assert any("D'apres le corpus" in block.value for block in app.markdown)
+
+
+def test_streamlit_rag_metrics_view_loads_without_exception():
+    app = AppTest.from_file(APP_PATH).run(timeout=30)
+    app.radio[0].set_value("Expériences").run(timeout=30)
+    app.selectbox[0].set_value("Retrieval et refus RAG").run(timeout=30)
+
+    assert not app.exception
+    assert [metric.label for metric in app.metric] == [
+        "Precision@3",
+        "Recall@3",
+        "Balanced accuracy · refus",
+    ]

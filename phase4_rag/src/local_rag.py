@@ -14,6 +14,19 @@ REFUSAL_MESSAGE = (
 )
 
 
+def build_extractive_answer(results: list[dict], threshold: float = 0.16) -> str:
+    """Construit une reponse a partir de resultats deja classes."""
+    if not results or results[0]["score"] < threshold:
+        return REFUSAL_MESSAGE
+
+    useful_documents = [
+        result["document"]
+        for result in results
+        if result["score"] >= threshold
+    ]
+    return "D'apres le corpus : " + " ".join(useful_documents)
+
+
 class LocalRAG:
     """Recherche TF-IDF + FAISS et reponse extractive sans modele generatif."""
 
@@ -66,15 +79,7 @@ class LocalRAG:
         best_score = results[0]["score"] if results else 0.0
         refused = not results or best_score < seuil_score
 
-        if refused:
-            answer = REFUSAL_MESSAGE
-        else:
-            useful_documents = [
-                result["document"]
-                for result in results
-                if result["score"] >= seuil_score
-            ]
-            answer = "D'apres le corpus : " + " ".join(useful_documents)
+        answer = build_extractive_answer(results, threshold=seuil_score)
 
         return {
             "reponse": answer,

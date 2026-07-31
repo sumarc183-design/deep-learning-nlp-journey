@@ -92,18 +92,38 @@ app.py
 reports/
   synthese_deep_learning_nlp.md
 
+requirements.txt
+  environnement complet avec versions epinglees
+
+requirements-ci.txt
+  environnement offline minimal de GitHub Actions
+
 tests/
   tests unitaires, RAG et smoke tests de commandes
 ```
 
 ## Installation
 
+Version de reference : Python `3.11` a `3.13`.
+
+Sous PowerShell :
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Sous Bash ou zsh :
+
 ```bash
-pip install -r requirements.txt
+python3 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
 ```
 
 Certains exercices utilisent Hugging Face et peuvent telecharger des
-datasets ou modeles lors de la premiere execution.
+datasets ou modeles lors de la premiere execution. Les versions directes sont
+epinglees dans `requirements.txt`; la CI utilise l'ensemble plus leger de
+`requirements-ci.txt`.
 
 ## Interface web offline
 

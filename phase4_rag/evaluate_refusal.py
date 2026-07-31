@@ -1,21 +1,22 @@
 """Evalue l'acceptation et le refus du RAG local, sans cle API."""
 
 import argparse
-import importlib
 import json
 from pathlib import Path
 import sys
 
 
 PHASE_DIR = Path(__file__).resolve().parent
-EXERCISES_DIR = PHASE_DIR / "exercices"
 IN_SCOPE_PATH = PHASE_DIR / "eval_dataset.jsonl"
 OUT_OF_SCOPE_PATH = PHASE_DIR / "refusal_eval_dataset.jsonl"
 DEFAULT_OUTPUT_PATH = PHASE_DIR.parent / "reports" / "rag_refusal_metrics.json"
 DEFAULT_THRESHOLD = 0.16
 
-sys.path.insert(0, str(EXERCISES_DIR))
-rag = importlib.import_module("01_rag_sans_cle_api")
+sys.path.insert(0, str(PHASE_DIR.parent))
+from phase4_rag.src.local_rag import build_default_rag
+
+
+rag = build_default_rag()
 
 
 def load_jsonl(path: Path) -> list[dict]:
@@ -24,9 +25,9 @@ def load_jsonl(path: Path) -> list[dict]:
 
 
 def predict_refusal(question: str, threshold: float) -> tuple[bool, float, str]:
-    results = rag.rechercher(question, k=3)
-    answer = rag.generer_reponse_sans_llm(results, seuil_score=threshold)
-    refused = "pas assez d'information" in answer
+    response = rag.repondre(question, k=3, seuil_score=threshold)
+    results = response["documents"]
+    refused = response["refused"]
     top_score = results[0]["score"] if results else 0.0
     top_source = results[0]["source"] if results else ""
     return refused, float(top_score), top_source

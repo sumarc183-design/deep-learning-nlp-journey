@@ -22,7 +22,7 @@ donnees reelles de grande taille.
 
 | Composant | Mesure | Resultat | Perimetre |
 |---|---|---:|---|
-| Tests offline | Suite pytest | 30 tests passes | Sans modele ou dataset a telecharger |
+| Tests offline | Suite pytest | 32 tests passes | Sans modele ou dataset a telecharger |
 | Reseau XOR | Convergences | 5/5 | Seeds 1, 7, 21, 42, 99 |
 | Reseau XOR | Loss finale | 0.001980 +/- 0.000400 | Moyenne et ecart-type sur 5 seeds |
 | CamemBERT | Accuracy validation | 0.900 | 10 phrases distinctes de l'entrainement et du test final |
@@ -57,6 +57,8 @@ classement.
 | Peu de preuves visuelles | Courbes XOR, metriques RAG et matrice CamemBERT | Figures versionnees et regenerables |
 | Checkpoint CamemBERT volumineux sauvegarde inutilement | `save_strategy="no"` | Plus de copie locale de 1.27 Go lors des prochaines executions |
 | Demonstration limitee au terminal et au README | Interface Streamlit offline | Resultats, figures, RAG local et glossaire reunis dans une application |
+| Environnements flottants | Versions directes epinglees et dependances CI separees | Installation locale et CI plus previsibles |
+| Logique RAG dupliquee | Moteur `LocalRAG` partage | Terminal, evaluations et Streamlit utilisent le meme retrieval |
 
 ## Methodes et definitions
 

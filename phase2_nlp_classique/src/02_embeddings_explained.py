@@ -32,10 +32,12 @@ tokens_par_phrase = [phrase.split() for phrase in PHRASES]
 tous_les_mots = sorted(set(mot for phrase in tokens_par_phrase for mot in phrase))
 
 # On associe un indice entier à chaque mot (le vocabulaire)
-mot_vers_indice = {mot: i for i, mot in enumerate(tous_les_mots)}
+PAD_INDEX = 0
+UNK_INDEX = 1
+mot_vers_indice = {mot: i + 2 for i, mot in enumerate(tous_les_mots)}
 indice_vers_mot = {i: mot for mot, i in mot_vers_indice.items()}
 
-vocab_size = len(mot_vers_indice)
+vocab_size = len(mot_vers_indice) + 2
 print(f"Taille du vocabulaire : {vocab_size} mots uniques")
 
 # ============================================================
@@ -46,7 +48,11 @@ print(f"Taille du vocabulaire : {vocab_size} mots uniques")
 # de `embedding_dim` nombres, initialisés aléatoirement puis APPRIS
 # pendant l'entraînement (comme n'importe quel poids de réseau).
 embedding_dim = 8
-embedding = nn.Embedding(num_embeddings=vocab_size, embedding_dim=embedding_dim)
+embedding = nn.Embedding(
+    num_embeddings=vocab_size,
+    embedding_dim=embedding_dim,
+    padding_idx=PAD_INDEX,
+)
 
 # Regardons le vecteur associé au mot "excellent" AVANT tout entraînement
 # (à ce stade, c'est du bruit aléatoire, pas encore de sens)
@@ -65,15 +71,21 @@ print(embedding(torch.tensor([idx_excellent])))
 class ClassifieurAvecEmbeddings(nn.Module):
     def __init__(self, vocab_size, embedding_dim, hidden_dim=16):
         super().__init__()
-        self.embedding = nn.Embedding(vocab_size, embedding_dim)
+        self.embedding = nn.Embedding(
+            vocab_size,
+            embedding_dim,
+            padding_idx=PAD_INDEX,
+        )
         self.fc1 = nn.Linear(embedding_dim, hidden_dim)
         self.fc2 = nn.Linear(hidden_dim, 1)
 
     def forward(self, x):
         # x : indices des mots dans la phrase, shape (batch, longueur_max)
         emb = self.embedding(x)              # (batch, longueur, embedding_dim)
-        emb_moyenne = emb.mean(dim=1)         # on fait la MOYENNE des embeddings
-        # de la phrase : une technique simple appelée "Continuous Bag of Words"
+        mask = (x != PAD_INDEX).unsqueeze(-1)
+        token_count = mask.sum(dim=1).clamp(min=1)
+        emb_moyenne = (emb * mask).sum(dim=1) / token_count
+        # Il s'agit d'un mean pooling masque, pas du modele Word2Vec CBOW.
         h = F.relu(self.fc1(emb_moyenne))
         out = torch.sigmoid(self.fc2(h))
         return out
@@ -82,9 +94,9 @@ class ClassifieurAvecEmbeddings(nn.Module):
 def phrase_vers_indices(phrase, longueur_max=6):
     """Convertit une phrase en liste d'indices, complétée avec du padding (0)."""
     mots = phrase.split()
-    indices = [mot_vers_indice.get(m, 0) for m in mots]
+    indices = [mot_vers_indice.get(m, UNK_INDEX) for m in mots]
     indices = indices[:longueur_max]
-    indices += [0] * (longueur_max - len(indices))  # padding
+    indices += [PAD_INDEX] * (longueur_max - len(indices))
     return indices
 
 

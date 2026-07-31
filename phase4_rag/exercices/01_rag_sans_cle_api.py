@@ -8,38 +8,20 @@ on reprend les documents retrouves et on construit une reponse courte.
 Cela permet de comprendre le pipeline sans cle Anthropic/OpenAI.
 """
 
-import os
 import sys
+from pathlib import Path
 
-sys.path.append(os.path.join(os.path.dirname(__file__), "..", "src"))
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
 
-import faiss
-import numpy as np
-from corpus import DOCUMENT_IDS, DOCUMENTS
-from lexical import build_lexical_vectorizer
+from phase4_rag.src.local_rag import build_default_rag, build_extractive_answer
 
 
-vectorizer = build_lexical_vectorizer()
-embeddings = vectorizer.fit_transform(DOCUMENTS).toarray().astype("float32")
-faiss.normalize_L2(embeddings)
-
-index = faiss.IndexFlatIP(embeddings.shape[1])
-index.add(embeddings)
+rag = build_default_rag()
 
 
 def rechercher(question, k=2):
-    vecteur_question = vectorizer.transform([question]).toarray().astype("float32")
-    faiss.normalize_L2(vecteur_question)
-    scores, indices = index.search(vecteur_question, k)
-
-    resultats = []
-    for score, idx in zip(scores[0], indices[0]):
-        resultats.append({
-            "source": DOCUMENT_IDS[idx],
-            "document": DOCUMENTS[idx],
-            "score": float(score),
-        })
-    return resultats
+    return rag.rechercher(question, k=k)
 
 
 def construire_prompt(question, documents_pertinents):
@@ -66,21 +48,7 @@ def generer_reponse_sans_llm(documents_pertinents, seuil_score=0.16):
     - si le meilleur score est trop bas, on refuse de repondre ;
     - sinon, on synthese les documents retrouves en les listant.
     """
-    if not documents_pertinents:
-        return (
-            "Je ne trouve pas assez d'information dans les documents fournis "
-            "pour repondre correctement."
-        )
-
-    meilleur_score = documents_pertinents[0]["score"]
-    if meilleur_score < seuil_score:
-        return (
-            "Je ne trouve pas assez d'information dans les documents fournis "
-            "pour repondre correctement."
-        )
-
-    phrases = [doc["document"] for doc in documents_pertinents]
-    return "D'apres les documents retrouves : " + " ".join(phrases)
+    return build_extractive_answer(documents_pertinents, threshold=seuil_score)
 
 
 def repondre_avec_rag_sans_cle(question, k=2):
