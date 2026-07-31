@@ -90,7 +90,12 @@ app.py
   interface Streamlit offline
 
 reports/
+  figures/
   synthese_deep_learning_nlp.md
+
+docs/
+  synthese_finale.md
+  glossaire_technique.md
 
 requirements.txt
   environnement complet avec versions epinglees
