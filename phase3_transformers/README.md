@@ -7,14 +7,14 @@ avec Hugging Face.
 
 - calculer l'attention avec Q, K et V ;
 - comprendre le multi-head attention ;
-- tokenizer avec CamemBERT ;
+- utiliser le tokenizer SentencePiece associe au checkpoint CamemBERT ;
 - fine-tuner un Transformer ;
 - comparer un Transformer avec une baseline classique.
 
 ## Organisation
 
 - `src/` : attention from scratch et fine-tuning CamemBERT.
-- `exercices/` : multi-head attention et comparaison BoW/CamemBERT.
+- `exercices/` : multi-head attention et comparaison entre pipeline BoW + regression logistique et classifieur CamemBERT.
 - `models/` : checkpoints locaux ignores par Git.
 
 ## Commandes utiles
@@ -24,7 +24,7 @@ python phase3_transformers/src/01_attention_from_scratch.py
 python phase3_transformers/exercices/01_multi_head_attention_numpy.py
 python phase3_transformers/src/02_fine_tuning_camembert.py
 python phase3_transformers/src/02_fine_tuning_camembert.py --epochs 20 --metrics-output reports/camembert_metrics.json --save-confusion-matrix reports/figures/camembert_confusion_matrix.png
-python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py --max-train 100 --max-test 50 --epochs 1
+python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py --max-train 200 --max-validation 100 --max-test 200 --epochs 3 --metrics-output reports/allocine_model_comparison.json --save-figure reports/figures/allocine_model_comparison.png
 ```
 
 ## A retenir
@@ -36,7 +36,11 @@ python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py --max
 
 ## Resultat CamemBERT
 
-Apres 20 epochs avec la seed `42`, les 4 phrases du jeu de test sont bien
-classees : matrice `[[2, 0], [0, 2]]` et F1 macro de `1.000`. Cette experience
-demontre le fonctionnement du fine-tuning, mais le jeu de test est trop petit
-pour mesurer une capacite de generalisation reelle.
+Sur le corpus pedagogique, les jeux sont separes en 20 phrases d'entrainement,
+10 de validation et 20 de test final. L'accuracy de validation vaut `0.900` et
+la matrice finale vaut `[[10, 0], [0, 10]]`.
+
+Sur le dataset reel Allocine (200 train, 100 validation, 200 test), CamemBERT
+atteint `0.905` d'accuracy et `0.904` de F1 macro, contre `0.775` et `0.772`
+pour le pipeline BoW + regression logistique. L'evaluation reelle est plus informative que le score parfait
+du mini-corpus, meme si cet echantillon reste modeste.

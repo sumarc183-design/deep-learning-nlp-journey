@@ -15,7 +15,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.3262,
+      "top_score": 0.328,
       "top_source": "backpropagation",
       "correct": true
     },
@@ -24,7 +24,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.3205,
+      "top_score": 0.3217,
       "top_source": "embeddings",
       "correct": true
     },
@@ -33,7 +33,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.3599,
+      "top_score": 0.3649,
       "top_source": "attention",
       "correct": true
     },
@@ -42,7 +42,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.3294,
+      "top_score": 0.3218,
       "top_source": "lstm",
       "correct": true
     },
@@ -51,7 +51,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.4277,
+      "top_score": 0.4181,
       "top_source": "fine_tuning",
       "correct": true
     },
@@ -60,7 +60,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.5194,
+      "top_score": 0.5174,
       "top_source": "rag",
       "correct": true
     },
@@ -69,7 +69,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.2175,
+      "top_score": 0.2252,
       "top_source": "overfitting",
       "correct": true
     },
@@ -78,7 +78,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.4851,
+      "top_score": 0.4887,
       "top_source": "tokenization",
       "correct": true
     },
@@ -87,25 +87,25 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.485,
+      "top_score": 0.4817,
       "top_source": "xor",
       "correct": true
     },
     {
-      "question": "Quelle accuracy la baseline Bag of Words atteint-elle avec 5000 avis Allocine ?",
+      "question": "Quelle accuracy le pipeline Bag of Words plus regression logistique atteint-il avec 5000 avis Allocine ?",
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.485,
+      "top_score": 0.663,
       "top_source": "bow_allocine",
       "correct": true
     },
     {
-      "question": "Pourquoi CamemBERT peut-il faire moins bien que Bag of Words avec peu d'exemples ?",
+      "question": "Pourquoi un classifieur CamemBERT peut-il faire moins bien que le pipeline BoW plus regression logistique avec peu d'exemples ?",
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.5143,
+      "top_score": 0.5041,
       "top_source": "camembert_comparison",
       "correct": true
     },
@@ -114,7 +114,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.5684,
+      "top_score": 0.56,
       "top_source": "rag_local",
       "correct": true
     },
@@ -123,7 +123,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.4576,
+      "top_score": 0.4595,
       "top_source": "backpropagation",
       "correct": true
     },
@@ -132,7 +132,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.1912,
+      "top_score": 0.1965,
       "top_source": "embeddings",
       "correct": true
     },
@@ -141,7 +141,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.3102,
+      "top_score": 0.3121,
       "top_source": "attention",
       "correct": true
     },
@@ -150,7 +150,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.4298,
+      "top_score": 0.4027,
       "top_source": "lstm",
       "correct": true
     },
@@ -159,7 +159,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.371,
+      "top_score": 0.363,
       "top_source": "fine_tuning",
       "correct": true
     },
@@ -168,7 +168,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.4829,
+      "top_score": 0.4921,
       "top_source": "rag",
       "correct": true
     },
@@ -177,7 +177,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.5471,
+      "top_score": 0.559,
       "top_source": "overfitting",
       "correct": true
     },
@@ -186,7 +186,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.5417,
+      "top_score": 0.5394,
       "top_source": "tokenization",
       "correct": true
     },
@@ -195,7 +195,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.4168,
+      "top_score": 0.4099,
       "top_source": "xor",
       "correct": true
     },
@@ -204,7 +204,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.5568,
+      "top_score": 0.4222,
       "top_source": "bow_allocine",
       "correct": true
     },
@@ -213,7 +213,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.5064,
+      "top_score": 0.1829,
       "top_source": "camembert_comparison",
       "correct": true
     },
@@ -222,7 +222,7 @@
       "scope": "in_scope",
       "expected_decision": "accept",
       "predicted_decision": "accept",
-      "top_score": 0.4638,
+      "top_score": 0.4631,
       "top_source": "rag_local",
       "correct": true
     },
@@ -231,7 +231,7 @@
       "scope": "out_of_scope",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
-      "top_score": 0.0737,
+      "top_score": 0.0741,
       "top_source": "tokenization",
       "correct": true
     },
@@ -240,7 +240,7 @@
       "scope": "out_of_scope",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
-      "top_score": 0.064,
+      "top_score": 0.0738,
       "top_source": "overfitting",
       "correct": true
     },
@@ -249,7 +249,7 @@
       "scope": "out_of_scope",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
-      "top_score": 0.0873,
+      "top_score": 0.0875,
       "top_source": "tokenization",
       "correct": true
     },
@@ -258,7 +258,7 @@
       "scope": "out_of_scope",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
-      "top_score": 0.1518,
+      "top_score": 0.1573,
       "top_source": "embeddings",
       "correct": true
     },
@@ -267,7 +267,7 @@
       "scope": "out_of_scope",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
-      "top_score": 0.1523,
+      "top_score": 0.1555,
       "top_source": "attention",
       "correct": true
     },
@@ -276,8 +276,8 @@
       "scope": "out_of_scope",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
-      "top_score": 0.1227,
-      "top_source": "lstm",
+      "top_score": 0.1018,
+      "top_source": "backpropagation",
       "correct": true
     },
     {
@@ -285,7 +285,7 @@
       "scope": "out_of_scope",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
-      "top_score": 0.1325,
+      "top_score": 0.1359,
       "top_source": "backpropagation",
       "correct": true
     },
@@ -294,8 +294,8 @@
       "scope": "out_of_scope",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
-      "top_score": 0.1476,
-      "top_source": "lstm",
+      "top_score": 0.1381,
+      "top_source": "camembert_comparison",
       "correct": true
     },
     {
@@ -303,8 +303,8 @@
       "scope": "out_of_scope",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
-      "top_score": 0.0821,
-      "top_source": "backpropagation",
+      "top_score": 0.0823,
+      "top_source": "lstm",
       "correct": true
     },
     {
@@ -312,7 +312,7 @@
       "scope": "out_of_scope",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
-      "top_score": 0.1439,
+      "top_score": 0.1464,
       "top_source": "overfitting",
       "correct": true
     }

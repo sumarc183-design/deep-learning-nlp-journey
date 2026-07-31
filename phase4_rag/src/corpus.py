@@ -18,8 +18,8 @@ DOCUMENTS_BY_ID = {
     "de pertinence par rapport a tous les autres mots via la formule "
     "softmax(QK^T / racine(d)) V, ou Q, K et V sont des projections apprises.",
 
-    "lstm": "Un LSTM (Long Short-Term Memory) est un reseau de neurones recurrent qui "
-    "traite une sequence mot par mot en maintenant un etat cache, ce qui lui "
+    "lstm": "Le LSTM (Long Short-Term Memory) est une architecture recurrente utilisee "
+    "dans un reseau pour traiter une sequence mot par mot avec un etat cache, ce qui lui "
     "permet de capturer l'ordre des mots, contrairement a un simple bag-of-words.",
 
     "fine_tuning": "Le fine-tuning consiste a repartir d'un modele deja pre-entraine sur un "
@@ -44,14 +44,14 @@ DOCUMENTS_BY_ID = {
     "comprendre la capacite d'un reseau de neurones. AND et OR sont faciles, "
     "mais XOR montre pourquoi une couche cachee et une non-linearite sont utiles.",
 
-    "bow_allocine": "Dans la phase 2 du projet, la baseline Bag of Words sur Allocine montre "
-    "qu'un modele simple peut etre tres performant avec assez de donnees. Avec "
+    "bow_allocine": "Dans la phase 2, le pipeline Bag of Words plus regression logistique "
+    "sur Allocine montre qu'un classifieur lineaire peut etre performant. Avec "
     "5000 avis d'entrainement, la regression logistique atteint environ 89% "
     "d'accuracy sur un echantillon de test.",
 
-    "camembert_comparison": "Dans la phase 3 du projet, CamemBERT est compare a Bag of Words sur "
-    "Allocine. Avec peu d'exemples et une seule epoch, le Transformer peut faire "
-    "moins bien que la baseline, car sa tete de classification doit encore apprendre.",
+    "camembert_comparison": "Dans la phase 3, le classifieur CamemBERT fine-tune est compare "
+    "au pipeline Bag of Words plus regression logistique sur Allocine. Avec 200 avis "
+    "d'entrainement, CamemBERT atteint 90.5% d'accuracy contre 77.5% pour le pipeline lexical.",
 
     "rag_local": "Dans la phase 4 du projet, le mini chatbot RAG local utilise FAISS pour "
     "retrouver les documents pertinents, construit un prompt avec le contexte, "

@@ -72,7 +72,7 @@ print("Modèle chargé avec succès.")
 # ============================================================
 # 2. PRÉPARATION DES DONNÉES
 # ============================================================
-# Le tokenizer de CamemBERT ne fait pas un simple split() comme en Phase 2 :
+# Le tokenizer SentencePiece associe au checkpoint CamemBERT ne fait pas un simple split() :
 # il utilise du "subword tokenization" (SentencePiece), qui découpe même
 # les mots inconnus en morceaux plus petits mais reconnaissables.
 train_dataset = Dataset.from_dict({"text": PHRASES, "label": LABELS})
@@ -280,7 +280,7 @@ print("""
 1. On n'a quasiment rien codé du modèle lui-même : on a réutilisé un
    Transformer déjà entraîné, et on l'a juste adapté à notre tâche
    (une nouvelle "tête" de classification a été ajoutée par-dessus).
-2. Le tokenizer CamemBERT gère automatiquement le découpage en sous-mots,
+2. Le tokenizer SentencePiece associe a CamemBERT gere le decoupage en sous-mots,
    le padding, la troncature — tout ce qu'on codait à la main en Phase 2.
 3. Le learning_rate très bas (2e-5) est important : trop haut, on
    détruirait les connaissances déjà apprises par le modèle

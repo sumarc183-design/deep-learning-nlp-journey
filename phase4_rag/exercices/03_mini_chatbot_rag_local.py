@@ -30,11 +30,13 @@ class MiniRAG:
     def __init__(self, documents):
         self.documents = documents
         self.vectorizer = build_lexical_vectorizer()
-        self.embeddings = self.vectorizer.fit_transform(documents).toarray().astype("float32")
-        faiss.normalize_L2(self.embeddings)
+        self.document_vectors = (
+            self.vectorizer.fit_transform(documents).toarray().astype("float32")
+        )
+        faiss.normalize_L2(self.document_vectors)
 
-        self.index = faiss.IndexFlatIP(self.embeddings.shape[1])
-        self.index.add(self.embeddings)
+        self.index = faiss.IndexFlatIP(self.document_vectors.shape[1])
+        self.index.add(self.document_vectors)
 
     def rechercher(self, question, k=3):
         vecteur_question = self.vectorizer.transform([question]).toarray().astype("float32")

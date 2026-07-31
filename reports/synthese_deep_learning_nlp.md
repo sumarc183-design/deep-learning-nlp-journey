@@ -45,7 +45,7 @@ La deuxieme phase passe du monde des nombres simples au texte.
 Points compris :
 
 - un modele ne lit pas directement les mots : il a besoin de vecteurs ;
-- Bag of Words transforme une phrase en comptage de mots ;
+- Bag of Words est une representation qui transforme une phrase en comptage de mots ;
 - la regression logistique donne une baseline rapide et interpretable ;
 - les embeddings apprennent une representation dense des mots ;
 - un LSTM lit les mots dans l'ordre ;
@@ -53,7 +53,7 @@ Points compris :
 
 Experience avec Allocine :
 
-- avec 100 exemples d'entrainement, la baseline BoW atteint environ 74%;
+- avec 100 exemples d'entrainement, le pipeline BoW + regression logistique atteint environ 74%;
 - avec 5000 exemples d'entrainement, elle atteint environ 89%;
 - les mots associes au positif et au negatif deviennent plus coherents
   quand le dataset grandit.
@@ -83,8 +83,9 @@ Experience importante :
   accuracy et un F1 macro de 1.000 sur 20 phrases ;
 - ce resultat porte encore sur un petit jeu pedagogique et ne mesure pas une
   performance de generalisation ;
-- sur Allocine avec seulement 100 exemples et 1 epoch, CamemBERT peut faire
-  moins bien que Bag of Words ;
+- sur Allocine avec 200 avis d'entrainement et 3 epochs, CamemBERT atteint
+  90.5% d'accuracy et 0.904 de F1 macro sur 200 avis de test, contre 77.5% et
+  0.772 pour le pipeline BoW + regression logistique ;
 - un modele plus puissant demande souvent plus de donnees, plus de temps et
   un reglage plus fin.
 
@@ -121,7 +122,7 @@ Points compris :
 - Manipuler embeddings, LSTM et Transformers.
 - Fine-tuner un modele Hugging Face.
 - Construire un index FAISS.
-- Comparer TF-IDF et embeddings semantiques.
+- Comparer le retrieval sur vecteurs TF-IDF et sur embeddings semantiques.
 - Construire un mini systeme RAG local.
 
 ## Limites connues
@@ -141,6 +142,6 @@ Continuer a faire evoluer cette demo portfolio :
 
 - brancher un vrai corpus personnel ;
 - ajouter des questions multi-sources et recalibrer le seuil sur plus de donnees ;
-- evaluer CamemBERT sur un dataset reel beaucoup plus grand ;
+- repeter l'evaluation Allocine sur plusieurs tailles et plusieurs seeds ;
 - ajouter une interface web optionnelle ;
 - confirmer la stabilite sur des problemes et datasets plus realistes.

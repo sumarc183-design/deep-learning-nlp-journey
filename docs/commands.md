@@ -13,7 +13,7 @@ Ces commandes ne telechargent aucun modele et ne demandent aucune cle API.
 | Smoke tests des commandes | `pytest -q tests/test_commands.py -vv` |
 | Reseau XOR NumPy | `python phase1_fondamentaux/01_reseau_from_scratch_numpy.py` |
 | Comparaison de seeds XOR | `python phase1_fondamentaux/03_experience_seeds_numpy.py` |
-| Baseline Bag of Words | `python phase2_nlp_classique/src/01_bag_of_words_baseline.py` |
+| Pipeline BoW + regression logistique | `python phase2_nlp_classique/src/01_bag_of_words_baseline.py` |
 | Attention NumPy | `python phase3_transformers/src/01_attention_from_scratch.py` |
 | RAG extractif | `python phase4_rag/exercices/01_rag_sans_cle_api.py` |
 | Evaluation RAG | `python phase4_rag/evaluate_retrieval.py --no-write` |
@@ -38,7 +38,7 @@ lancement. Elles ne sont pas executees dans la CI.
 ```powershell
 python phase2_nlp_classique/exercices/01_bow_allocine_dataset.py --max-train 1000 --max-test 200
 python phase3_transformers/src/02_fine_tuning_camembert.py --epochs 20 --metrics-output reports/camembert_metrics.json --history-output reports/camembert_training_history.json --save-confusion-matrix reports/figures/camembert_confusion_matrix.png --save-training-curve reports/figures/camembert_training_curve.png
-python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py --max-train 100 --max-test 50 --epochs 1
+python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py --max-train 200 --max-validation 100 --max-test 200 --epochs 3 --metrics-output reports/allocine_model_comparison.json --save-figure reports/figures/allocine_model_comparison.png
 python phase4_rag/exercices/02_embeddings_semantiques.py
 ```
 

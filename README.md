@@ -8,6 +8,7 @@ Transformers, fine-tuning et RAG.
 
 **Commencer ici** : [Project Card](docs/project_card.md) ·
 [Synthese finale](docs/synthese_finale.md) ·
+[Glossaire technique](docs/glossaire_technique.md) ·
 [Catalogue des commandes](docs/commands.md) ·
 [Limites](docs/limitations.md) · [Decisions techniques](docs/decisions.md)
 
@@ -39,7 +40,7 @@ et reproduisent ses metriques annotees.
 
 ### Phase 2 - NLP classique
 
-- [x] Baseline Bag of Words + regression logistique (`phase2_nlp_classique/src/01_bag_of_words_baseline.py`)
+- [x] Pipeline de reference : representation Bag of Words + classifieur par regression logistique (`phase2_nlp_classique/src/01_bag_of_words_baseline.py`)
 - [x] Embeddings appris depuis zero (`phase2_nlp_classique/src/02_embeddings_explained.py`)
 - [x] LSTM pour classification de texte (`phase2_nlp_classique/src/03_lstm_classification.py`)
 - [x] Exercice : remplacer le petit corpus par Allocine
@@ -50,14 +51,14 @@ et reproduisent ses metriques annotees.
 - [x] Mecanisme d'attention code a la main (`phase3_transformers/src/01_attention_from_scratch.py`)
 - [x] Exercice : implementer le multi-head attention
 - [x] Fine-tuning de CamemBERT (`phase3_transformers/src/02_fine_tuning_camembert.py`)
-- [x] Exercice : comparer Bag of Words et CamemBERT sur Allocine
+- [x] Exercice : comparer le pipeline BoW + regression logistique au classifieur CamemBERT fine-tune sur Allocine
 
 ### Phase 4 - RAG
 
 - [x] Indexation et recherche vectorielle avec FAISS (`phase4_rag/src/01_indexation_faiss.py`)
 - [x] Pipeline RAG complet avec prompt et appel LLM optionnel (`phase4_rag/src/02_rag_pipeline.py`)
 - [x] Exercice : RAG sans cle API
-- [x] Exercice : remplacer TF-IDF par des embeddings semantiques
+- [x] Exercice : comparer vecteurs lexicaux TF-IDF et embeddings semantiques
 - [x] Bonus : mini chatbot RAG local
 - [x] Bonus : corpus enrichi avec des notes du projet
 - [x] Evaluation annotee avec Precision@K, Recall@K et MRR
@@ -193,6 +194,15 @@ visible de la validation sur cette experience.
 
 ![Courbes d'apprentissage CamemBERT](reports/figures/camembert_training_curve.png)
 
+Sur le dataset reel francais Allocine, avec 200 avis d'entrainement, 100 de
+validation et 200 de test final, le pipeline BoW + regression logistique atteint `0.775`
+d'accuracy et `0.772` de F1 macro. CamemBERT atteint `0.920` sur la validation,
+puis `0.905` d'accuracy et `0.904` de F1 macro sur le test final, soit un gain
+de 13 points d'accuracy. Sa matrice `[[99, 12], [7, 82]]` correspond a 181 avis
+bien classes sur 200.
+
+![Comparaison du pipeline BoW avec le classifieur CamemBERT sur Allocine](reports/figures/allocine_model_comparison.png)
+
 ![Metriques de retrieval RAG offline](reports/figures/rag_retrieval_metrics.png)
 
 Avec le seuil lexical `0.16`, les 24 questions connues sont acceptees et les
@@ -208,6 +218,7 @@ Pour les regenerer :
 python phase1_fondamentaux/01_reseau_from_scratch_numpy.py --save-figure reports/figures/xor_loss_curve.png
 python phase1_fondamentaux/03_experience_seeds_numpy.py --output reports/xor_seed_results.json --save-figure reports/figures/xor_seed_stability.png
 python phase3_transformers/src/02_fine_tuning_camembert.py --epochs 20 --metrics-output reports/camembert_metrics.json --history-output reports/camembert_training_history.json --save-confusion-matrix reports/figures/camembert_confusion_matrix.png --save-training-curve reports/figures/camembert_training_curve.png
+python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py --max-train 200 --max-validation 100 --max-test 200 --epochs 3 --metrics-output reports/allocine_model_comparison.json --save-figure reports/figures/allocine_model_comparison.png
 python phase4_rag/evaluate_retrieval.py --no-write --save-figure reports/figures/rag_retrieval_metrics.png
 python phase4_rag/evaluate_refusal.py --no-write --save-figure reports/figures/rag_refusal_metrics.png
 ```

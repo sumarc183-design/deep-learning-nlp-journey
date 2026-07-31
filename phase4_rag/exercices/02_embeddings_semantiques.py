@@ -1,5 +1,5 @@
 """
-Exercice 2 - Remplacer TF-IDF par des embeddings semantiques.
+Exercice 2 - Comparer vecteurs TF-IDF et embeddings semantiques.
 
 Objectif :
 Comparer deux manieres de transformer les documents en vecteurs :
@@ -63,8 +63,8 @@ def demo_tfidf():
     print("=" * 70)
 
     vectorizer = TfidfVectorizer()
-    embeddings = normaliser(vectorizer.fit_transform(DOCUMENTS).toarray())
-    index = construire_index(embeddings)
+    vecteurs_tfidf = normaliser(vectorizer.fit_transform(DOCUMENTS).toarray())
+    index = construire_index(vecteurs_tfidf)
 
     for question in QUESTIONS:
         vecteur_question = normaliser(vectorizer.transform([question]).toarray())
@@ -91,8 +91,8 @@ def demo_sentence_transformers():
     print("La premiere execution peut telecharger le modele.")
 
     model = SentenceTransformer(nom_modele)
-    embeddings = normaliser(model.encode(DOCUMENTS, convert_to_numpy=True))
-    index = construire_index(embeddings)
+    embeddings_semantiques = normaliser(model.encode(DOCUMENTS, convert_to_numpy=True))
+    index = construire_index(embeddings_semantiques)
 
     for question in QUESTIONS:
         vecteur_question = normaliser(model.encode([question], convert_to_numpy=True))
@@ -120,5 +120,5 @@ mais que le sens reste proche.
 A toi de jouer :
 - change les questions dans QUESTIONS ;
 - ajoute un document dans phase4_rag/src/corpus.py ;
-- compare si TF-IDF ou les embeddings retrouvent le meilleur document.
+- compare quelle representation permet a l'index de retrouver le meilleur document.
 """)

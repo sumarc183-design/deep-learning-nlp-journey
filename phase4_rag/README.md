@@ -23,7 +23,7 @@ une reponse extractive simple.
 - `evaluate_retrieval.py` : Precision@K, Recall@K et MRR sans cle API.
 - `evaluate_refusal.py` : acceptation valide et refus des questions hors corpus.
 - `exercices/01_rag_sans_cle_api.py` : RAG local sans cle API.
-- `exercices/02_embeddings_semantiques.py` : comparaison TF-IDF vs embeddings semantiques.
+- `exercices/02_embeddings_semantiques.py` : comparaison vecteurs lexicaux TF-IDF vs embeddings semantiques.
 - `exercices/03_mini_chatbot_rag_local.py` : mini chatbot RAG local.
 
 ## Commandes utiles
@@ -77,4 +77,5 @@ Sans cle API, utilise plutot l'exercice local.
 - La generation formule une reponse.
 - Le prompt doit forcer le modele a s'appuyer sur les documents.
 - Le systeme doit refuser de repondre si le corpus ne contient pas l'information.
-- TF-IDF est rapide, mais les embeddings semantiques capturent mieux le sens.
+- Les vecteurs TF-IDF sont rapides a calculer, mais les embeddings semantiques
+  encodent mieux les proximites de sens.

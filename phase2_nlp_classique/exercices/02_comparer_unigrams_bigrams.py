@@ -2,7 +2,7 @@
 Exercice 2 - Comparer unigrams et bigrams.
 
 Probleme :
-Bag of Words simple voit les mots separement.
+La representation Bag of Words avec unigrammes encode les mots separement.
 Donc "pas bon" contient le mot "bon", qui peut pousser vers positif.
 
 Solution classique :

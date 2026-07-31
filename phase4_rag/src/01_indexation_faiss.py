@@ -12,18 +12,18 @@ faire de la recherche de similarité dans de grands volumes de vecteurs,
 en un temps raisonnable.
 
 Le pipeline complet :
-    1. Chaque document est transformé en vecteur (embedding)
+    1. Chaque document est transformé en représentation vectorielle
     2. Tous les vecteurs sont indexés dans FAISS
     3. Une question est elle aussi transformée en vecteur
     4. FAISS retrouve les documents dont le vecteur est le plus proche
 
-Note sur les embeddings utilisés ici : dans un vrai système RAG en
-production, on utiliserait un modèle d'embeddings dédié et pré-entraîné
+Note sur les représentations utilisées ici : dans un vrai système RAG en
+production, on pourrait utiliser un encodeur d'embeddings dédié et pré-entraîné
 (ex: `sentence-transformers`, ou l'API d'embeddings d'OpenAI/Voyage/Cohere).
 Ici, pour rester 100% testable sans dépendance réseau externe, on utilise
 TF-IDF (vu que c'est du texte assez court et technique, ça fonctionne
 raisonnablement bien). Le README de cette phase explique comment
-brancher de vrais embeddings de production.
+brancher des embeddings sémantiques appris.
 """
 
 import numpy as np
@@ -33,13 +33,13 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from corpus import DOCUMENTS
 
 # ============================================================
-# 1. VECTORISATION DU CORPUS (embeddings TF-IDF)
+# 1. VECTORISATION LEXICALE DU CORPUS (vecteurs TF-IDF)
 # ============================================================
 vectorizer = TfidfVectorizer()
-embeddings = vectorizer.fit_transform(DOCUMENTS).toarray().astype("float32")
+document_vectors = vectorizer.fit_transform(DOCUMENTS).toarray().astype("float32")
 
 print(f"Nombre de documents indexés : {len(DOCUMENTS)}")
-print(f"Dimension des embeddings : {embeddings.shape[1]}")
+print(f"Dimension des vecteurs TF-IDF : {document_vectors.shape[1]}")
 
 # ============================================================
 # 2. NORMALISATION
@@ -47,7 +47,7 @@ print(f"Dimension des embeddings : {embeddings.shape[1]}")
 # On normalise les vecteurs pour que le produit scalaire (dot product)
 # soit équivalent à une similarité cosinus. C'est une pratique standard
 # en recherche vectorielle.
-faiss.normalize_L2(embeddings)
+faiss.normalize_L2(document_vectors)
 
 # ============================================================
 # 3. CRÉATION DE L'INDEX FAISS
@@ -56,9 +56,9 @@ faiss.normalize_L2(embeddings)
 # ("IP" = Inner Product). Pour des corpus énormes (millions de documents),
 # on utiliserait plutôt un index approximatif (ex: IndexIVFFlat, HNSW)
 # pour un compromis vitesse/précision.
-dimension = embeddings.shape[1]
+dimension = document_vectors.shape[1]
 index = faiss.IndexFlatIP(dimension)
-index.add(embeddings)
+index.add(document_vectors)
 
 print(f"Index FAISS créé avec {index.ntotal} vecteurs.")
 
@@ -102,12 +102,12 @@ for question in questions_test:
 print(f"""
 {'=' * 70}
 --- Points clés ---
-1. La recherche est SÉMANTIQUE (basée sur le sens/les mots-clés partagés),
-   pas une simple recherche par mot-clé exact.
+1. La recherche est vectorielle et lexicale : TF-IDF compare les termes
+   partagés et leur importance, sans comprendre seul leur sens.
 2. FAISS permet de scaler cette recherche à des millions de documents
    tout en restant rapide (index optimisés en C++).
 3. Ici on utilise TF-IDF par simplicité (100% local, pas de téléchargement).
-   En production, des embeddings de type `sentence-transformers` ou une
+   En production, des embeddings sémantiques produits par `sentence-transformers` ou une
    API d'embeddings (OpenAI, Voyage, Cohere...) donneraient des résultats
    sémantiquement bien plus fins (ex: comprendre que "backprop" et
    "rétropropagation" désignent la même chose, même sans mot commun).

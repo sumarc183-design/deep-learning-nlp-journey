@@ -9,7 +9,7 @@ par phase dans `docs/limitations.md`.
 
 Le projet fournit un parcours executable allant d'un reseau NumPy code a la
 main jusqu'a CamemBERT et a un RAG local TF-IDF + FAISS. Les experiences
-offline sont reproductibles sans cle API et couvertes par 22 tests. Le
+offline sont reproductibles sans cle API et couvertes par 24 tests. Le
 retrieval retrouve la bonne source au premier rang sur 24 questions annotees.
 Au seuil lexical `0.16`, les 24 questions connues sont acceptees et les 10
 questions hors corpus sont refusees.
@@ -22,11 +22,13 @@ donnees reelles de grande taille.
 
 | Composant | Mesure | Resultat | Perimetre |
 |---|---|---:|---|
-| Tests offline | Suite pytest | 22 tests passes | Sans modele ou dataset a telecharger |
+| Tests offline | Suite pytest | 24 tests passes | Sans modele ou dataset a telecharger |
 | Reseau XOR | Convergences | 5/5 | Seeds 1, 7, 21, 42, 99 |
 | Reseau XOR | Loss finale | 0.001980 +/- 0.000400 | Moyenne et ecart-type sur 5 seeds |
 | CamemBERT | Accuracy validation | 0.900 | 10 phrases distinctes de l'entrainement et du test final |
 | CamemBERT | Accuracy / F1 macro test | 1.000 / 1.000 | 20 phrases de test final, matrice `[[10, 0], [0, 10]]` |
+| Allocine - pipeline BoW + regression logistique | Accuracy / F1 macro | 0.775 / 0.772 | 200 train, 200 test final |
+| Allocine - classifieur CamemBERT fine-tune | Accuracy / F1 macro | 0.905 / 0.904 | 200 train, 100 validation, 200 test final |
 | Retrieval RAG | Precision@3 | 0.333 | Une source pertinente sur 3 resultats |
 | Retrieval RAG | Recall@3 / MRR | 1.000 / 1.000 | 24 questions, bonne source toujours premiere |
 | Refus RAG | Acceptation valide | 1.000 | 24 questions connues |
@@ -48,6 +50,7 @@ classement.
 | Evaluation CamemBERT limitee a 4 phrases | Jeu de test dedie porte a 20 phrases equilibrees | 20/20 predictions correctes, F1 macro = 1.000 |
 | Apprentissage CamemBERT peu observable | Historique JSON et courbes par epoch | Accuracy de validation de 0.50 a 0.90, losses journalisees |
 | Validation et test confondus | 10 phrases de validation et 20 phrases de test final distinctes | Suivi sans consulter le test final pendant les epochs |
+| Preuve CamemBERT limitee au corpus fabrique | Experience sur le dataset reel Allocine | +13 points face au pipeline BoW + regression logistique sur le meme test |
 | Evaluation RAG limitee a 12 formulations | Jeu porte a 24 questions annotees | Recall@3 = 1.000 |
 | Deux sources parfois classees deuxiemes | Retrieval lexical mots + caracteres et normalisation NFKD | MRR passe de 0.958 a 1.000 |
 | Refus teste sur une seule question | 10 questions hors corpus et metrique equilibree | Balanced accuracy passe de 0.879 a 1.000 apres amelioration lexicale |
@@ -78,6 +81,12 @@ equilibrees entre 10 avis positifs et 10 negatifs. L'accuracy de validation
 atteint 0.90 a l'epoch 9 et reste stable ; les losses d'entrainement et de
 validation diminuent ensuite sans degradation visible de la validation.
 
+**Allocine reel** : les deux pipelines utilisent les memes 200 avis
+d'entrainement et 200 avis de test. Le classifieur CamemBERT est suivi sur 100 avis de
+validation distincts. Le pipeline BoW + regression logistique atteint `0.775`
+d'accuracy et le classifieur CamemBERT `0.905` ; la
+matrice CamemBERT `[[99, 12], [7, 82]]` montre 19 erreurs sur 200 avis.
+
 ## Limites assumees
 
 - Les corpus sont petits et fabriques a des fins pedagogiques.
@@ -88,9 +97,8 @@ validation diminuent ensuite sans degradation visible de la validation.
   modeste ; il ne doit pas etre traite comme universel.
 - Le retrieval lexical reste moins robuste aux synonymes sans recouvrement de
   mots ou de caracteres qu'un bon modele d'embeddings semantiques.
-- La preuve CamemBERT porte sur seulement 20 phrases pedagogiques construites
-  manuellement. Le score parfait doit etre confirme sur un dataset reel plus
-  grand, plus varie et totalement independant.
+- L'experience Allocine apporte une preuve reelle, mais 200 avis d'entrainement
+  et une seule seed restent insuffisants pour estimer finement la performance.
 - Les entrainements Hugging Face sont lents sur CPU et absents de la CI pour
   eviter les telechargements lourds.
 - La generation avec un LLM externe depend d'une cle API creditee ; les
@@ -118,6 +126,7 @@ validation diminuent ensuite sans degradation visible de la validation.
 pytest -q
 python phase1_fondamentaux/03_experience_seeds_numpy.py --output reports/xor_seed_results.json --save-figure reports/figures/xor_seed_stability.png
 python phase3_transformers/src/02_fine_tuning_camembert.py --epochs 20 --metrics-output reports/camembert_metrics.json --history-output reports/camembert_training_history.json --save-confusion-matrix reports/figures/camembert_confusion_matrix.png --save-training-curve reports/figures/camembert_training_curve.png
+python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py --max-train 200 --max-validation 100 --max-test 200 --epochs 3 --metrics-output reports/allocine_model_comparison.json --save-figure reports/figures/allocine_model_comparison.png
 python phase4_rag/evaluate_retrieval.py --output reports/rag_retrieval_metrics.json --save-figure reports/figures/rag_retrieval_metrics.png
 python phase4_rag/evaluate_refusal.py --output reports/rag_refusal_metrics.json --save-figure reports/figures/rag_refusal_metrics.png
 ```

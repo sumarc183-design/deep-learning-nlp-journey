@@ -4,7 +4,7 @@ Exercice 1 - Remplacer le petit corpus par un vrai dataset.
 Dataset utilise : tblard/allocine (avis de films en francais).
 
 Objectif :
-Reprendre la baseline Bag of Words + regression logistique, mais avec un
+Reprendre le pipeline Bag of Words + regression logistique, mais avec un
 vrai corpus beaucoup plus grand que les 20 phrases pedagogiques de dataset.py.
 
 Commande conseillee pour commencer :

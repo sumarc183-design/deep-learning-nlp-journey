@@ -3,7 +3,7 @@
 Objectif : passer du petit corpus pedagogique a des donnees plus proches
 d'un vrai projet NLP.
 
-## Exercice 1 - Bag of Words sur un vrai dataset
+## Exercice 1 - Pipeline BoW + regression logistique sur un vrai dataset
 
 Fichier :
 
@@ -41,7 +41,7 @@ Question a comprendre :
 
 - Est-ce que plus de donnees donne une meilleure accuracy ?
 - Est-ce que les mots les plus positifs/negatifs semblent logiques ?
-- Est-ce que Bag of Words reste limite, meme avec plus de donnees ?
+- Est-ce que la representation Bag of Words limite le classifieur, meme avec plus de donnees ?
 
 ## Exercice 2 - Unigrams vs bigrams
 

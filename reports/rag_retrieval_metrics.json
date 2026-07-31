@@ -70,7 +70,7 @@
       ],
       "retrieved_sources": [
         "fine_tuning",
-        "overfitting",
+        "camembert_comparison",
         "rag"
       ],
       "precision_at_3": 0.3333,
@@ -134,7 +134,7 @@
       "reciprocal_rank": 1.0
     },
     {
-      "question": "Quelle accuracy la baseline Bag of Words atteint-elle avec 5000 avis Allocine ?",
+      "question": "Quelle accuracy le pipeline Bag of Words plus regression logistique atteint-il avec 5000 avis Allocine ?",
       "expected_sources": [
         "bow_allocine"
       ],
@@ -148,14 +148,14 @@
       "reciprocal_rank": 1.0
     },
     {
-      "question": "Pourquoi CamemBERT peut-il faire moins bien que Bag of Words avec peu d'exemples ?",
+      "question": "Pourquoi un classifieur CamemBERT peut-il faire moins bien que le pipeline BoW plus regression logistique avec peu d'exemples ?",
       "expected_sources": [
         "camembert_comparison"
       ],
       "retrieved_sources": [
         "camembert_comparison",
         "bow_allocine",
-        "lstm"
+        "xor"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -168,8 +168,8 @@
       ],
       "retrieved_sources": [
         "rag_local",
-        "rag",
-        "tokenization"
+        "lstm",
+        "rag"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -196,7 +196,7 @@
       ],
       "retrieved_sources": [
         "embeddings",
-        "camembert_comparison",
+        "lstm",
         "rag_local"
       ],
       "precision_at_3": 0.3333,
@@ -238,8 +238,8 @@
       ],
       "retrieved_sources": [
         "fine_tuning",
-        "xor",
-        "overfitting"
+        "overfitting",
+        "xor"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -252,8 +252,8 @@
       ],
       "retrieved_sources": [
         "rag",
-        "rag_local",
-        "overfitting"
+        "overfitting",
+        "rag_local"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -267,7 +267,7 @@
       "retrieved_sources": [
         "overfitting",
         "xor",
-        "bow_allocine"
+        "attention"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,
@@ -294,8 +294,8 @@
       ],
       "retrieved_sources": [
         "xor",
-        "lstm",
-        "overfitting"
+        "overfitting",
+        "lstm"
       ],
       "precision_at_3": 0.3333,
       "recall_at_3": 1.0,

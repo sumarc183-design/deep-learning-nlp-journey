@@ -51,15 +51,16 @@ aurait produit un script fonctionnel, mais moins formateur.
 
 ## Phase 2 - NLP classique
 
-### Construire une baseline Bag of Words
+### Construire une baseline BoW + regression logistique
 
-**Decision** : commencer le NLP par Bag of Words + regression logistique.
+**Decision** : commencer par une representation Bag of Words alimentee dans un
+classifieur par regression logistique.
 
 **Pourquoi** : c'est une baseline simple, rapide et interpretable. Elle donne
 un point de comparaison avant d'utiliser des modeles plus complexes comme LSTM
 ou Transformers.
 
-**Alternative ecartee** : passer directement a CamemBERT. Sans baseline, il
+**Alternative ecartee** : passer directement au classifieur CamemBERT. Sans pipeline de reference, il
 serait difficile de savoir si un modele moderne apporte vraiment un gain.
 
 ### Montrer les embeddings appris depuis zero
@@ -76,12 +77,12 @@ Cela masque l'idee importante : un embedding est une representation apprise.
 
 ### Ajouter un LSTM pour la classification de texte
 
-**Decision** : introduire un LSTM apres la baseline BoW.
+**Decision** : introduire un classifieur LSTM apres le pipeline BoW + regression logistique.
 
 **Pourquoi** : le LSTM permet d'expliquer l'apport des modeles sequentiels :
 l'ordre des mots compte, notamment pour des expressions comme "pas bon".
 
-**Alternative ecartee** : rester uniquement sur BoW. La baseline est utile,
+**Alternative ecartee** : rester uniquement sur le pipeline BoW + regression logistique. La baseline est utile,
 mais elle ignore largement l'ordre et la dynamique de la phrase.
 
 ---
@@ -161,7 +162,7 @@ isoler la partie retrieval de la partie generation.
 **Alternative ecartee** : rendre l'appel LLM obligatoire. Cela aurait rendu le
 projet moins reproductible et plus dependant de variables externes.
 
-### Comparer TF-IDF et embeddings semantiques
+### Comparer vecteurs TF-IDF et embeddings semantiques
 
 **Decision** : inclure une comparaison entre approche lexicale et approche
 semantique.

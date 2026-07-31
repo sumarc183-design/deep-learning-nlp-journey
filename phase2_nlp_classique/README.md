@@ -7,7 +7,7 @@ modeles NLP simples avant les Transformers.
 
 - tokeniser du texte ;
 - transformer des phrases en vecteurs ;
-- construire une baseline Bag of Words ;
+- construire une representation Bag of Words et l'associer a une regression logistique ;
 - apprendre des embeddings ;
 - utiliser un LSTM pour lire une phrase dans l'ordre ;
 - evaluer sur un vrai dataset avec Allocine.
@@ -31,7 +31,8 @@ python phase2_nlp_classique/exercices/02_comparer_unigrams_bigrams.py
 
 ## A retenir
 
-- Bag of Words est simple, rapide et interpretable.
+- La representation Bag of Words est simple, rapide et interpretable ; la
+  prediction vient du classifieur place apres elle.
 - Les embeddings donnent un vecteur dense a chaque mot.
 - Le LSTM lit les tokens dans l'ordre.
 - Les bigrams aident a capturer des expressions comme `pas bon`.

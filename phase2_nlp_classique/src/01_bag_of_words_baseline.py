@@ -4,8 +4,9 @@ PHASE 2 - Étape 1 : Baseline "bag of words" + régression logistique
 
 Avant de sortir l'artillerie lourde (embeddings, LSTM), on établit une
 BASELINE simple. C'est une règle d'or en data science : toujours commencer
-par le modèle le plus simple possible, pour avoir un point de comparaison.
-Si ton LSTM ne fait pas mieux que cette baseline, ça vaut le coup de se
+par le pipeline le plus simple possible, pour avoir un point de comparaison.
+Ici, BoW est la representation et la regression logistique est le modele.
+Si ton classifieur LSTM ne fait pas mieux que cette baseline, ça vaut le coup de se
 demander pourquoi avant d'aller plus loin.
 
 Bag of words (BoW) = on représente chaque phrase par un vecteur qui compte
@@ -67,7 +68,7 @@ print(f"\nAccuracy : {accuracy:.2%}")
 # 4. INTERPRÉTABILITÉ : quels mots pèsent le plus ?
 # ============================================================
 # Avantage de la régression logistique : on peut regarder les poids
-# et comprendre CE QUE le modèle a appris (contrairement à un LSTM,
+# et comprendre CE QUE le modèle a appris (contrairement à un classifieur LSTM,
 # qui est plus une boîte noire).
 mots = vectorizer.get_feature_names_out()
 poids = model.coef_[0]

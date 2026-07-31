@@ -3,7 +3,8 @@
 ## Resume en une phrase
 
 Parcours pedagogique executable qui reconstruit progressivement les briques du
-deep learning applique au NLP : reseaux NumPy, PyTorch, Bag of Words, LSTM,
+deep learning applique au NLP : reseaux NumPy, representations BoW, classifieurs
+lineaires et LSTM,
 attention, CamemBERT et RAG local avec evaluation annotee.
 
 ## Objectif
@@ -16,18 +17,20 @@ une baseline plus simple.
 
 1. Implementer forward pass, loss et backpropagation avec NumPy.
 2. Reproduire le meme apprentissage avec l'autograd PyTorch.
-3. Construire une baseline NLP Bag of Words avant le LSTM.
+3. Construire un pipeline de reference BoW + regression logistique avant le classifieur LSTM.
 4. Coder scaled dot-product attention et multi-head attention a la main.
 5. Fine-tuner CamemBERT et le comparer a une baseline classique.
 6. Construire un RAG TF-IDF + FAISS, avec et sans generation LLM.
 
 ## Preuves reproductibles
 
-- 22 tests unitaires, d'integration et de commandes offline.
+- 24 tests unitaires, d'integration et de commandes offline.
 - 5 seeds comparees sur XOR, avec 5 convergences sur 5 et une dispersion publiee.
 - Validation CamemBERT sur 10 phrases, puis matrice publiee sur 20 phrases de
   test final distinctes et equilibrees.
 - Historique JSON et courbes CamemBERT publies pour les 20 epochs.
+- Comparaison sur Allocine reel : classifieur CamemBERT `0.905` contre pipeline BoW + regression logistique `0.775`
+  d'accuracy sur un test final commun de 200 avis.
 - GitHub Actions avec dependances minimales, sans telechargement de modele.
 - 24 questions RAG annotees et 12 documents avec identifiants stables.
 - Recall@3 = 1.000 et MRR = 1.000 sur l'evaluation locale publiee.
@@ -56,7 +59,7 @@ Le catalogue complet se trouve dans [commands.md](commands.md).
 ## Ce que le projet demontre
 
 - comprehension des fondations mathematiques du deep learning ;
-- comparaison rigoureuse entre baseline et modele complexe ;
+- comparaison rigoureuse entre un pipeline de reference et un classifieur neuronal ;
 - manipulation de PyTorch, Hugging Face, FAISS et scikit-learn ;
 - conception d'un RAG local testable sans cle API ;
 - evaluation, reproductibilite, CI et communication des limites.

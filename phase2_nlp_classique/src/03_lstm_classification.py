@@ -7,7 +7,7 @@ la phrase, ce qui ignore complètement l'ORDRE des mots. Pour "pas mauvais"
 vs "mauvais pas" (absurde mais illustratif), une moyenne ne voit aucune
 différence.
 
-Un LSTM (Long Short-Term Memory) est un réseau de neurones RÉCURRENT :
+Le LSTM (Long Short-Term Memory) est une architecture de couche RECURRENTE :
 il lit la phrase mot par mot, dans l'ordre, en maintenant un "état caché"
 qui résume ce qu'il a compris jusqu'ici. Ça lui permet de capturer :
 - l'ordre des mots

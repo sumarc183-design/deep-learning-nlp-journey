@@ -7,8 +7,8 @@
 {"question": "Comment reconnaitre le sur-apprentissage d'un modele ?", "expected_sources": ["overfitting"]}
 {"question": "Pourquoi les tokenizers BPE et SentencePiece decoupent-ils certains mots en sous-mots ?", "expected_sources": ["tokenization"]}
 {"question": "Pourquoi XOR necessite-t-il une couche cachee et une non-linearite ?", "expected_sources": ["xor"]}
-{"question": "Quelle accuracy la baseline Bag of Words atteint-elle avec 5000 avis Allocine ?", "expected_sources": ["bow_allocine"]}
-{"question": "Pourquoi CamemBERT peut-il faire moins bien que Bag of Words avec peu d'exemples ?", "expected_sources": ["camembert_comparison"]}
+{"question": "Quelle accuracy le pipeline Bag of Words plus regression logistique atteint-il avec 5000 avis Allocine ?", "expected_sources": ["bow_allocine"]}
+{"question": "Pourquoi un classifieur CamemBERT peut-il faire moins bien que le pipeline BoW plus regression logistique avec peu d'exemples ?", "expected_sources": ["camembert_comparison"]}
 {"question": "Comment le mini chatbot RAG local utilise-t-il FAISS sans cle API ?", "expected_sources": ["rag_local"]}
 {"question": "Quelle regle mathematique permet a la backpropagation de remonter de la sortie vers l'entree ?", "expected_sources": ["backpropagation"]}
 {"question": "Quelle mesure peut-on utiliser pour comparer la proximite de deux embeddings ?", "expected_sources": ["embeddings"]}

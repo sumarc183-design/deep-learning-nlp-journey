@@ -42,8 +42,8 @@ gradient sur des exemples simples.
 construire des baselines.
 
 **Limites connues** :
-- Bag of Words ignore largement l'ordre des mots ;
-- TF-IDF ou BoW dependent beaucoup du vocabulaire exact ;
+- la representation Bag of Words ignore largement l'ordre des mots ;
+- les representations lexicales TF-IDF ou BoW dependent beaucoup du vocabulaire exact ;
 - les embeddings appris depuis zero demandent plus de donnees pour etre
   stables ;
 - le LSTM peut etre sensible a la taille du corpus, au padding, au nombre
@@ -70,7 +70,7 @@ fine-tuning d'un modele pre-entraine.
 - l'attention codee a la main reste une version simplifiee ;
 - le fine-tuning CamemBERT peut etre couteux en temps et ressources ;
 - avec tres peu de donnees ou une seule epoch, CamemBERT peut faire moins bien
-  qu'une baseline BoW ;
+  que le pipeline de reference BoW + regression logistique ;
 - les resultats dependent du tokenizer, du max length, du batch size et du
   learning rate ;
 - les modeles Hugging Face peuvent telecharger des poids lors de la premiere
@@ -83,8 +83,8 @@ fine-tuning d'un modele pre-entraine.
   evalue correctement.
 
 **A ameliorer** :
-- evaluer le modele sur un dataset reel beaucoup plus grand ;
 - comparer plusieurs tailles de jeu d'entrainement ;
+- repeter l'experience Allocine sur plusieurs seeds et davantage que 200 avis ;
 - sauvegarder clairement les modeles fine-tunes ou expliquer pourquoi ils ne
   sont pas versionnes.
 
@@ -112,7 +112,7 @@ fine-tuning d'un modele pre-entraine.
 
 **A ameliorer** :
 - diversifier les formulations au-dela des deux questions actuelles par document ;
-- comparer les metriques TF-IDF aux embeddings semantiques ;
+- comparer le retrieval sur vecteurs TF-IDF au retrieval sur embeddings semantiques ;
 - elargir les questions hors corpus avec des formulations plus adversariales ;
 - ajouter une evaluation de faithfulness ;
 - separer clairement les sources citees de la reponse generee.

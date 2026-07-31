@@ -24,7 +24,7 @@ Question a comprendre :
 - Pourquoi plusieurs tetes permettent de regarder la phrase de plusieurs
   manieres differentes ?
 
-## Exercice 2 - Comparer BoW et CamemBERT sur Allocine
+## Exercice 2 - Comparer deux pipelines de classification sur Allocine
 
 Fichier :
 
@@ -35,17 +35,18 @@ python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py
 Commande conseillee pour commencer :
 
 ```bash
-python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py --max-train 100 --max-test 50 --epochs 1
+python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py --max-train 200 --max-validation 100 --max-test 200 --epochs 3 --metrics-output reports/allocine_model_comparison.json --save-figure reports/figures/allocine_model_comparison.png
 ```
 
 Ce que tu vas faire :
 
-1. Entrainer une baseline Bag of Words comme en Phase 2.
-2. Fine-tuner CamemBERT sur les memes exemples.
-3. Comparer les accuracies.
+1. Entrainer le pipeline de reference BoW + regression logistique comme en Phase 2.
+2. Suivre CamemBERT sur une validation separee.
+3. Evaluer les deux pipelines sur le meme test final.
+4. Comparer accuracy, precision, recall, F1 et matrice de confusion.
 
 Question a comprendre :
 
-- Est-ce que CamemBERT bat toujours la baseline simple ?
+- Est-ce que le classifieur CamemBERT bat toujours le pipeline lineaire de reference ?
 - Que se passe-t-il quand on augmente le nombre d'exemples ou d'epochs ?
 - Pourquoi un modele plus puissant peut aussi etre plus lent et plus couteux ?
