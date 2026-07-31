@@ -24,7 +24,7 @@ une baseline plus simple.
 
 ## Preuves reproductibles
 
-- 24 tests unitaires, d'integration et de commandes offline.
+- 30 tests unitaires, d'integration et de commandes offline.
 - 5 seeds comparees sur XOR, avec 5 convergences sur 5 et une dispersion publiee.
 - Validation CamemBERT sur 10 phrases, puis matrice publiee sur 20 phrases de
   test final distinctes et equilibrees.
@@ -42,7 +42,7 @@ une baseline plus simple.
 
 ```bash
 pytest -q
-python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Qu'est-ce que le RAG ?"
+python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Que combine le Retrieval-Augmented Generation pour produire une reponse ?"
 python phase4_rag/evaluate_retrieval.py --no-write
 ```
 

@@ -11,59 +11,20 @@ Mode interactif :
     python phase4_rag/exercices/03_mini_chatbot_rag_local.py
 
 Mode question unique :
-    python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Qu'est-ce que le RAG ?"
+    python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Que combine le Retrieval-Augmented Generation pour produire une reponse ?"
 """
 
 import argparse
-import os
 import sys
+from pathlib import Path
 
-import faiss
-import numpy as np
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
 
-sys.path.append(os.path.join(os.path.dirname(__file__), "..", "src"))
-from corpus import DOCUMENTS
-from lexical import build_lexical_vectorizer
+from phase4_rag.src.local_rag import LocalRAG, build_default_rag
 
 
-class MiniRAG:
-    def __init__(self, documents):
-        self.documents = documents
-        self.vectorizer = build_lexical_vectorizer()
-        self.document_vectors = (
-            self.vectorizer.fit_transform(documents).toarray().astype("float32")
-        )
-        faiss.normalize_L2(self.document_vectors)
-
-        self.index = faiss.IndexFlatIP(self.document_vectors.shape[1])
-        self.index.add(self.document_vectors)
-
-    def rechercher(self, question, k=3):
-        vecteur_question = self.vectorizer.transform([question]).toarray().astype("float32")
-        faiss.normalize_L2(vecteur_question)
-        scores, indices = self.index.search(vecteur_question, k)
-
-        resultats = []
-        for score, idx in zip(scores[0], indices[0]):
-            resultats.append({"score": float(score), "document": self.documents[idx]})
-        return resultats
-
-    def repondre(self, question, k=3, seuil_score=0.16):
-        resultats = self.rechercher(question, k=k)
-        meilleur_score = resultats[0]["score"]
-
-        if meilleur_score < seuil_score:
-            return {
-                "reponse": (
-                    "Je ne trouve pas assez d'information dans le corpus pour "
-                    "repondre correctement."
-                ),
-                "documents": resultats,
-            }
-
-        documents_utiles = [res["document"] for res in resultats if res["score"] >= seuil_score]
-        reponse = "D'apres le corpus : " + " ".join(documents_utiles)
-        return {"reponse": reponse, "documents": resultats}
+MiniRAG = LocalRAG
 
 
 def afficher_resultat(resultat, afficher_sources=True):
@@ -73,7 +34,10 @@ def afficher_resultat(resultat, afficher_sources=True):
     if afficher_sources:
         print("\nSources retrouvees :")
         for i, doc in enumerate(resultat["documents"], 1):
-            print(f"[{i}] score={doc['score']:.3f} | {doc['document'][:140]}...")
+            print(
+                f"[{i}] {doc['source']} | score={doc['score']:.3f} | "
+                f"{doc['document'][:140]}..."
+            )
 
 
 def mode_interactif(rag):
@@ -99,7 +63,7 @@ def main():
     parser.add_argument("--no-sources", action="store_true")
     args = parser.parse_args()
 
-    rag = MiniRAG(DOCUMENTS)
+    rag = build_default_rag()
 
     if args.question:
         resultat = rag.repondre(args.question)

@@ -9,7 +9,7 @@ par phase dans `docs/limitations.md`.
 
 Le projet fournit un parcours executable allant d'un reseau NumPy code a la
 main jusqu'a CamemBERT et a un RAG local TF-IDF + FAISS. Les experiences
-offline sont reproductibles sans cle API et couvertes par 24 tests. Le
+offline sont reproductibles sans cle API et couvertes par une suite de tests. Le
 retrieval retrouve la bonne source au premier rang sur 24 questions annotees.
 Au seuil lexical `0.16`, les 24 questions connues sont acceptees et les 10
 questions hors corpus sont refusees.
@@ -22,7 +22,7 @@ donnees reelles de grande taille.
 
 | Composant | Mesure | Resultat | Perimetre |
 |---|---|---:|---|
-| Tests offline | Suite pytest | 24 tests passes | Sans modele ou dataset a telecharger |
+| Tests offline | Suite pytest | 30 tests passes | Sans modele ou dataset a telecharger |
 | Reseau XOR | Convergences | 5/5 | Seeds 1, 7, 21, 42, 99 |
 | Reseau XOR | Loss finale | 0.001980 +/- 0.000400 | Moyenne et ecart-type sur 5 seeds |
 | CamemBERT | Accuracy validation | 0.900 | 10 phrases distinctes de l'entrainement et du test final |
@@ -56,6 +56,7 @@ classement.
 | Refus teste sur une seule question | 10 questions hors corpus et metrique equilibree | Balanced accuracy passe de 0.879 a 1.000 apres amelioration lexicale |
 | Peu de preuves visuelles | Courbes XOR, metriques RAG et matrice CamemBERT | Figures versionnees et regenerables |
 | Checkpoint CamemBERT volumineux sauvegarde inutilement | `save_strategy="no"` | Plus de copie locale de 1.27 Go lors des prochaines executions |
+| Demonstration limitee au terminal et au README | Interface Streamlit offline | Resultats, figures, RAG local et glossaire reunis dans une application |
 
 ## Methodes et definitions
 

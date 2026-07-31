@@ -137,8 +137,8 @@ fine-tuning d'un modele pre-entraine.
 **Presentation portfolio** :
 - le README publie des courbes XOR, une matrice de confusion CamemBERT et les
   courbes d'apprentissage CamemBERT et les metriques du retrieval RAG ;
-- une interface demo ou un notebook final rendrait le parcours plus facile a
-  presenter rapidement.
+- l'interface Streamlit locale facilite la presentation du parcours, mais elle
+  reste une demonstration mono-utilisateur sans authentification ni deploiement.
 
 ## A faire avant une version plus solide
 

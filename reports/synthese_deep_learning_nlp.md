@@ -143,5 +143,5 @@ Continuer a faire evoluer cette demo portfolio :
 - brancher un vrai corpus personnel ;
 - ajouter des questions multi-sources et recalibrer le seuil sur plus de donnees ;
 - repeter l'evaluation Allocine sur plusieurs tailles et plusieurs seeds ;
-- ajouter une interface web optionnelle ;
+- enrichir l'interface Streamlit avec une analyse d'erreurs interactive ;
 - confirmer la stabilite sur des problemes et datasets plus realistes.

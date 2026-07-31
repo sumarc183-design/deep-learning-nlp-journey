@@ -54,7 +54,7 @@ python phase4_rag/exercices/03_mini_chatbot_rag_local.py
 Mode question unique :
 
 ```bash
-python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Qu'est-ce que le RAG ?"
+python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Que combine le Retrieval-Augmented Generation pour produire une reponse ?"
 ```
 
 Ce que tu vas faire :

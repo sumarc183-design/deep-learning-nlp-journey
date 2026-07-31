@@ -38,6 +38,9 @@ def save_training_curve(
     if not history:
         raise ValueError("Training history is empty")
 
+    import matplotlib
+
+    matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
     output_path.parent.mkdir(parents=True, exist_ok=True)

@@ -18,7 +18,26 @@ Ces commandes ne telechargent aucun modele et ne demandent aucune cle API.
 | RAG extractif | `python phase4_rag/exercices/01_rag_sans_cle_api.py` |
 | Evaluation RAG | `python phase4_rag/evaluate_retrieval.py --no-write` |
 | Evaluation du refus RAG | `python phase4_rag/evaluate_refusal.py --no-write` |
-| Chatbot, question unique | `python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Qu'est-ce que le RAG ?"` |
+| Chatbot, question unique | `python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Que combine le Retrieval-Augmented Generation pour produire une reponse ?"` |
+
+## Interface Streamlit offline
+
+Installation et lancement sous PowerShell :
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Equivalent Bash ou zsh :
+
+```bash
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python -m streamlit run app.py
+```
+
+Les vues de synthese et d'experiences lisent les artefacts deja publies dans
+`reports/`. La vue RAG execute uniquement le moteur local TF-IDF + FAISS.
 
 ## PyTorch local
 

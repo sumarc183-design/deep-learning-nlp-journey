@@ -12,4 +12,5 @@ sentence-transformers
 faiss-cpu
 anthropic
 pytest
+streamlit
 

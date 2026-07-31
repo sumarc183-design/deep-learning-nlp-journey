@@ -19,12 +19,13 @@ depot :
 
 ```bash
 pytest -q
-python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Qu'est-ce que le RAG ?"
+streamlit run app.py
+python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Que combine le Retrieval-Augmented Generation pour produire une reponse ?"
 python phase4_rag/evaluate_retrieval.py --no-write
 ```
 
-Ces trois commandes verifient le projet, interrogent le mini RAG sans cle API
-et reproduisent ses metriques annotees.
+Ces commandes verifient le projet, ouvrent son interface locale, interrogent le
+mini RAG sans cle API et reproduisent ses metriques annotees.
 
 ## Roadmap
 
@@ -60,6 +61,7 @@ et reproduisent ses metriques annotees.
 - [x] Exercice : RAG sans cle API
 - [x] Exercice : comparer vecteurs lexicaux TF-IDF et embeddings semantiques
 - [x] Bonus : mini chatbot RAG local
+- [x] Interface Streamlit offline : synthese, experiences, RAG et glossaire
 - [x] Bonus : corpus enrichi avec des notes du projet
 - [x] Evaluation annotee avec Precision@K, Recall@K et MRR
 
@@ -84,6 +86,9 @@ phase4_rag/
   exercices/
   corpus/
 
+app.py
+  interface Streamlit offline
+
 reports/
   synthese_deep_learning_nlp.md
 
@@ -99,6 +104,24 @@ pip install -r requirements.txt
 
 Certains exercices utilisent Hugging Face et peuvent telecharger des
 datasets ou modeles lors de la premiere execution.
+
+## Interface web offline
+
+Sous PowerShell :
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Sous Bash ou zsh :
+
+```bash
+./.venv/bin/python -m streamlit run app.py
+```
+
+L'interface lit les metriques et figures versionnees, et son onglet RAG utilise
+le corpus TF-IDF + FAISS local. Elle ne telecharge aucun modele et ne demande
+aucune cle API.
 
 ## Tests offline
 
