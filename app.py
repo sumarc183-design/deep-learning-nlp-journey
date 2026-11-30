@@ -241,7 +241,7 @@ def render_rag() -> None:
 def render_glossary() -> None:
     show_header("Glossaire")
     glossary = (ROOT / "docs" / "glossaire_technique.md").read_text(encoding="utf-8")
-    glossary = glossary.replace("# Glossaire technique et categories", "## Catégories techniques", 1)
+    glossary = glossary.replace("# Glossaire technique et catégories", "## Catégories techniques", 1)
     st.markdown(glossary)
 
 
