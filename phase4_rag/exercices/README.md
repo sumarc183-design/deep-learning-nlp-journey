@@ -1,8 +1,8 @@
 # Exercices Phase 4
 
-Objectif : comprendre un pipeline RAG sans dependance obligatoire a une API LLM.
+Objectif : comprendre un pipeline RAG sans dépendance obligatoire à une API LLM.
 
-## Exercice 1 - RAG sans cle API
+## Exercice 1 - RAG sans clé API
 
 Fichier :
 
@@ -15,15 +15,15 @@ Ce que tu vas faire :
 1. Poser une question.
 2. Retrouver les documents pertinents avec FAISS.
 3. Construire le prompt RAG.
-4. Generer une reponse extractive simple, sans appel LLM.
+4. Générer une réponse extractive simple, sans appel LLM.
 
-Question a comprendre :
+Question à comprendre :
 
-- Quelle est la difference entre retrieval et generation ?
-- Pourquoi le prompt contient-il les documents retrouves ?
-- Que se passe-t-il si les documents ne contiennent pas la reponse ?
+- Quelle est la différence entre retrieval et génération ?
+- Pourquoi le prompt contient-il les documents retrouvés ?
+- Que se passe-t-il si les documents ne contiennent pas la réponse ?
 
-## Exercice 2 - Embeddings semantiques
+## Exercice 2 - Embeddings sémantiques
 
 Fichier :
 
@@ -35,13 +35,13 @@ Ce que tu vas faire :
 
 1. Construire un index FAISS avec TF-IDF.
 2. Construire un autre index FAISS avec `sentence-transformers`.
-3. Comparer les documents retrouves par les deux methodes.
+3. Comparer les documents retrouvés par les deux méthodes.
 
-Question a comprendre :
+Question à comprendre :
 
-- Pourquoi TF-IDF depend beaucoup des mots exacts ?
-- Pourquoi des embeddings semantiques peuvent mieux retrouver le sens ?
-- Pourquoi cette methode est plus lourde au premier lancement ?
+- Pourquoi TF-IDF dépend beaucoup des mots exacts ?
+- Pourquoi des embeddings sémantiques peuvent mieux retrouver le sens ?
+- Pourquoi cette méthode est plus lourde au premier lancement ?
 
 ## Bonus - Mini chatbot RAG local
 
@@ -60,7 +60,7 @@ python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Que combine
 Ce que tu vas faire :
 
 1. Poser des questions au corpus du projet.
-2. Voir les sources retrouvees avec leurs scores.
+2. Voir les sources retrouvées avec leurs scores.
 3. Observer le refus quand la question est hors corpus.
 
 Exemples de questions :

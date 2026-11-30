@@ -1,18 +1,18 @@
-# Limites et robustesse du systeme
+# Limites et robustesse du système
 
 Ce document liste les limites connues du projet Deep Learning NLP Journey.
-Comme il s'agit d'un projet pedagogique, les limites ne sont pas seulement des
-defauts : elles indiquent aussi ce qu'il faut retenir techniquement.
+Comme il s'agit d'un projet pédagogique, les limites ne sont pas seulement des
+défauts : elles indiquent aussi ce qu'il faut retenir techniquement.
 
-## Principe general
+## Principe général
 
-- Les resultats des scripts pedagogiques ne doivent pas etre presentes comme
+- Les résultats des scripts pédagogiques ne doivent pas être présentés comme
   des performances de production.
-- Les petits corpus servent a comprendre les mecanismes, pas a prouver la
-  superiorite d'un modele.
-- Chaque modele doit etre compare a une baseline simple avant d'etre juge.
-- Un modele plus complexe n'est pas automatiquement meilleur, surtout avec peu
-  de donnees.
+- Les petits corpus servent à comprendre les mécanismes, pas à prouver la
+  supériorité d'un modèle.
+- Chaque modèle doit être comparé à une baseline simple avant d'être jugé.
+- Un modèle plus complexe n'est pas automatiquement meilleur, surtout avec peu
+  de données.
 
 ## Phase 1 - Fondamentaux
 
@@ -20,131 +20,131 @@ defauts : elles indiquent aussi ce qu'il faut retenir techniquement.
 gradient sur des exemples simples.
 
 **Limites connues** :
-- AND, OR et XOR sont des problemes minuscules ;
-- les resultats ne disent rien sur la performance en donnees reelles ;
-- l'implementation NumPy est pedagogique, pas optimisee ;
-- la stabilite depend fortement du learning rate et de l'initialisation.
+- AND, OR et XOR sont des problèmes minuscules ;
+- les résultats ne disent rien sur la performance en données réelles ;
+- l'implémentation NumPy est pédagogique, pas optimisée ;
+- la stabilité dépend fortement du learning rate et de l'initialisation.
 
 **Ce qu'il faut retenir** :
-- XOR montre la necessite d'une couche cachee ;
+- XOR montre la nécessité d'une couche cachée ;
 - PyTorch automatise le calcul des gradients, mais ne remplace pas la
-  comprehension du mecanisme ;
-- une architecture trop simple sous-apprend, une configuration mal reglee peut
+  compréhension du mécanisme ;
+- une architecture trop simple sous-apprend, une configuration mal réglée peut
   diverger.
 
-**A ameliorer** :
-- tester la stabilite sur des problemes plus realistes que XOR ;
-- formaliser les resultats dans un petit tableau comparatif.
+**À améliorer** :
+- tester la stabilité sur des problèmes plus réalistes que XOR ;
+- formaliser les résultats dans un petit tableau comparatif.
 
 ## Phase 2 - NLP classique
 
-**Objectif** : passer du texte brut a des representations numeriques et
+**Objectif** : passer du texte brut à des représentations numériques et
 construire des baselines.
 
 **Limites connues** :
-- la representation Bag of Words ignore largement l'ordre des mots ;
-- les representations lexicales TF-IDF ou BoW dependent beaucoup du vocabulaire exact ;
-- les embeddings appris depuis zero demandent plus de donnees pour etre
+- la représentation Bag of Words ignore largement l'ordre des mots ;
+- les représentations lexicales TF-IDF ou BoW dépendent beaucoup du vocabulaire exact ;
+- les embeddings appris depuis zéro demandent plus de données pour être
   stables ;
-- le LSTM peut etre sensible a la taille du corpus, au padding, au nombre
+- le LSTM peut être sensible à la taille du corpus, au padding, au nombre
   d'epochs et au learning rate ;
-- les scores sur petits echantillons Allocine peuvent varier fortement.
+- les scores sur petits échantillons Allociné peuvent varier fortement.
 
 **Ce qu'il faut retenir** :
-- une baseline simple peut etre tres forte ;
-- les bigrams capturent certaines negations ou expressions courtes ;
-- l'ordre des mots devient important des qu'on passe a des architectures
-  sequentielles.
+- une baseline simple peut être très forte ;
+- les bigrams capturent certaines négations ou expressions courtes ;
+- l'ordre des mots devient important dès qu'on passe à des architectures
+  séquentielles.
 
-**A ameliorer** :
-- ajouter validation croisee ou split fixe documente ;
-- sauvegarder les metriques de chaque experience ;
-- comparer precision, rappel et F1, pas seulement accuracy.
+**À améliorer** :
+- ajouter validation croisée ou split fixe documenté ;
+- sauvegarder les métriques de chaque expérience ;
+- comparer précision, rappel et F1, pas seulement accuracy.
 
 ## Phase 3 - Transformers
 
 **Objectif** : comprendre l'attention, le multi-head attention et le
-fine-tuning d'un modele pre-entraine.
+fine-tuning d'un modèle pré-entraîné.
 
 **Limites connues** :
-- l'attention codee a la main reste une version simplifiee ;
-- le fine-tuning CamemBERT peut etre couteux en temps et ressources ;
-- avec tres peu de donnees ou une seule epoch, CamemBERT peut faire moins bien
-  que le pipeline de reference BoW + regression logistique ;
-- les resultats dependent du tokenizer, du max length, du batch size et du
+- l'attention codée à la main reste une version simplifiée ;
+- le fine-tuning CamemBERT peut être coûteux en temps et ressources ;
+- avec très peu de données ou une seule epoch, CamemBERT peut faire moins bien
+  que le pipeline de référence BoW + régression logistique ;
+- les résultats dépendent du tokenizer, du max length, du batch size et du
   learning rate ;
-- les modeles Hugging Face peuvent telecharger des poids lors de la premiere
-  execution.
+- les modèles Hugging Face peuvent télécharger des poids lors de la première
+  exécution.
 
 **Ce qu'il faut retenir** :
-- Query, Key et Value servent a calculer l'importance relative des tokens ;
-- plusieurs tetes permettent de capturer plusieurs relations en parallele ;
-- le pre-entrainement apporte beaucoup, mais le fine-tuning doit etre regle et
-  evalue correctement.
+- Query, Key et Value servent à calculer l'importance relative des tokens ;
+- plusieurs têtes permettent de capturer plusieurs relations en parallèle ;
+- le pré-entraînement apporte beaucoup, mais le fine-tuning doit être réglé et
+  évalué correctement.
 
-**A ameliorer** :
-- comparer plusieurs tailles de jeu d'entrainement ;
-- repeter l'experience Allocine sur plusieurs seeds et davantage que 200 avis ;
-- sauvegarder clairement les modeles fine-tunes ou expliquer pourquoi ils ne
-  sont pas versionnes.
+**À améliorer** :
+- comparer plusieurs tailles de jeu d'entraînement ;
+- répéter l'expérience Allociné sur plusieurs seeds et davantage que 200 avis ;
+- sauvegarder clairement les modèles fine-tunes ou expliquer pourquoi ils ne
+  sont pas versionnés.
 
 ## Phase 4 - RAG
 
-**Objectif** : comprendre la separation entre retrieval et generation.
+**Objectif** : comprendre la séparation entre retrieval et génération.
 
 **Limites connues** :
 - le corpus local est petit ;
-- FAISS montre bien le principe, mais ne gere pas a lui seul tout un systeme
+- FAISS montre bien le principe, mais ne gère pas à lui seul tout un système
   documentaire de production ;
 - TF-IDF est sensible aux mots exacts ;
-- les embeddings semantiques peuvent recuperer des passages proches dans le
+- les embeddings sémantiques peuvent récupérer des passages proches dans le
   sens mais pas toujours exacts ;
-- la version sans cle API produit une reponse extractive ou simulee, moins
+- la version sans clé API produit une réponse extractive ou simulée, moins
   fluide qu'un vrai LLM ;
-- le pipeline doit refuser de repondre si le corpus ne contient pas
+- le pipeline doit refuser de répondre si le corpus ne contient pas
   l'information.
 
 **Ce qu'il faut retenir** :
-- un RAG fiable depend autant du retrieval que du prompt ;
-- le contexte recupere doit etre cite ou au moins tracable ;
-- si le retrieval est mauvais, le LLM peut produire une reponse convaincante
+- un RAG fiable dépend autant du retrieval que du prompt ;
+- le contexte récupéré doit être cité ou au moins traçable ;
+- si le retrieval est mauvais, le LLM peut produire une réponse convaincante
   mais fausse.
 
-**A ameliorer** :
-- diversifier les formulations au-dela des deux questions actuelles par document ;
-- evaluer les embeddings semantiques sur le meme jeu annote que le retrieval TF-IDF ;
-- elargir les questions hors corpus avec des formulations plus adversariales ;
-- ajouter une evaluation de faithfulness ;
-- separer clairement les sources citees de la reponse generee.
+**À améliorer** :
+- diversifier les formulations au-delà des deux questions actuelles par document ;
+- évaluer les embeddings sémantiques sur le même jeu annoté que le retrieval TF-IDF ;
+- élargir les questions hors corpus avec des formulations plus adversariales ;
+- ajouter une évaluation de faithfulness ;
+- séparer clairement les sources citées de la réponse générée.
 
 ## Limites transverses
 
-**Reproductibilite** :
-- les experiences versionnees fixent explicitement la seed `42` ;
-- certains calculs GPU peuvent malgre tout varier selon le materiel et les
-  bibliotheques installees ;
-- certains scripts peuvent telecharger datasets ou modeles externes ;
-- les resultats peuvent varier selon CPU/GPU et versions de dependances.
+**Reproductibilité** :
+- les expériences versionnées fixent explicitement la seed `42` ;
+- certains calculs GPU peuvent malgré tout varier selon le matériel et les
+  bibliothèques installées ;
+- certains scripts peuvent télécharger datasets ou modèles externes ;
+- les résultats peuvent varier selon CPU/GPU et versions de dépendances.
 
 **Structure projet** :
-- le repo est organise comme un parcours d'apprentissage, pas comme une
-  librairie Python packagee ;
-- la suite automatisee couvre les briques locales deterministes, mais pas les
-  entrainements longs ni les telechargements Hugging Face ;
-- la CI utilise volontairement des dependances minimales et ne valide donc pas
+- le repo est organisé comme un parcours d'apprentissage, pas comme une
+  librairie Python packagée ;
+- la suite automatisée couvre les briques locales déterministes, mais pas les
+  entraînements longs ni les téléchargements Hugging Face ;
+- la CI utilise volontairement des dépendances minimales et ne valide donc pas
   le fine-tuning CamemBERT de bout en bout.
 
-**Presentation portfolio** :
+**Présentation portfolio** :
 - le README publie des courbes XOR, une matrice de confusion CamemBERT et les
-  courbes d'apprentissage CamemBERT et les metriques du retrieval RAG ;
-- l'interface Streamlit locale facilite la presentation du parcours, mais elle
-  reste une demonstration mono-utilisateur sans authentification ni deploiement.
+  courbes d'apprentissage CamemBERT et les métriques du retrieval RAG ;
+- l'interface Streamlit locale facilite la présentation du parcours, mais elle
+  reste une démonstration mono-utilisateur sans authentification ni déploiement.
 
-## A faire avant une version plus solide
+## À faire avant une version plus solide
 
-- Enrichir progressivement les tests des fonctions pedagogiques importantes.
+- Enrichir progressivement les tests des fonctions pédagogiques importantes.
 - Augmenter le nombre de seeds pour estimer plus finement la dispersion.
-- Centraliser davantage les resultats dans des fichiers de rapport.
-- Ajouter des questions multi-sources et recalibrer le seuil sur plus de donnees.
-- Maintenir les versions epinglees lors des mises a jour de dependances.
-- Ajouter une analyse interactive des erreurs dans la demo Streamlit.
+- Centraliser davantage les résultats dans des fichiers de rapport.
+- Ajouter des questions multi-sources et recalibrer le seuil sur plus de données.
+- Maintenir les versions épinglées lors des mises à jour de dépendances.
+- Ajouter une analyse interactive des erreurs dans la démo Streamlit.
