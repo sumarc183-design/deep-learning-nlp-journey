@@ -1,62 +1,61 @@
-# Exercices Phase 1
+# Phase 1 exercises
 
-Objectif : manipuler toi-même les briques vues dans les scripts de base.
+Goal: work with the building blocks seen in the base scripts yourself.
 
-## Exercice 1 - AND / OR avec NumPy
+## Exercise 1 - AND / OR with NumPy
 
-Fichier :
+File:
 
 ```bash
 python phase1_fondamentaux/exercices/01_portes_logiques_numpy.py
 ```
 
-À faire :
+To do:
 
-1. Lance le script tel quel.
-2. Change `PROBLEME = "OR"` en `PROBLEME = "AND"`.
-3. Relance et compare la loss finale.
-4. Essaie aussi `PROBLEME = "XOR"` pour voir pourquoi XOR est plus difficile.
+1. Run the script as is.
+2. Change `PROBLEME = "OR"` to `PROBLEME = "AND"`.
+3. Run it again and compare the final loss.
+4. Also try `PROBLEME = "XOR"` to see why XOR is harder.
 
-Question à comprendre :
+To understand:
 
-- AND et OR sont linéairement séparables.
-- XOR ne l'est pas, donc il a vraiment besoin d'une couche cachée utile.
+- AND and OR are linearly separable.
+- XOR is not, so it really needs a useful hidden layer.
 
-## Exercice 2 - Ajouter une deuxième couche cachée
+## Exercise 2 - Add a second hidden layer
 
-Fichier :
+File:
 
 ```bash
 python phase1_fondamentaux/exercices/02_deux_couches_cachees_numpy.py
 ```
 
-À faire :
+To do:
 
-1. Lance le script.
-2. Modifie `n_hidden1` et `n_hidden2`.
-3. Observe l'effet sur la loss et les prédictions.
-4. Compare avec le script original `01_reseau_from_scratch_numpy.py`.
+1. Run the script.
+2. Change `n_hidden1` and `n_hidden2`.
+3. Observe the effect on the loss and the predictions.
+4. Compare with the original script `01_reseau_from_scratch_numpy.py`.
 
-Question à comprendre :
+To understand:
 
-- Ajouter une couche donne plus de capacité au modèle.
-- Mais plus de capacité ne garantit pas toujours un meilleur apprentissage :
-  il faut aussi une bonne initialisation, un learning rate adapté et assez
-  d'epochs.
+- Adding a layer gives the model more capacity.
+- But more capacity does not always guarantee better learning: a good
+  initialisation, a suitable learning rate and enough epochs are needed too.
 
-## Exercice 3 - Même idée avec PyTorch
+## Exercise 3 - The same idea with PyTorch
 
-Fichier :
+File:
 
 ```bash
 python phase1_fondamentaux/exercices/03_deux_couches_cachees_pytorch.py
 ```
 
-À faire :
+To do:
 
-1. Lance le script.
-2. Compare avec la version NumPy de l'exercice 2.
-3. Repère les trois lignes importantes :
+1. Run the script.
+2. Compare with the NumPy version of exercise 2.
+3. Spot the three important lines:
    `optimizer.zero_grad()`, `loss.backward()`, `optimizer.step()`.
-4. Modifie `n_hidden1`, `n_hidden2` ou le `lr` pour refaire les mêmes
-   expériences que dans NumPy.
+4. Change `n_hidden1`, `n_hidden2` or `lr` to redo the same experiments as
+   with NumPy.

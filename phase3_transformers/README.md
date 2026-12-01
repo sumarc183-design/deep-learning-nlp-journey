@@ -1,23 +1,22 @@
 # Phase 3 - Transformers
 
-Objectif : comprendre l'attention, puis utiliser un modèle pré-entraîné
-avec Hugging Face.
+Goal: understand attention, then use a pre-trained model with Hugging Face.
 
-## Ce que tu apprends
+## What you learn
 
-- calculer l'attention avec Q, K et V ;
-- comprendre le multi-head attention ;
-- utiliser le tokenizer SentencePiece associé au checkpoint CamemBERT ;
-- fine-tuner un Transformer ;
-- comparer un Transformer avec une baseline classique.
+- compute attention with Q, K and V;
+- understand multi-head attention;
+- use the SentencePiece tokenizer that comes with the CamemBERT checkpoint;
+- fine-tune a Transformer;
+- compare a Transformer with a classical baseline.
 
-## Organisation
+## Layout
 
-- `src/` : attention from scratch et fine-tuning CamemBERT.
-- `exercices/` : multi-head attention et comparaison entre pipeline BoW + régression logistique et classifieur CamemBERT.
-- `models/` : checkpoints locaux ignores par Git.
+- `src/`: attention from scratch and CamemBERT fine-tuning.
+- `exercices/`: multi-head attention and the comparison between the BoW + logistic regression pipeline and the CamemBERT classifier.
+- `models/`: local checkpoints, ignored by Git.
 
-## Commandes utiles
+## Useful commands
 
 ```bash
 python phase3_transformers/src/01_attention_from_scratch.py
@@ -27,20 +26,21 @@ python phase3_transformers/src/02_fine_tuning_camembert.py --epochs 20 --metrics
 python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py --max-train 200 --max-validation 100 --max-test 200 --epochs 3 --metrics-output reports/allocine_model_comparison.json --save-figure reports/figures/allocine_model_comparison.png
 ```
 
-## À retenir
+## Key takeaways
 
-- L'attention permet à chaque mot de regarder tous les autres mots.
-- Plusieurs têtes donnent plusieurs points de vue sur la même phrase.
-- Le fine-tuning adapte un modèle déjà pré-entraîné à une tâche précise.
-- Un Transformer n'est pas toujours meilleur avec peu de données et peu d'epochs.
+- Attention lets each word look at all the other words.
+- Several heads give several points of view on the same sentence.
+- Fine-tuning adapts an already pre-trained model to a precise task.
+- A Transformer is not always better with little data and few epochs.
 
-## Résultat CamemBERT
+## CamemBERT result
 
-Sur le corpus pédagogique, les jeux sont séparés en 20 phrases d'entraînement,
-10 de validation et 20 de test final. L'accuracy de validation vaut `0.900` et
-la matrice finale vaut `[[10, 0], [0, 10]]`.
+On the teaching corpus, the sets are split into 20 training sentences, 10
+validation sentences and 20 final test sentences. The validation accuracy is
+`0.900` and the final matrix is `[[10, 0], [0, 10]]`.
 
-Sur le dataset réel Allociné (200 train, 100 validation, 200 test), CamemBERT
-atteint `0.905` d'accuracy et `0.904` de F1 macro, contre `0.775` et `0.772`
-pour le pipeline BoW + régression logistique. L'évaluation réelle est plus informative que le score parfait
-du mini-corpus, même si cet échantillon reste modeste.
+On the real Allociné dataset (200 train, 100 validation, 200 test), CamemBERT
+reaches `0.905` accuracy and `0.904` macro F1, against `0.775` and `0.772` for
+the BoW + logistic regression pipeline. The real evaluation is more informative
+than the perfect score on the small corpus, even though this sample remains
+modest.

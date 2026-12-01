@@ -1,22 +1,26 @@
-# Projet Deep Learning - NLP / Transformers / RAG
+# Deep Learning project - NLP / Transformers / RAG
 
 [![Tests](https://github.com/sumarc183-design/deep-learning-nlp-journey/actions/workflows/tests.yml/badge.svg)](https://github.com/sumarc183-design/deep-learning-nlp-journey/actions/workflows/tests.yml)
 
-Projet fil rouge pour apprendre le deep learning appliqué au NLP, depuis
-les bases mathématiques jusqu'aux briques modernes : embeddings,
-Transformers, fine-tuning et RAG.
+A step-by-step project to learn deep learning applied to NLP, from the
+mathematical basics to the modern building blocks: embeddings,
+Transformers, fine-tuning and RAG. The datasets (Allociné reviews), the RAG
+corpus and its evaluation questions are in French; the code and the
+documentation are in English.
 
-**Commencer ici** : [Project Card](docs/project_card.md) ·
-[Synthèse finale](docs/synthese_finale.md) ·
-[Glossaire technique](docs/glossaire_technique.md) ·
-[Catalogue des commandes](docs/commands.md) ·
-[Limites](docs/limitations.md) · [Décisions techniques](docs/decisions.md) ·
-[Feuille de route](docs/roadmap.md)
+**Online demo**: [deep-learning-nlp-journey.streamlit.app](https://deep-learning-nlp-journey.streamlit.app/)
+(the offline Streamlit interface, no API key needed).
 
-## Démonstration rapide
+**Start here**: [Project Card](docs/project_card.md) ·
+[Final summary](docs/synthese_finale.md) ·
+[Technical glossary](docs/glossaire_technique.md) ·
+[Command catalogue](docs/commands.md) ·
+[Limitations](docs/limitations.md) · [Technical decisions](docs/decisions.md) ·
+[Roadmap](docs/roadmap.md)
 
-Ces commandes fonctionnent dans PowerShell, Bash et zsh depuis la racine du
-dépôt :
+## Quick demo
+
+These commands work in PowerShell, Bash and zsh from the repository root:
 
 ```bash
 pytest -q
@@ -25,52 +29,52 @@ python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Que combine
 python phase4_rag/evaluate_retrieval.py --no-write
 ```
 
-Ces commandes vérifient le projet, ouvrent son interface locale, interrogent le
-mini RAG sans clé API et reproduisent ses métriques annotées.
+These commands check the project, open its local interface, query the mini
+RAG without an API key and reproduce its annotated metrics.
 
 ## Roadmap
 
-### Phase 1 - Fondamentaux
+### Phase 1 - Fundamentals
 
-- [x] Réseau de neurones from scratch en NumPy (`phase1_fondamentaux/01_reseau_from_scratch_numpy.py`)
-- [x] Le même réseau en PyTorch (`phase1_fondamentaux/02_reseau_pytorch.py`)
-- [x] Exercice : adapter le réseau à AND / OR / XOR
-- [x] Exercice : ajouter une couche cachée supplémentaire
-- [x] Exercice : refaire la version deux couches cachées avec PyTorch
-- [x] Expérience : comparer capacité du modèle et learning rate
-- [x] Expérience : mesurer la stabilité sur cinq seeds
+- [x] Neural network from scratch in NumPy (`phase1_fondamentaux/01_reseau_from_scratch_numpy.py`)
+- [x] The same network in PyTorch (`phase1_fondamentaux/02_reseau_pytorch.py`)
+- [x] Exercise: adapt the network to AND / OR / XOR
+- [x] Exercise: add an extra hidden layer
+- [x] Exercise: redo the two-hidden-layer version with PyTorch
+- [x] Experiment: compare model capacity and learning rate
+- [x] Experiment: measure stability over five seeds
 
-### Phase 2 - NLP classique
+### Phase 2 - Classical NLP
 
-- [x] Pipeline de référence : représentation Bag of Words + classifieur par régression logistique (`phase2_nlp_classique/src/01_bag_of_words_baseline.py`)
-- [x] Embeddings appris depuis zéro (`phase2_nlp_classique/src/02_embeddings_explained.py`)
-- [x] LSTM pour classification de texte (`phase2_nlp_classique/src/03_lstm_classification.py`)
-- [x] Exercice : remplacer le petit corpus par Allociné
-- [x] Exercice : comparer unigrams et bigrams
+- [x] Reference pipeline: Bag of Words representation + logistic regression classifier (`phase2_nlp_classique/src/01_bag_of_words_baseline.py`)
+- [x] Embeddings learnt from scratch (`phase2_nlp_classique/src/02_embeddings_explained.py`)
+- [x] LSTM for text classification (`phase2_nlp_classique/src/03_lstm_classification.py`)
+- [x] Exercise: replace the small corpus with Allociné
+- [x] Exercise: compare unigrams and bigrams
 
-### Phase 3 - Transformers et fine-tuning
+### Phase 3 - Transformers and fine-tuning
 
-- [x] Mécanisme d'attention code à la main (`phase3_transformers/src/01_attention_from_scratch.py`)
-- [x] Exercice : implémenter le multi-head attention
-- [x] Fine-tuning de CamemBERT (`phase3_transformers/src/02_fine_tuning_camembert.py`)
-- [x] Exercice : comparer le pipeline BoW + régression logistique au classifieur CamemBERT fine-tune sur Allociné
+- [x] Attention mechanism coded by hand (`phase3_transformers/src/01_attention_from_scratch.py`)
+- [x] Exercise: implement multi-head attention
+- [x] Fine-tuning CamemBERT (`phase3_transformers/src/02_fine_tuning_camembert.py`)
+- [x] Exercise: compare the BoW + logistic regression pipeline with the fine-tuned CamemBERT classifier on Allociné
 
 ### Phase 4 - RAG
 
-- [x] Indexation et recherche vectorielle avec FAISS (`phase4_rag/src/01_indexation_faiss.py`)
-- [x] Pipeline RAG complet avec prompt et appel LLM optionnel (`phase4_rag/src/02_rag_pipeline.py`)
-- [x] Exercice : RAG sans clé API
-- [x] Exercice : comparer vecteurs lexicaux TF-IDF et embeddings sémantiques
-- [x] Bonus : mini chatbot RAG local
-- [x] Interface Streamlit offline : synthèse, expériences, RAG et glossaire
-- [x] Bonus : corpus enrichi avec des notes du projet
-- [x] Évaluation annotée avec Precision@K, Recall@K et MRR
+- [x] Indexing and vector search with FAISS (`phase4_rag/src/01_indexation_faiss.py`)
+- [x] Full RAG pipeline with a prompt and an optional LLM call (`phase4_rag/src/02_rag_pipeline.py`)
+- [x] Exercise: RAG without an API key
+- [x] Exercise: compare TF-IDF lexical vectors and semantic embeddings
+- [x] Bonus: local mini RAG chatbot
+- [x] Offline Streamlit interface: summary, experiments, RAG and glossary
+- [x] Bonus: corpus enriched with project notes
+- [x] Annotated evaluation with Precision@K, Recall@K and MRR
 
 ## Structure
 
 ```text
 phase1_fondamentaux/
-  src pedagogique NumPy / PyTorch
+  teaching code, NumPy / PyTorch
   exercices/
 
 phase2_nlp_classique/
@@ -88,7 +92,7 @@ phase4_rag/
   corpus/
 
 app.py
-  interface Streamlit offline
+  offline Streamlit interface
 
 reports/
   figures/
@@ -99,89 +103,88 @@ docs/
   glossaire_technique.md
 
 requirements.txt
-  environnement complet avec versions epinglees
+  full environment with pinned versions
 
 requirements-ci.txt
-  environnement offline minimal de GitHub Actions
+  minimal offline environment for GitHub Actions
 
 tests/
-  tests unitaires, RAG et smoke tests de commandes
+  unit tests, RAG and command smoke tests
 ```
 
 ## Installation
 
-Version de référence : Python `3.11` à `3.13`.
+Reference version: Python `3.11` to `3.13`.
 
-Sous PowerShell :
+In PowerShell:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Sous Bash ou zsh :
+In Bash or zsh:
 
 ```bash
 python3 -m venv .venv
 ./.venv/bin/python -m pip install -r requirements.txt
 ```
 
-Certains exercices utilisent Hugging Face et peuvent télécharger des
-datasets ou modèles lors de la première exécution. Les versions directes sont
-épinglées dans `requirements.txt`; la CI utilise l'ensemble plus léger de
-`requirements-ci.txt`.
+Some exercises use Hugging Face and may download datasets or models on the
+first run. The direct dependencies are pinned in `requirements.txt`; CI uses
+the lighter set in `requirements-ci.txt`.
 
-## Interface web offline
+## Offline web interface
 
-Sous PowerShell :
+In PowerShell:
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Sous Bash ou zsh :
+In Bash or zsh:
 
 ```bash
 ./.venv/bin/python -m streamlit run app.py
 ```
 
-L'interface lit les métriques et figures versionnées, et son onglet RAG utilise
-le corpus TF-IDF + FAISS local. Elle ne télécharge aucun modèle et ne demande
-aucune clé API.
+The interface reads the versioned metrics and figures, and its RAG tab uses
+the local TF-IDF + FAISS corpus. It downloads no model and asks for no API
+key.
 
-## Tests offline
+## Offline tests
 
-La suite légère vérifie les briques déterministes sans télécharger de dataset
-ou de modèle : attention NumPy, cohérence du dataset NLP et RAG local TF-IDF +
-FAISS.
+The light suite checks the deterministic building blocks without downloading
+any dataset or model: NumPy attention, NLP dataset consistency and the local
+TF-IDF + FAISS RAG.
 
 ```powershell
 pytest -q
 ```
 
-Pour tester uniquement le RAG sans clé API :
+To test only the RAG without an API key:
 
 ```bash
 pytest -q tests/test_rag_offline.py -vv
 python phase4_rag/exercices/01_rag_sans_cle_api.py
 ```
 
-Pour vérifier que les cinq principaux scripts offline s'exécutent entièrement :
+To check that the five main offline scripts run to completion:
 
 ```bash
 pytest -q tests/test_commands.py -vv
 ```
 
-Ces smoke tests lancent chaque script dans un nouveau processus et contrôlent
-son code de sortie ainsi qu'un résultat caractéristique. Les entraînements
-PyTorch et Hugging Face restent manuels afin de conserver une CI rapide.
+These smoke tests run each script in a new process and check its exit code
+as well as a characteristic result. The PyTorch and Hugging Face trainings
+stay manual to keep CI fast.
 
-## Parcours conseillé
+## Suggested path
 
-Lance les scripts dans l'ordre de la roadmap. Chaque phase possède ses
-propres exercices et son README.
+Run the scripts in roadmap order. Each phase has its own exercises and its
+own README.
 
-Pour le rapport de synthèse :
+For the summary report:
 
 ```powershell
 Get-Content reports\synthese_deep_learning_nlp.md
@@ -191,77 +194,76 @@ Get-Content reports\synthese_deep_learning_nlp.md
 cat reports/synthese_deep_learning_nlp.md
 ```
 
-Pour le mini chatbot RAG local :
+For the local mini RAG chatbot:
 
 ```bash
 python phase4_rag/exercices/03_mini_chatbot_rag_local.py
 ```
 
-Pour reproduire l'évaluation du retrieval sur les 24 questions annotées :
+To reproduce the retrieval evaluation on the 24 annotated questions:
 
 ```bash
 python phase4_rag/evaluate_retrieval.py
 ```
 
-| Métrique RAG offline | Valeur |
+| Offline RAG metric | Value |
 |---|---:|
-| Precision@3 moyenne | 0.333 |
-| Recall@3 moyenne | 1.000 |
+| Mean Precision@3 | 0.333 |
+| Mean Recall@3 | 1.000 |
 | MRR | 1.000 |
 
-Chaque question possède une seule source pertinente attendue parmi trois
-résultats, ce qui explique la Precision@3 de 0.333. Toutes les sources sont
-retrouvées dans le top 3 et les 24 questions placent la bonne source au
-premier rang. Les résultats détaillés sont publiés dans
-`reports/rag_retrieval_metrics.json`.
+Each question has a single expected relevant source among three results,
+which explains the Precision@3 of 0.333. Every source is found in the top 3
+and all 24 questions put the right source in first place. The detailed results
+are published in `reports/rag_retrieval_metrics.json`.
 
-## Résultats visuels
+## Visual results
 
-Les figures ci-dessous sont générées directement par les scripts du projet.
+The figures below are generated directly by the project's scripts.
 
-![Courbe de loss du réseau XOR](reports/figures/xor_loss_curve.png)
+![XOR network loss curve](reports/figures/xor_loss_curve.png)
 
-Sur cinq initialisations (`1, 7, 21, 42, 99`), le réseau XOR converge cinq
-fois sur cinq à 100% d'accuracy. La loss finale moyenne est de `0.001980`,
-avec un écart-type de `0.000400`.
+Over five initialisations (`1, 7, 21, 42, 99`), the XOR network converges five
+times out of five to 100% accuracy. The mean final loss is `0.001980`, with a
+standard deviation of `0.000400`.
 
-![Stabilité du réseau XOR selon la seed](reports/figures/xor_seed_stability.png)
+![XOR network stability across seeds](reports/figures/xor_seed_stability.png)
 
-Après 20 epochs sur le mini corpus pédagogique, CamemBERT atteint `0.900`
-d'accuracy sur 10 phrases de validation. Sur le test final distinct, il classe
-correctement les 10 avis négatifs et les 10 avis positifs : accuracy, précision
-macro, recall macro et F1 macro valent `1.000`, avec une matrice de confusion
-`[[10, 0], [0, 10]]`. Ces petits jeux pédagogiques restent insuffisants pour
-estimer une performance générale.
+After 20 epochs on the small teaching corpus, CamemBERT reaches `0.900`
+accuracy on 10 validation sentences. On the separate final test, it correctly
+classifies the 10 negative and the 10 positive reviews: accuracy, macro
+precision, macro recall and macro F1 are `1.000`, with a confusion matrix
+`[[10, 0], [0, 10]]`. These small teaching sets are not enough to estimate a
+general performance.
 
-![Matrice de confusion CamemBERT](reports/figures/camembert_confusion_matrix.png)
+![CamemBERT confusion matrix](reports/figures/camembert_confusion_matrix.png)
 
-L'historique par epoch montre une accuracy de validation de `0.50` jusqu'à
-l'epoch 8, puis `0.90` à partir de l'epoch 9. Les losses d'entraînement et de
-validation diminuent ensemble jusqu'à `0.4561` et `0.5361`, sans dégradation
-visible de la validation sur cette expérience.
+The per-epoch history shows a validation accuracy of `0.50` up to epoch 8,
+then `0.90` from epoch 9. The training and validation losses fall together to
+`0.4561` and `0.5361`, with no visible degradation of the validation in this
+experiment.
 
-![Courbes d'apprentissage CamemBERT](reports/figures/camembert_training_curve.png)
+![CamemBERT learning curves](reports/figures/camembert_training_curve.png)
 
-Sur le dataset réel français Allociné, avec 200 avis d'entraînement, 100 de
-validation et 200 de test final, le pipeline BoW + régression logistique atteint `0.775`
-d'accuracy et `0.772` de F1 macro. CamemBERT atteint `0.920` sur la validation,
-puis `0.905` d'accuracy et `0.904` de F1 macro sur le test final, soit un gain
-de 13 points d'accuracy. Sa matrice `[[99, 12], [7, 82]]` correspond à 181 avis
-bien classes sur 200.
+On the real French Allociné dataset, with 200 training reviews, 100
+validation reviews and 200 final test reviews, the BoW + logistic regression
+pipeline reaches `0.775` accuracy and `0.772` macro F1. CamemBERT reaches
+`0.920` on validation, then `0.905` accuracy and `0.904` macro F1 on the final
+test, a gain of 13 accuracy points. Its matrix `[[99, 12], [7, 82]]`
+corresponds to 181 reviews out of 200 correctly classified.
 
-![Comparaison du pipeline BoW avec le classifieur CamemBERT sur Allociné](reports/figures/allocine_model_comparison.png)
+![Comparison of the BoW pipeline with the CamemBERT classifier on Allociné](reports/figures/allocine_model_comparison.png)
 
-![Métriques de retrieval RAG offline](reports/figures/rag_retrieval_metrics.png)
+![Offline RAG retrieval metrics](reports/figures/rag_retrieval_metrics.png)
 
-Avec le seuil lexical `0.16`, les 24 questions connues sont acceptées et les
-10 questions hors corpus sont refusées : balanced accuracy `1.000`, sans faux
-refus ni fausse acceptation. Ce seuil reste calibré sur un petit jeu de 34
-questions et devra être revalidé si le corpus évolue.
+With the lexical threshold `0.16`, the 24 known questions are accepted and
+the 10 out-of-corpus questions are refused: balanced accuracy `1.000`, with no
+false refusal or false acceptance. This threshold is calibrated on a small set
+of 34 questions and will need revalidating if the corpus changes.
 
-![Évaluation du refus RAG](reports/figures/rag_refusal_metrics.png)
+![RAG refusal evaluation](reports/figures/rag_refusal_metrics.png)
 
-Pour les régénérer :
+To regenerate them:
 
 ```bash
 python phase1_fondamentaux/01_reseau_from_scratch_numpy.py --save-figure reports/figures/xor_loss_curve.png

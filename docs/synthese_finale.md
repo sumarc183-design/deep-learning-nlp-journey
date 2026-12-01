@@ -1,129 +1,129 @@
-# Synthèse finale - Deep Learning NLP Journey
+# Final summary - Deep Learning NLP Journey
 
-Ce document résume en une lecture ce que le projet démontre, les améliorations
-apportées, les preuves mesurées, les limites actuelles et les prochaines étapes.
-Les choix techniques détaillés restent dans `docs/decisions.md` et les limites
-par phase dans `docs/limitations.md`.
+This document sums up, in one read, what the project demonstrates, the
+improvements made, the measured evidence, the current limitations and the next
+steps. The detailed technical choices stay in `docs/decisions.md` and the
+limitations per phase in `docs/limitations.md`.
 
-## Résumé technique
+## Technical summary
 
-Le projet fournit un parcours exécutable allant d'un réseau NumPy code à la
-main jusqu'à CamemBERT et à un RAG local TF-IDF + FAISS. Les expériences
-offline sont reproductibles sans clé API et couvertes par une suite de tests. Le
-retrieval retrouve la bonne source au premier rang sur 24 questions annotées.
-Au seuil lexical `0.16`, les 24 questions connues sont acceptées et les 10
-questions hors corpus sont refusées.
+The project provides a runnable path going from a NumPy network coded by hand
+to CamemBERT and a local TF-IDF + FAISS RAG. The offline experiments are
+reproducible without an API key and covered by a test suite. The retrieval
+finds the right source in first place on 24 annotated questions. At the
+lexical threshold `0.16`, the 24 known questions are accepted and the 10
+out-of-corpus questions are refused.
 
-Ces résultats valident le fonctionnement du projet sur son corpus pédagogique.
-Ils ne prouvent pas une performance de production ni une généralisation à des
-données réelles de grande taille.
+These results validate how the project works on its teaching corpus. They do
+not prove production performance or generalisation to large real-world data.
 
-## Résultats valides
+## Validated results
 
-| Composant | Mesure | Résultat | Périmètre |
+| Component | Measure | Result | Scope |
 |---|---|---:|---|
-| Tests offline | Suite pytest | 32 tests passes | Sans modèle ou dataset à télécharger |
-| Réseau XOR | Convergences | 5/5 | Seeds 1, 7, 21, 42, 99 |
-| Réseau XOR | Loss finale | 0.001980 +/- 0.000400 | Moyenne et écart-type sur 5 seeds |
-| CamemBERT | Accuracy validation | 0.900 | 10 phrases distinctes de l'entraînement et du test final |
-| CamemBERT | Accuracy / F1 macro test | 1.000 / 1.000 | 20 phrases de test final, matrice `[[10, 0], [0, 10]]` |
-| Allociné - pipeline BoW + régression logistique | Accuracy / F1 macro | 0.775 / 0.772 | 200 train, 200 test final |
-| Allociné - classifieur CamemBERT fine-tune | Accuracy / F1 macro | 0.905 / 0.904 | 200 train, 100 validation, 200 test final |
-| Retrieval RAG | Precision@3 | 0.333 | Une source pertinente sur 3 résultats |
-| Retrieval RAG | Recall@3 / MRR | 1.000 / 1.000 | 24 questions, bonne source toujours première |
-| Refus RAG | Acceptation valide | 1.000 | 24 questions connues |
-| Refus RAG | Refus hors corpus | 1.000 | 10 questions hors corpus |
-| Refus RAG | Balanced accuracy | 1.000 | Seuil lexical 0.16 |
+| Offline tests | pytest suite | 32 tests pass | No model or dataset to download |
+| XOR network | Convergences | 5/5 | Seeds 1, 7, 21, 42, 99 |
+| XOR network | Final loss | 0.001980 +/- 0.000400 | Mean and standard deviation over 5 seeds |
+| CamemBERT | Validation accuracy | 0.900 | 10 sentences separate from training and final test |
+| CamemBERT | Test accuracy / macro F1 | 1.000 / 1.000 | 20 final test sentences, matrix `[[10, 0], [0, 10]]` |
+| Allociné - BoW + logistic regression pipeline | Accuracy / macro F1 | 0.775 / 0.772 | 200 train, 200 final test |
+| Allociné - fine-tuned CamemBERT classifier | Accuracy / macro F1 | 0.905 / 0.904 | 200 train, 100 validation, 200 final test |
+| RAG retrieval | Precision@3 | 0.333 | One relevant source out of 3 results |
+| RAG retrieval | Recall@3 / MRR | 1.000 / 1.000 | 24 questions, right source always first |
+| RAG refusal | Valid acceptance | 1.000 | 24 known questions |
+| RAG refusal | Out-of-corpus refusal | 1.000 | 10 out-of-corpus questions |
+| RAG refusal | Balanced accuracy | 1.000 | Lexical threshold 0.16 |
 
-La Precision@3 de `0.333` est mécanique : chaque question possède une seule
-source pertinente attendue et le moteur retourne trois documents. Recall@3 et
-MRR sont donc plus informatifs pour juger respectivement la couverture et le
-classement.
+The Precision@3 of `0.333` is mechanical: each question has a single expected
+relevant source and the engine returns three documents. Recall@3 and MRR are
+therefore more informative to judge coverage and ranking respectively.
 
-## Améliorations apportées
+## Improvements made
 
-| Problème initial | Amélioration | Preuve obtenue |
+| Initial problem | Improvement | Evidence obtained |
 |---|---|---|
-| Commandes surtout Windows | Chemins `/` et équivalents PowerShell/Bash/zsh | Catalogue de commandes multiplateforme |
-| CI sans vérification des figures | Installation de Matplotlib et génération réelle de PNG en test | Courbes XOR et figures RAG couvertes en CI |
-| Résultats liés à une seule initialisation | Seeds explicites et expérience sur 5 seeds | 5/5 convergences XOR, dispersion publiée |
-| Évaluation CamemBERT limitée à 4 phrases | Jeu de test dédié porté à 20 phrases équilibrées | 20/20 prédictions correctes, F1 macro = 1.000 |
-| Apprentissage CamemBERT peu observable | Historique JSON et courbes par epoch | Accuracy de validation de 0.50 à 0.90, losses journalisées |
-| Validation et test confondus | 10 phrases de validation et 20 phrases de test final distinctes | Suivi sans consulter le test final pendant les epochs |
-| Preuve CamemBERT limitée au corpus fabrique | Expérience sur le dataset réel Allociné | +13 points face au pipeline BoW + régression logistique sur le même test |
-| Évaluation RAG limitée à 12 formulations | Jeu porté à 24 questions annotées | Recall@3 = 1.000 |
-| Deux sources parfois classées deuxièmes | Retrieval lexical mots + caractères et normalisation NFKD | MRR passe de 0.958 à 1.000 |
-| Refus testé sur une seule question | 10 questions hors corpus et métrique équilibrée | Balanced accuracy passe de 0.879 à 1.000 après amélioration lexicale |
-| Peu de preuves visuelles | Courbes XOR, métriques RAG et matrice CamemBERT | Figures versionnées et régénérables |
-| Checkpoint CamemBERT volumineux sauvegardé inutilement | `save_strategy="no"` | Plus de copie locale de 1.27 Go lors des prochaines exécutions |
-| Démonstration limitée au terminal et au README | Interface Streamlit offline | Résultats, figures, RAG local et glossaire réunis dans une application |
-| Environnements flottants | Versions directes épinglées et dépendances CI séparées | Installation locale et CI plus prévisibles |
-| Logique RAG dupliquée | Moteur `LocalRAG` partage | Terminal, évaluations et Streamlit utilisent le même retrieval |
+| Mostly Windows commands | `/` paths and PowerShell/Bash/zsh equivalents | Cross-platform command catalogue |
+| CI without figure checks | Matplotlib installed and real PNG generation in tests | XOR curves and RAG figures covered in CI |
+| Results tied to a single initialisation | Explicit seeds and a 5-seed experiment | 5/5 XOR convergences, spread published |
+| CamemBERT evaluation limited to 4 sentences | Dedicated test set raised to 20 balanced sentences | 20/20 correct predictions, macro F1 = 1.000 |
+| CamemBERT training hard to observe | JSON history and per-epoch curves | Validation accuracy from 0.50 to 0.90, losses logged |
+| Validation and test mixed up | 10 validation sentences and 20 separate final test sentences | Tracking without looking at the final test during the epochs |
+| CamemBERT evidence limited to the hand-made corpus | Experiment on the real Allociné dataset | +13 points over the BoW + logistic regression pipeline on the same test |
+| RAG evaluation limited to 12 wordings | Set raised to 24 annotated questions | Recall@3 = 1.000 |
+| Two sources sometimes ranked second | Word + character lexical retrieval and NFKD normalisation | MRR goes from 0.958 to 1.000 |
+| Refusal tested on a single question | 10 out-of-corpus questions and a balanced metric | Balanced accuracy goes from 0.879 to 1.000 after the lexical improvement |
+| Little visual evidence | XOR curves, RAG metrics and CamemBERT matrix | Versioned, regenerable figures |
+| Large CamemBERT checkpoint saved needlessly | `save_strategy="no"` | No more 1.27 GB local copy on later runs |
+| Demo limited to the terminal and the README | Offline Streamlit interface | Results, figures, local RAG and glossary in one application |
+| Floating environments | Pinned direct versions and separate CI dependencies | More predictable local install and CI |
+| Duplicated RAG logic | Shared `LocalRAG` engine | Terminal, evaluations and Streamlit use the same retrieval |
 
-## Méthodes et définitions
+## Methods and definitions
 
-**Stabilité XOR** : cinq entraînements utilisent la même architecture et les
-mêmes hyperparamètres. Seule l'initialisation des poids change. La moyenne et
-l'écart-type de la loss finale mesurent la sensibilite à cette initialisation.
+**XOR stability**: five trainings use the same architecture and the same
+hyperparameters. Only the weight initialisation changes. The mean and the
+standard deviation of the final loss measure the sensitivity to this
+initialisation.
 
-**Retrieval RAG** : le vectorizer combine des mots et bigrammes avec des
-n-grammes de caractères. La normalisation Unicode réduit l'effet des accents,
-et les caractères rapprochent notamment `embedding` de `embeddings`. FAISS
-classe ensuite les documents par similarité cosinus.
+**RAG retrieval**: the vectorizer combines words and bigrams with character
+n-grams. Unicode normalisation reduces the effect of accents, and the
+characters notably bring `embedding` close to `embeddings`. FAISS then ranks
+the documents by cosine similarity.
 
-**Refus RAG** : une question est refusée lorsque le meilleur score est inférieur
-à `0.16`. Le score valide minimum observé est `0.1912` et le score hors corpus
-maximum `0.1523`. La séparation est correcte sur le jeu actuel, mais la marge
-reste faible et devra être revalidée si le corpus change.
+**RAG refusal**: a question is refused when the best score is below `0.16`.
+The lowest valid score observed is `0.1912` and the highest out-of-corpus
+score `0.1523`. The separation is correct on the current set, but the margin
+stays small and will need revalidating if the corpus changes.
 
-**CamemBERT** : le modèle pré-entraîné reçoit une nouvelle tête de
-classification binaire. Le fine-tuning utilise une seed fixe, un faible taux
-d'apprentissage et 20 epochs sur 20 phrases d'entraînement. Le suivi porte sur
-10 phrases de validation, puis l'évaluation finale sur 20 autres phrases,
-équilibrées entre 10 avis positifs et 10 négatifs. L'accuracy de validation
-atteint 0.90 à l'epoch 9 et reste stable ; les losses d'entraînement et de
-validation diminuent ensuite sans dégradation visible de la validation.
+**CamemBERT**: the pre-trained model gets a new binary classification head.
+Fine-tuning uses a fixed seed, a low learning rate and 20 epochs on 20
+training sentences. Tracking is done on 10 validation sentences, then the
+final evaluation on 20 other sentences, balanced between 10 positive and 10
+negative reviews. Validation accuracy reaches 0.90 at epoch 9 and stays
+stable; the training and validation losses then fall with no visible
+degradation of the validation.
 
-**Allociné réel** : les deux pipelines utilisent les mêmes 200 avis
-d'entraînement et 200 avis de test. Le classifieur CamemBERT est suivi sur 100 avis de
-validation distincts. Le pipeline BoW + régression logistique atteint `0.775`
-d'accuracy et le classifieur CamemBERT `0.905` ; la
-matrice CamemBERT `[[99, 12], [7, 82]]` montre 19 erreurs sur 200 avis.
+**Real Allociné data**: both pipelines use the same 200 training reviews and
+200 test reviews. The CamemBERT classifier is tracked on 100 separate
+validation reviews. The BoW + logistic regression pipeline reaches `0.775`
+accuracy and the CamemBERT classifier `0.905`; the CamemBERT matrix
+`[[99, 12], [7, 82]]` shows 19 errors out of 200 reviews.
 
-## Limites assumées
+## Accepted limitations
 
-- Les corpus sont petits et fabriques à des fins pédagogiques.
-- Les 24 questions RAG couvrent seulement deux formulations par document.
-- Les 10 questions hors corpus ne représentent pas toutes les formulations
-  adversariales possibles.
-- Le seuil `0.16` est calibré sur 34 questions et sa marge de séparation est
-  modeste ; il ne doit pas être traité comme universel.
-- Le retrieval lexical reste moins robuste aux synonymes sans recouvrement de
-  mots ou de caractères qu'un bon modèle d'embeddings sémantiques.
-- L'expérience Allociné apporte une preuve réelle, mais 200 avis d'entraînement
-  et une seule seed restent insuffisants pour estimer finement la performance.
-- Les entraînements Hugging Face sont lents sur CPU et absents de la CI pour
-  éviter les téléchargements lourds.
-- La génération avec un LLM externe dépend d'une clé API créditée ; les
-  évaluations principales restent donc locales et extractives.
-- Les scores mesures sur ce dépôt ne doivent pas être présentés comme des
-  performances de production.
+- The corpora are small and hand-made for teaching purposes.
+- The 24 RAG questions only cover two wordings per document.
+- The 10 out-of-corpus questions do not represent every possible adversarial
+  wording.
+- The `0.16` threshold is calibrated on 34 questions and its separation margin
+  is modest; it must not be treated as universal.
+- Lexical retrieval stays less robust to synonyms with no word or character
+  overlap than a good semantic embedding model.
+- The Allociné experiment brings real evidence, but 200 training reviews and a
+  single seed are not enough to estimate performance finely.
+- The Hugging Face trainings are slow on CPU and absent from CI to avoid heavy
+  downloads.
+- Generation with an external LLM depends on an API key with credit; the main
+  evaluations therefore stay local and extractive.
+- The scores measured in this repository must not be presented as production
+  performance.
 
-## Ce qui serait fait en production
+## What would be done in production
 
-1. Construire un corpus versionné plus grand, découpé en passages et accompagné
-   de métadonnées de provenance.
-2. Faire annoter les questions et sources pertinentes par plusieurs personnes.
-3. Comparer le retrieval lexical aux embeddings sémantiques sur le même jeu.
-4. Calibrer le seuil de refus sur un jeu de validation distinct du jeu final.
-5. Évaluer les réponses générées : faithfulness, pertinence, citations et taux
-   d'abstention correct.
-6. Évaluer CamemBERT sur un dataset réel avec validation croisée, intervalles de
-   confiance et analyse des erreurs par classe.
-7. Versionner les configurations et artefacts de modèle dans un registre dédié,
-   sans stocker les poids volumineux directement dans Git.
+1. Build a larger versioned corpus, split into passages and with provenance
+   metadata.
+2. Have the questions and relevant sources annotated by several people.
+3. Compare lexical retrieval with semantic embeddings on the same set.
+4. Calibrate the refusal threshold on a validation set separate from the final
+   set.
+5. Evaluate the generated answers: faithfulness, relevance, citations and
+   correct abstention rate.
+6. Evaluate CamemBERT on a real dataset with cross-validation, confidence
+   intervals and a per-class error analysis.
+7. Version the configurations and model artefacts in a dedicated registry,
+   without storing large weights directly in Git.
 
-## Commandes principales
+## Main commands
 
 ```bash
 pytest -q
@@ -134,9 +134,8 @@ python phase4_rag/evaluate_retrieval.py --output reports/rag_retrieval_metrics.j
 python phase4_rag/evaluate_refusal.py --output reports/rag_refusal_metrics.json --save-figure reports/figures/rag_refusal_metrics.png
 ```
 
-## En une phrase
+## In one sentence
 
-Le projet montre une progression technique complète et exécutable, avec des
-résultats mesures, des échecs diagnostiques puis corrigés, des preuves
-reproductibles et des limites documentées sans présenter un prototype
-pédagogique comme un système de production.
+The project shows a complete, runnable technical progression, with measured
+results, failures diagnosed then fixed, reproducible evidence and documented
+limitations, without presenting a teaching prototype as a production system.

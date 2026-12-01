@@ -1,26 +1,26 @@
-# Phase 2 - NLP classique
+# Phase 2 - Classical NLP
 
-Objectif : apprendre comment représenter du texte et construire des
-modèles NLP simples avant les Transformers.
+Goal: learn how to represent text and build simple NLP models before
+Transformers.
 
-## Ce que tu apprends
+## What you learn
 
-- tokeniser du texte ;
-- transformer des phrases en vecteurs ;
-- construire une représentation Bag of Words et l'associer à une régression logistique ;
-- apprendre des embeddings ;
-- utiliser un LSTM pour lire une phrase dans l'ordre ;
-- évaluer sur un vrai dataset avec Allociné.
+- tokenise text;
+- turn sentences into vectors;
+- build a Bag of Words representation and pair it with a logistic regression;
+- learn embeddings;
+- use an LSTM to read a sentence in order;
+- evaluate on a real dataset with Allociné.
 
-## Organisation
+## Layout
 
-- `src/` : scripts pédagogiques principaux.
-- `notebooks/` : exploration exécutable du corpus pédagogique (classes,
-  longueurs, fréquences et visualisations).
-- `data/` : données locales ignorées par Git si volumineuses.
-- `exercices/` : exercices sur vrais datasets et n-grams.
+- `src/`: main teaching scripts.
+- `notebooks/`: runnable exploration of the teaching corpus (classes, lengths,
+  frequencies and visualisations).
+- `data/`: local data, ignored by Git when large.
+- `exercices/`: exercises on real datasets and n-grams.
 
-## Commandes utiles
+## Useful commands
 
 ```bash
 python phase2_nlp_classique/src/01_bag_of_words_baseline.py
@@ -30,11 +30,11 @@ python phase2_nlp_classique/exercices/01_bow_allocine_dataset.py --max-train 500
 python phase2_nlp_classique/exercices/02_comparer_unigrams_bigrams.py
 ```
 
-## À retenir
+## Key takeaways
 
-- La représentation Bag of Words est simple, rapide et interprétable ; la
-  prédiction vient du classifieur place après elle.
-- Les embeddings donnent un vecteur dense à chaque mot.
-- Le LSTM lit les tokens dans l'ordre.
-- Les bigrams aident à capturer des expressions comme `pas bon`.
-- Un vrai dataset donne une évaluation plus réaliste qu'un corpus jouet.
+- The Bag of Words representation is simple, fast and interpretable; the
+  prediction comes from the classifier placed after it.
+- Embeddings give each word a dense vector.
+- The LSTM reads the tokens in order.
+- Bigrams help capture expressions such as `pas bon` (not good).
+- A real dataset gives a more realistic evaluation than a toy corpus.

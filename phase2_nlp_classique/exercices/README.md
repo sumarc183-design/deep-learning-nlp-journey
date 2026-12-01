@@ -1,63 +1,64 @@
-# Exercices Phase 2
+# Phase 2 exercises
 
-Objectif : passer du petit corpus pédagogique à des données plus proches
-d'un vrai projet NLP.
+Goal: move from the small teaching corpus to data closer to a real NLP
+project.
 
-## Exercice 1 - Pipeline BoW + régression logistique sur un vrai dataset
+## Exercise 1 - BoW + logistic regression pipeline on a real dataset
 
-Fichier :
+File:
 
 ```bash
 python phase2_nlp_classique/exercices/01_bow_allocine_dataset.py
 ```
 
-Ce que tu vas faire :
+What you will do:
 
-1. Charger le dataset français `tblard/allocine`.
-2. Transformer les avis de films en vecteurs Bag of Words.
-3. Entraîner une régression logistique.
-4. Mesurer l'accuracy sur un vrai jeu de test.
-5. Regarder quels mots poussent le plus vers négatif ou positif.
+1. Load the French dataset `tblard/allocine` (film reviews).
+2. Turn the film reviews into Bag of Words vectors.
+3. Train a logistic regression.
+4. Measure the accuracy on a real test set.
+5. Look at which words push most towards negative or positive.
 
-Première exécution :
+First run:
 
 ```bash
 python phase2_nlp_classique/exercices/01_bow_allocine_dataset.py --max-train 100 --max-test 50
 ```
 
-Puis augmente la taille :
+Then increase the size:
 
 ```bash
 python phase2_nlp_classique/exercices/01_bow_allocine_dataset.py --max-train 5000 --max-test 1000
 ```
 
-Puis, si ton PC suit :
+Then, if your computer keeps up:
 
 ```bash
 python phase2_nlp_classique/exercices/01_bow_allocine_dataset.py --max-train 20000 --max-test 5000
 ```
 
-Question à comprendre :
+To understand:
 
-- Est-ce que plus de données donne une meilleure accuracy ?
-- Est-ce que les mots les plus positifs/negatifs semblent logiques ?
-- Est-ce que la représentation Bag of Words limite le classifieur, même avec plus de données ?
+- Does more data give a better accuracy?
+- Do the most positive/negative words look logical?
+- Does the Bag of Words representation limit the classifier, even with more
+  data?
 
-## Exercice 2 - Unigrams vs bigrams
+## Exercise 2 - Unigrams vs bigrams
 
-Fichier :
+File:
 
 ```bash
 python phase2_nlp_classique/exercices/02_comparer_unigrams_bigrams.py
 ```
 
-Ce que tu vas faire :
+What you will do:
 
-1. Entraîner un modèle avec des mots seuls (`unigrams`).
-2. Entraîner un deuxième modèle avec mots seuls + paires de mots (`bigrams`).
-3. Comparer les prédictions sur des phrases avec négation.
+1. Train a model with single words (`unigrams`).
+2. Train a second model with single words + word pairs (`bigrams`).
+3. Compare the predictions on sentences with negation.
 
-Question à comprendre :
+To understand:
 
-- Pourquoi `pas bon` est plus informatif que `pas` et `bon` séparés ?
-- Pourquoi les n-grams améliorent parfois une baseline simple ?
+- Why is `pas bon` (not good) more informative than `pas` and `bon` apart?
+- Why do n-grams sometimes improve a simple baseline?

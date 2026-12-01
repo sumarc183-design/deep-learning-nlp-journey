@@ -1,52 +1,52 @@
-# Exercices Phase 3
+# Phase 3 exercises
 
-Objectif : manipuler les briques des Transformers avant d'utiliser un
-modèle pré-entraîné comme CamemBERT.
+Goal: work with the building blocks of Transformers before using a
+pre-trained model such as CamemBERT.
 
-## Exercice 1 - Multi-head attention en NumPy
+## Exercise 1 - Multi-head attention in NumPy
 
-Fichier :
+File:
 
 ```bash
 python phase3_transformers/exercices/01_multi_head_attention_numpy.py
 ```
 
-Ce que tu vas faire :
+What you will do:
 
-1. Reprendre l'attention simple de `src/01_attention_from_scratch.py`.
-2. Calculer plusieurs têtes d'attention en parallèle.
-3. Concaténer les sorties de toutes les têtes.
-4. Observer que chaque tête produit des poids d'attention différents.
+1. Take the simple attention from `src/01_attention_from_scratch.py`.
+2. Compute several attention heads in parallel.
+3. Concatenate the outputs of all the heads.
+4. Observe that each head produces different attention weights.
 
-Question à comprendre :
+To understand:
 
-- Pourquoi une seule tête d'attention peut être limitée ?
-- Pourquoi plusieurs têtes permettent de regarder la phrase de plusieurs
-  manières différentes ?
+- Why can a single attention head be limiting?
+- Why do several heads make it possible to look at the sentence in several
+  different ways?
 
-## Exercice 2 - Comparer deux pipelines de classification sur Allociné
+## Exercise 2 - Compare two classification pipelines on Allociné
 
-Fichier :
+File:
 
 ```bash
 python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py
 ```
 
-Commande conseillée pour commencer :
+Suggested command to start with:
 
 ```bash
 python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py --max-train 200 --max-validation 100 --max-test 200 --epochs 3 --metrics-output reports/allocine_model_comparison.json --save-figure reports/figures/allocine_model_comparison.png
 ```
 
-Ce que tu vas faire :
+What you will do:
 
-1. Entraîner le pipeline de référence BoW + régression logistique comme en Phase 2.
-2. Suivre CamemBERT sur une validation séparée.
-3. Évaluer les deux pipelines sur le même test final.
-4. Comparer accuracy, précision, recall, F1 et matrice de confusion.
+1. Train the BoW + logistic regression reference pipeline as in Phase 2.
+2. Track CamemBERT on a separate validation set.
+3. Evaluate both pipelines on the same final test set.
+4. Compare accuracy, precision, recall, F1 and confusion matrix.
 
-Question à comprendre :
+To understand:
 
-- Est-ce que le classifieur CamemBERT bat toujours le pipeline linéaire de référence ?
-- Que se passe-t-il quand on augmente le nombre d'exemples ou d'epochs ?
-- Pourquoi un modèle plus puissant peut aussi être plus lent et plus coûteux ?
+- Does the CamemBERT classifier always beat the linear reference pipeline?
+- What happens when the number of examples or epochs increases?
+- Why can a more powerful model also be slower and more expensive?

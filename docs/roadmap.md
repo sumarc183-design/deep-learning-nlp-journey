@@ -1,35 +1,35 @@
-# Feuille de route
+# Roadmap
 
-Ce document distingue ce qui est livré de ce qui reste à faire. Les priorités
-reprennent les pistes « À améliorer » de [limitations.md](limitations.md) et la
-section « À faire avant une version plus solide ».
+This document separates what is delivered from what remains to be done. The
+priorities take up the "To improve" leads of [limitations.md](limitations.md)
+and the section "To do before a more solid version".
 
-## Livré
+## Delivered
 
-| Phase | État | Livrable | Preuve |
+| Phase | Status | Deliverable | Evidence |
 |---|---|---|---|
-| 1 - Fondamentaux | Terminé | Réseau NumPy from scratch, puis PyTorch ; portes AND / OR / XOR | Courbes XOR, convergence 5 seeds sur 5, tests |
-| 2 - NLP classique | Terminé | Bag of Words, TF-IDF, bigrammes, embeddings, LSTM ; comparaison sur Allociné | Rapport de synthèse, figures |
-| 3 - Transformers | Terminé | Attention et multi-head codés à la main ; fine-tuning CamemBERT | Matrice de confusion, courbes de validation |
-| 4 - RAG | Terminé | RAG local TF-IDF + FAISS, réponse extractive, refus hors corpus | Recall@3, MRR, balanced accuracy du refus |
-| Interface | Terminé | Interface Streamlit hors ligne : synthèse, expériences, RAG, glossaire | `app.py`, sans clé API |
-| Qualité | Terminé | Tests hors ligne et CI GitHub Actions | `tests/`, `.github/workflows/tests.yml` |
+| 1 - Fundamentals | Done | NumPy network from scratch, then PyTorch; AND / OR / XOR gates | XOR curves, convergence on 5 seeds out of 5, tests |
+| 2 - Classical NLP | Done | Bag of Words, TF-IDF, bigrams, embeddings, LSTM; comparison on Allociné | Summary report, figures |
+| 3 - Transformers | Done | Attention and multi-head coded by hand; CamemBERT fine-tuning | Confusion matrix, validation curves |
+| 4 - RAG | Done | Local TF-IDF + FAISS RAG, extractive answer, out-of-corpus refusal | Recall@3, MRR, refusal balanced accuracy |
+| Interface | Done | Offline Streamlit interface: summary, experiments, RAG, glossary | `app.py`, no API key |
+| Online demo | Done | Offline Streamlit interface published on Streamlit Community Cloud | [deep-learning-nlp-journey.streamlit.app](https://deep-learning-nlp-journey.streamlit.app/) |
+| Quality | Done | Offline tests and GitHub Actions CI | `tests/`, `.github/workflows/tests.yml` |
 
-## Améliorations prioritaires
+## Priority improvements
 
-| Priorité | Sujet | Objectif | Critère de complétion |
+| Priority | Topic | Goal | Completion criterion |
 |---|---|---|---|
-| Haute | Démo en ligne | Publier l'interface Streamlit hors ligne | Lien public dans le README et le portfolio |
-| Haute | Allociné à pleine échelle | Fine-tuner CamemBERT sur tout le corpus Allociné (GPU Kaggle ou Colab), et plus seulement sur 200 avis | Métriques sur le jeu de test complet, avec IC bootstrap |
-| Haute | Rigueur des comparaisons | Partition fixe documentée ou validation croisée ; précision, rappel et F1 avec IC ; une baseline à chaque phase | Tableau comparatif reproductible par phase |
-| Moyenne | Plusieurs seeds | Répéter les expériences Allociné et CamemBERT sur plusieurs seeds | Moyenne et écart-type publiés pour chaque modèle |
-| Moyenne | Évaluation du RAG | Évaluer les embeddings sémantiques sur le même jeu annoté que TF-IDF ; questions multi-sources et hors corpus plus adversariales ; recalibrer le seuil de refus sur plus de données | Jeu versionné, seuil choisi sur un jeu distinct de celui qui mesure |
-| Moyenne | Phase 5 - RAG génératif local | LLM local (Ollama) et reranker, avec évaluation de faithfulness | Réponses générées citant leurs sources, métriques sur jeu annoté |
-| Basse | Analyse des erreurs | Explorer les erreurs de classification dans la démo Streamlit | Onglet dédié |
-| Basse | Outillage | Passer à `uv` et ajouter `pre-commit` (ruff, tests) | Verrouillage des versions et vérifications avant commit |
+| High | Full-scale Allociné | Fine-tune CamemBERT on the whole Allociné corpus (Kaggle or Colab GPU), no longer only on 200 reviews | Metrics on the full test set, with bootstrap CIs |
+| High | Comparison rigour | Documented fixed split or cross-validation; precision, recall and F1 with CIs; a baseline at each phase | Reproducible comparison table per phase |
+| Medium | Several seeds | Repeat the Allociné and CamemBERT experiments over several seeds | Mean and standard deviation published for each model |
+| Medium | RAG evaluation | Evaluate the semantic embeddings on the same annotated set as TF-IDF; more adversarial multi-source and out-of-corpus questions; recalibrate the refusal threshold on more data | Versioned set, threshold chosen on a set separate from the one that measures |
+| Medium | Phase 5 - local generative RAG | Local LLM (Ollama) and reranker, with a faithfulness evaluation | Generated answers citing their sources, metrics on an annotated set |
+| Low | Error analysis | Explore the classification errors in the Streamlit demo | Dedicated tab |
+| Low | Tooling | Move to `uv` and add `pre-commit` (ruff, tests) | Version locking and checks before commit |
 
-## Hors périmètre
+## Out of scope
 
-- Production d'un service multi-utilisateur, authentification ou SLA.
-- Conclusions générales sur des données réelles à grande échelle à partir des
-  corpus pédagogiques.
+- Running a multi-user service, authentication or SLA.
+- General conclusions on large-scale real data drawn from the teaching
+  corpora.

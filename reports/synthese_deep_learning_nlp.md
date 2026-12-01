@@ -1,147 +1,145 @@
-# Synthèse - Parcours Deep Learning NLP
+# Summary - Deep Learning NLP path
 
-Ce rapport résume le parcours réalisé dans le projet
-`deep-learning-nlp-journey`.
+This report sums up the path followed in the `deep-learning-nlp-journey`
+project.
 
-## Vue d'ensemble
+## Overview
 
-Le projet suit une progression en quatre phases :
+The project follows a progression in four phases:
 
-1. fondamentaux du deep learning ;
-2. NLP classique ;
-3. Transformers et fine-tuning ;
+1. deep learning fundamentals;
+2. classical NLP;
+3. Transformers and fine-tuning;
 4. RAG.
 
-L'objectif n'était pas seulement de lancer des scripts, mais de comprendre
-ce que chaque brique apporte et quelles sont ses limites.
+The goal was not only to run scripts, but to understand what each building
+block brings and what its limitations are.
 
-## Phase 1 - Fondamentaux
+## Phase 1 - Fundamentals
 
-La première phase montre comment un réseau apprend à partir de données très
-simples comme AND, OR et XOR.
+The first phase shows how a network learns from very simple data such as AND,
+OR and XOR.
 
-Points compris :
+Key points:
 
-- un réseau produit une prédiction avec un forward pass ;
-- la loss mesure l'erreur ;
-- la backpropagation calcule les gradients ;
-- la descente de gradient met les poids à jour ;
-- PyTorch automatise les gradients avec `loss.backward()`.
+- a network produces a prediction with a forward pass;
+- the loss measures the error;
+- backpropagation computes the gradients;
+- gradient descent updates the weights;
+- PyTorch automates the gradients with `loss.backward()`.
 
-Expériences importantes :
+Important experiments:
 
-- AND et OR sont faciles à apprendre ;
-- XOR nécessite une représentation non linéaire ;
-- trop peu de neurones limite la capacité du modèle ;
-- un learning rate trop petit apprend lentement ;
-- un learning rate trop grand peut casser l'apprentissage.
-- sur cinq seeds, le réseau XOR converge cinq fois à 100% d'accuracy, avec
-  une loss finale moyenne de 0.001980 et un écart-type de 0.000400.
+- AND and OR are easy to learn;
+- XOR needs a non-linear representation;
+- too few neurons limit the model's capacity;
+- a learning rate that is too small learns slowly;
+- a learning rate that is too large can break learning;
+- over five seeds, the XOR network converges five times to 100% accuracy, with
+  a mean final loss of 0.001980 and a standard deviation of 0.000400.
 
-## Phase 2 - NLP classique
+## Phase 2 - Classical NLP
 
-La deuxième phase passe du monde des nombres simples au texte.
+The second phase moves from simple numbers to text.
 
-Points compris :
+Key points:
 
-- un modèle ne lit pas directement les mots : il a besoin de vecteurs ;
-- Bag of Words est une représentation qui transforme une phrase en comptage de mots ;
-- la régression logistique donne une baseline rapide et interprétable ;
-- les embeddings apprennent une représentation dense des mots ;
-- un LSTM lit les mots dans l'ordre ;
-- les bigrams aident à capturer des expressions comme `pas bon`.
+- a model does not read words directly: it needs vectors;
+- Bag of Words is a representation that turns a sentence into word counts;
+- logistic regression gives a fast, interpretable baseline;
+- embeddings learn a dense representation of words;
+- an LSTM reads the words in order;
+- bigrams help capture expressions such as `pas bon` (not good).
 
-Expérience avec Allociné :
+Experiment with Allociné:
 
-- avec 100 exemples d'entraînement, le pipeline BoW + régression logistique atteint environ 74%;
-- avec 5000 exemples d'entraînement, elle atteint environ 89%;
-- les mots associés au positif et au négatif deviennent plus cohérents
-  quand le dataset grandit.
+- with 100 training examples, the BoW + logistic regression pipeline reaches
+  about 74%;
+- with 5000 training examples, it reaches about 89%;
+- the words associated with positive and negative become more consistent as
+  the dataset grows.
 
 ## Phase 3 - Transformers
 
-La troisième phase introduit le mécanisme central des Transformers :
-l'attention.
+The third phase introduces the central mechanism of Transformers: attention.
 
-Points compris :
+Key points:
 
-- chaque token produit Query, Key et Value ;
-- l'attention calcule quels tokens sont importants pour chaque token ;
-- le multi-head attention utilise plusieurs têtes en parallèle ;
-- chaque tête peut apprendre un type de relation différent ;
-- CamemBERT est un modèle déjà pré-entraîné sur du français ;
-- le fine-tuning adapte ce modèle à une tâche précise.
+- each token produces a Query, a Key and a Value;
+- attention computes which tokens matter for each token;
+- multi-head attention uses several heads in parallel;
+- each head can learn a different kind of relation;
+- CamemBERT is a model already pre-trained on French;
+- fine-tuning adapts this model to a precise task.
 
-Expérience importante :
+Important experiment:
 
-- CamemBERT fine-tune sur le mini corpus pédagogique atteint 100% sur les
-  20 phrases du jeu de test équilibré, avec une matrice
-  `[[10, 0], [0, 10]]` et un F1 macro de 1.000 ;
-- l'accuracy de validation passe de 0.50 à 0.90 à l'epoch 9 et reste stable,
-  tandis que les losses d'entraînement et de validation diminuent ensemble ;
-- le test final, distinct de la validation suivie par epoch, conserve une
-  accuracy et un F1 macro de 1.000 sur 20 phrases ;
-- ce résultat porte encore sur un petit jeu pédagogique et ne mesure pas une
-  performance de généralisation ;
-- sur Allociné avec 200 avis d'entraînement et 3 epochs, CamemBERT atteint
-  90.5% d'accuracy et 0.904 de F1 macro sur 200 avis de test, contre 77.5% et
-  0.772 pour le pipeline BoW + régression logistique ;
-- un modèle plus puissant demande souvent plus de données, plus de temps et
-  un réglage plus fin.
+- CamemBERT fine-tuned on the small teaching corpus reaches 100% on the 20
+  sentences of the balanced test set, with a matrix `[[10, 0], [0, 10]]` and a
+  macro F1 of 1.000;
+- validation accuracy goes from 0.50 to 0.90 at epoch 9 and stays stable,
+  while the training and validation losses fall together;
+- the final test, separate from the validation tracked per epoch, keeps an
+  accuracy and a macro F1 of 1.000 on 20 sentences;
+- this result is still on a small teaching set and does not measure
+  generalisation performance;
+- on Allociné with 200 training reviews and 3 epochs, CamemBERT reaches 90.5%
+  accuracy and 0.904 macro F1 on 200 test reviews, against 77.5% and 0.772 for
+  the BoW + logistic regression pipeline;
+- a more powerful model often needs more data, more time and finer tuning.
 
 ## Phase 4 - RAG
 
-La quatrième phase construit un système de recherche augmente par génération.
+The fourth phase builds a retrieval-augmented generation system.
 
-Pipeline compris :
+Pipeline:
 
-1. transformer les documents en vecteurs ;
-2. indexer les vecteurs avec FAISS ;
-3. transformer la question en vecteur ;
-4. retrouver les documents les plus proches ;
-5. construire un prompt avec ces documents ;
-6. générer ou simuler une réponse basée sur le contexte.
+1. turn the documents into vectors;
+2. index the vectors with FAISS;
+3. turn the question into a vector;
+4. retrieve the closest documents;
+5. build a prompt with these documents;
+6. generate or simulate an answer based on the context.
 
-Points compris :
+Key points:
 
-- retrieval et génération sont deux briques différentes ;
-- un bon RAG doit refuser de répondre si le corpus ne contient pas la réponse ;
-- TF-IDF est simple et rapide mais dépend beaucoup des mots exacts ;
-- les embeddings sémantiques capturent mieux le sens ;
-- le mini chatbot local permet de tester un RAG sans clé API.
-- l'évaluation annotée retrouve les 24 sources attendues au premier rang, avec
-  Recall@3 = 1.000 et MRR = 1.000 ;
-- au seuil 0.16, les 24 questions connues sont acceptées et les 10 questions
-  hors corpus sont refusées, soit une balanced accuracy de 1.000.
+- retrieval and generation are two different building blocks;
+- a good RAG must refuse to answer if the corpus does not contain the answer;
+- TF-IDF is simple and fast but depends heavily on the exact words;
+- semantic embeddings capture meaning better;
+- the local mini chatbot makes it possible to test a RAG without an API key;
+- the annotated evaluation finds the 24 expected sources in first place, with
+  Recall@3 = 1.000 and MRR = 1.000;
+- at the 0.16 threshold, the 24 known questions are accepted and the 10
+  out-of-corpus questions are refused, a balanced accuracy of 1.000.
 
-## Compétences acquises
+## Skills acquired
 
-- Implémenter un réseau de neurones simple en NumPy.
-- Comprendre le lien entre NumPy manuel et PyTorch.
-- Construire une baseline NLP interprétable.
-- Manipuler embeddings, LSTM et Transformers.
-- Fine-tuner un modèle Hugging Face.
-- Construire un index FAISS.
-- Comparer le retrieval sur vecteurs TF-IDF et sur embeddings sémantiques.
-- Construire un mini système RAG local.
+- Implement a simple neural network in NumPy.
+- Understand the link between manual NumPy and PyTorch.
+- Build an interpretable NLP baseline.
+- Work with embeddings, LSTMs and Transformers.
+- Fine-tune a Hugging Face model.
+- Build a FAISS index.
+- Compare retrieval on TF-IDF vectors and on semantic embeddings.
+- Build a small local RAG system.
 
-## Limites connues
+## Known limitations
 
-- Les petits corpus pédagogiques ne suffisent pas pour évaluer sérieusement
-  les modèles complexes.
-- Les résultats dépendent du nombre d'epochs, du learning rate et du volume
-  de données.
-- Le RAG local sans LLM ne reformule pas aussi bien qu'un vrai modèle de
-  génération.
-- Les scripts Hugging Face peuvent télécharger des modèles ou datasets lors
-  de la première exécution.
+- The small teaching corpora are not enough to evaluate complex models
+  seriously.
+- The results depend on the number of epochs, the learning rate and the volume
+  of data.
+- The local RAG without an LLM does not rephrase as well as a real generation
+  model.
+- The Hugging Face scripts may download models or datasets on the first run.
 
-## Prochaine évolution possible
+## Possible next steps
 
-Continuer à faire évoluer cette démo portfolio :
+Keep evolving this portfolio demo:
 
-- brancher un vrai corpus personnel ;
-- ajouter des questions multi-sources et recalibrer le seuil sur plus de données ;
-- répéter l'évaluation Allociné sur plusieurs tailles et plusieurs seeds ;
-- enrichir l'interface Streamlit avec une analyse d'erreurs interactive ;
-- confirmer la stabilité sur des problèmes et datasets plus réalistes.
+- plug in a real personal corpus;
+- add multi-source questions and recalibrate the threshold on more data;
+- repeat the Allociné evaluation over several sizes and several seeds;
+- enrich the Streamlit interface with an interactive error analysis;
+- confirm stability on more realistic problems and datasets.

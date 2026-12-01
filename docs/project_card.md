@@ -1,45 +1,45 @@
 # Project Card - Deep Learning NLP Journey
 
-## Résumé en une phrase
+## One-sentence summary
 
-Parcours pédagogique exécutable qui reconstruit progressivement les briques du
-deep learning appliqué au NLP : réseaux NumPy, représentations BoW, classifieurs
-linéaires et LSTM,
-attention, CamemBERT et RAG local avec évaluation annotée.
+A runnable learning path that progressively rebuilds the building blocks of
+deep learning applied to NLP: NumPy networks, BoW representations, linear and
+LSTM classifiers, attention, CamemBERT and a local RAG with annotated
+evaluation.
 
-## Objectif
+## Goal
 
-Montrer non seulement comment utiliser des bibliothèques modernes, mais aussi
-comprendre les mécanismes qu'elles automatisent et comparer chaque approche à
-une baseline plus simple.
+Show not only how to use modern libraries, but also understand the mechanisms
+they automate and compare each approach with a simpler baseline.
 
-## Progression technique
+## Technical progression
 
-1. Implémenter forward pass, loss et backpropagation avec NumPy.
-2. Reproduire le même apprentissage avec l'autograd PyTorch.
-3. Construire un pipeline de référence BoW + régression logistique avant le classifieur LSTM.
-4. Coder scaled dot-product attention et multi-head attention à la main.
-5. Fine-tuner CamemBERT et le comparer à une baseline classique.
-6. Construire un RAG TF-IDF + FAISS, avec et sans génération LLM.
+1. Implement the forward pass, loss and backpropagation with NumPy.
+2. Reproduce the same learning with PyTorch autograd.
+3. Build a BoW + logistic regression reference pipeline before the LSTM classifier.
+4. Code scaled dot-product attention and multi-head attention by hand.
+5. Fine-tune CamemBERT and compare it with a classical baseline.
+6. Build a TF-IDF + FAISS RAG, with and without LLM generation.
 
-## Preuves reproductibles
+## Reproducible evidence
 
-- 32 tests unitaires, d'intégration et de commandes offline.
-- 5 seeds comparées sur XOR, avec 5 convergences sur 5 et une dispersion publiée.
-- Validation CamemBERT sur 10 phrases, puis matrice publiée sur 20 phrases de
-  test final distinctes et équilibrées.
-- Historique JSON et courbes CamemBERT publiés pour les 20 epochs.
-- Comparaison sur Allociné réel : classifieur CamemBERT `0.905` contre pipeline BoW + régression logistique `0.775`
-  d'accuracy sur un test final commun de 200 avis.
-- GitHub Actions avec dépendances minimales, sans téléchargement de modèle.
-- Environnements complet et CI légère avec versions de dépendances épinglées.
-- 24 questions RAG annotées et 12 documents avec identifiants stables.
-- Recall@3 = 1.000 et MRR = 1.000 sur l'évaluation locale publiée.
-- 24 questions connues acceptées et 10 questions hors corpus refusées.
-- Mini chatbot capable de citer le corpus et de refuser une question hors sujet.
-- Documentation des décisions techniques et des limites par phase.
+- 32 offline unit, integration and command tests.
+- 5 seeds compared on XOR, with 5 convergences out of 5 and a published spread.
+- CamemBERT validation on 10 sentences, then a published matrix on 20 separate,
+  balanced final test sentences.
+- JSON history and CamemBERT curves published for the 20 epochs.
+- Comparison on real Allociné data: CamemBERT classifier `0.905` against the BoW + logistic regression pipeline `0.775`
+  accuracy on a shared final test of 200 reviews.
+- GitHub Actions with minimal dependencies, with no model download.
+- Full and light CI environments with pinned dependency versions.
+- 24 annotated RAG questions and 12 documents with stable identifiers.
+- Recall@3 = 1.000 and MRR = 1.000 on the published local evaluation.
+- 24 known questions accepted and 10 out-of-corpus questions refused.
+- Mini chatbot able to cite the corpus and refuse an off-topic question.
+- Documentation of the technical decisions and the limitations per phase.
+- Online demo: [deep-learning-nlp-journey.streamlit.app](https://deep-learning-nlp-journey.streamlit.app/).
 
-## Commandes de démonstration
+## Demo commands
 
 ```bash
 pytest -q
@@ -47,20 +47,20 @@ python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Que combine
 python phase4_rag/evaluate_retrieval.py --no-write
 ```
 
-Le catalogue complet se trouve dans [commands.md](commands.md).
+The full catalogue is in [commands.md](commands.md).
 
-## Limites assumées
+## Accepted limitations
 
-- Le corpus et les datasets locaux sont pédagogiques et de petite taille.
-- Les performances ne sont pas transposables directement en production.
-- CamemBERT et les embeddings sémantiques demandent des téléchargements.
-- Les appels LLM dépendent d'une clé API créditée.
-- La CI ne lance volontairement pas les entraînements lourds.
+- The local corpus and datasets are for teaching and small in size.
+- The performances do not transfer directly to production.
+- CamemBERT and the semantic embeddings require downloads.
+- The LLM calls depend on an API key with credit.
+- CI deliberately does not run the heavy trainings.
 
-## Ce que le projet démontre
+## What the project demonstrates
 
-- compréhension des fondations mathématiques du deep learning ;
-- comparaison rigoureuse entre un pipeline de référence et un classifieur neuronal ;
-- manipulation de PyTorch, Hugging Face, FAISS et scikit-learn ;
-- conception d'un RAG local testable sans clé API ;
-- évaluation, reproductibilité, CI et communication des limites.
+- understanding of the mathematical foundations of deep learning;
+- a rigorous comparison between a reference pipeline and a neural classifier;
+- hands-on use of PyTorch, Hugging Face, FAISS and scikit-learn;
+- design of a local RAG testable without an API key;
+- evaluation, reproducibility, CI and communication of limitations.

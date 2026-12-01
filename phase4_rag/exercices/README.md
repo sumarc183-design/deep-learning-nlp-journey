@@ -1,71 +1,71 @@
-# Exercices Phase 4
+# Phase 4 exercises
 
-Objectif : comprendre un pipeline RAG sans dépendance obligatoire à une API LLM.
+Goal: understand a RAG pipeline without a mandatory dependency on an LLM API.
 
-## Exercice 1 - RAG sans clé API
+## Exercise 1 - RAG without an API key
 
-Fichier :
+File:
 
 ```bash
 python phase4_rag/exercices/01_rag_sans_cle_api.py
 ```
 
-Ce que tu vas faire :
+What you will do:
 
-1. Poser une question.
-2. Retrouver les documents pertinents avec FAISS.
-3. Construire le prompt RAG.
-4. Générer une réponse extractive simple, sans appel LLM.
+1. Ask a question.
+2. Retrieve the relevant documents with FAISS.
+3. Build the RAG prompt.
+4. Generate a simple extractive answer, with no LLM call.
 
-Question à comprendre :
+To understand:
 
-- Quelle est la différence entre retrieval et génération ?
-- Pourquoi le prompt contient-il les documents retrouvés ?
-- Que se passe-t-il si les documents ne contiennent pas la réponse ?
+- What is the difference between retrieval and generation?
+- Why does the prompt contain the retrieved documents?
+- What happens if the documents do not contain the answer?
 
-## Exercice 2 - Embeddings sémantiques
+## Exercise 2 - Semantic embeddings
 
-Fichier :
+File:
 
 ```bash
 python phase4_rag/exercices/02_embeddings_semantiques.py
 ```
 
-Ce que tu vas faire :
+What you will do:
 
-1. Construire un index FAISS avec TF-IDF.
-2. Construire un autre index FAISS avec `sentence-transformers`.
-3. Comparer les documents retrouvés par les deux méthodes.
+1. Build a FAISS index with TF-IDF.
+2. Build another FAISS index with `sentence-transformers`.
+3. Compare the documents retrieved by the two methods.
 
-Question à comprendre :
+To understand:
 
-- Pourquoi TF-IDF dépend beaucoup des mots exacts ?
-- Pourquoi des embeddings sémantiques peuvent mieux retrouver le sens ?
-- Pourquoi cette méthode est plus lourde au premier lancement ?
+- Why does TF-IDF depend heavily on the exact words?
+- Why can semantic embeddings retrieve meaning better?
+- Why is this method heavier on the first run?
 
-## Bonus - Mini chatbot RAG local
+## Bonus - Local mini RAG chatbot
 
-Fichier :
+File:
 
 ```bash
 python phase4_rag/exercices/03_mini_chatbot_rag_local.py
 ```
 
-Mode question unique :
+Single-question mode:
 
 ```bash
 python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Que combine le Retrieval-Augmented Generation pour produire une reponse ?"
 ```
 
-Ce que tu vas faire :
+What you will do:
 
-1. Poser des questions au corpus du projet.
-2. Voir les sources retrouvées avec leurs scores.
-3. Observer le refus quand la question est hors corpus.
+1. Ask questions to the project corpus (in French, like the corpus).
+2. See the retrieved sources with their scores.
+3. Observe the refusal when the question is out of corpus.
 
-Exemples de questions :
+Example questions:
 
-- `Qu'est-ce que le RAG ?`
-- `Pourquoi XOR est difficile ?`
-- `Que montre l'exercice Allocine ?`
-- `Quel est le prix du Bitcoin aujourd'hui ?`
+- `Qu'est-ce que le RAG ?` (What is RAG?)
+- `Pourquoi XOR est difficile ?` (Why is XOR hard?)
+- `Que montre l'exercice Allocine ?` (What does the Allociné exercise show?)
+- `Quel est le prix du Bitcoin aujourd'hui ?` (What is the Bitcoin price today? — out of corpus)

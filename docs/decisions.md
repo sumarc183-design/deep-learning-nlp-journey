@@ -1,212 +1,210 @@
-# Décisions techniques (ADR)
+# Technical decisions (ADR)
 
-Ce document trace les choix pédagogiques et techniques du projet
-Deep Learning NLP Journey. L'objectif est de pouvoir expliquer le parcours en
-entretien : ce qui a été fait, pourquoi cet ordre a été choisi, et quelles
-alternatives ont été volontairement écartées.
+This document records the teaching and technical choices of the Deep Learning
+NLP Journey project. The goal is to be able to explain the path in an
+interview: what was done, why this order was chosen, and which alternatives
+were deliberately rejected.
 
-Mis à jour au fil du projet, dans l'ordre des phases.
-
----
-
-## Phase 1 - Fondamentaux du deep learning
-
-### Commencer par un réseau from scratch en NumPy
-
-**Décision** : implémenter un petit réseau de neurones à la main avec NumPy
-avant d'utiliser PyTorch.
-
-**Pourquoi** : cela force à comprendre les briques de base : forward pass,
-loss, gradients, backpropagation et descente de gradient. PyTorch devient
-ensuite plus clair, car on sait ce que `loss.backward()` automatise.
-
-**Alternative écartée** : commencer directement par PyTorch. Plus rapide pour
-entraîner un modèle, mais moins efficace pour comprendre les mécanismes
-internes.
-
-### Utiliser AND, OR et XOR comme problèmes pédagogiques
-
-**Décision** : tester les réseaux sur des portes logiques simples.
-
-**Pourquoi** : AND et OR montrent les cas linéairement séparables, tandis que
-XOR montre pourquoi une couche cachée et une non-linéarité sont nécessaires.
-C'est un exemple court mais très parlant.
-
-**Alternative écartée** : commencer directement par un dataset texte. Le lien
-entre architecture, capacité du modèle et apprentissage aurait été plus
-difficile à isoler.
-
-### Comparer capacité du modèle et learning rate
-
-**Décision** : faire varier le nombre de couches/neurones et le learning rate.
-
-**Pourquoi** : ces expériences montrent concrètement qu'un modèle trop simple
-sous-apprend, qu'un learning rate trop faible apprend lentement, et qu'un
-learning rate trop élevé peut rendre l'entraînement instable.
-
-**Alternative écartée** : garder une seule configuration qui marche. Cela
-aurait produit un script fonctionnel, mais moins formateur.
+Updated as the project progressed, in phase order.
 
 ---
 
-## Phase 2 - NLP classique
+## Phase 1 - Deep learning fundamentals
 
-### Construire une baseline BoW + régression logistique
+### Start with a from-scratch network in NumPy
 
-**Décision** : commencer par une représentation Bag of Words alimentée dans un
-classifieur par régression logistique.
+**Decision**: implement a small neural network by hand with NumPy before using
+PyTorch.
 
-**Pourquoi** : c'est une baseline simple, rapide et interprétable. Elle donne
-un point de comparaison avant d'utiliser des modèles plus complexes comme LSTM
-ou Transformers.
+**Why**: it forces an understanding of the basic building blocks: forward
+pass, loss, gradients, backpropagation and gradient descent. PyTorch then
+becomes clearer, because one knows what `loss.backward()` automates.
 
-**Alternative écartée** : passer directement au classifieur CamemBERT. Sans pipeline de référence, il
-serait difficile de savoir si un modèle moderne apporte vraiment un gain.
+**Rejected alternative**: start directly with PyTorch. Faster to train a
+model, but less effective for understanding the internal mechanisms.
 
-### Montrer les embeddings appris depuis zéro
+### Use AND, OR and XOR as teaching problems
 
-**Décision** : inclure un script qui explique les embeddings avant de passer
-aux architectures séquence.
+**Decision**: test the networks on simple logic gates.
 
-**Pourquoi** : les embeddings sont la transition entre une représentation
-sparse de type Bag of Words et une représentation dense exploitable par des
-réseaux neuronaux.
+**Why**: AND and OR show the linearly separable cases, while XOR shows why a
+hidden layer and a non-linearity are needed. It is a short but very telling
+example.
 
-**Alternative écartée** : utiliser seulement des embeddings pré-entraînés.
-Cela masque l'idée importante : un embedding est une représentation apprise.
+**Rejected alternative**: start directly with a text dataset. The link
+between architecture, model capacity and learning would have been harder to
+isolate.
 
-### Ajouter un LSTM pour la classification de texte
+### Compare model capacity and learning rate
 
-**Décision** : introduire un classifieur LSTM après le pipeline BoW + régression logistique.
+**Decision**: vary the number of layers/neurons and the learning rate.
 
-**Pourquoi** : le LSTM permet d'expliquer l'apport des modèles séquentiels :
-l'ordre des mots compte, notamment pour des expressions comme "pas bon".
+**Why**: these experiments show concretely that a model that is too simple
+underfits, that a learning rate that is too low learns slowly, and that a
+learning rate that is too high can make training unstable.
 
-**Alternative écartée** : rester uniquement sur le pipeline BoW + régression logistique. La baseline est utile,
-mais elle ignore largement l'ordre et la dynamique de la phrase.
+**Rejected alternative**: keep a single configuration that works. That would
+have produced a working script, but a less instructive one.
 
 ---
 
-## Phase 3 - Transformers et fine-tuning
+## Phase 2 - Classical NLP
 
-### Coder l'attention à la main
+### Build a BoW + logistic regression baseline
 
-**Décision** : implémenter le mécanisme d'attention avant d'utiliser un modèle
-pré-entraîné.
+**Decision**: start with a Bag of Words representation fed into a logistic
+regression classifier.
 
-**Pourquoi** : cela rend concret le rôle des matrices Query, Key et Value. Le
-Transformer n'est plus une boîte noire : on comprend comment chaque token peut
-pondérer les autres tokens.
+**Why**: it is a simple, fast and interpretable baseline. It gives a point of
+comparison before using more complex models such as LSTM or Transformers.
 
-**Alternative écartée** : expliquer seulement l'attention de manière théorique.
-Le code rend les dimensions, les produits matriciels et la normalisation plus
-faciles à vérifier.
+**Rejected alternative**: go straight to the CamemBERT classifier. Without a
+reference pipeline, it would be hard to know whether a modern model really
+brings a gain.
 
-### Ajouter le multi-head attention en exercice
+### Show embeddings learnt from scratch
 
-**Décision** : implémenter plusieurs têtes d'attention en parallèle.
+**Decision**: include a script that explains embeddings before moving on to
+sequence architectures.
 
-**Pourquoi** : cela montre qu'un Transformer peut apprendre plusieurs types de
-relations entre tokens au même moment.
+**Why**: embeddings are the transition between a sparse Bag of Words-style
+representation and a dense representation usable by neural networks.
 
-**Alternative écartée** : se limiter à une seule tête. Suffisant pour
-comprendre le principe, mais incomplet pour expliquer les Transformers
-modernes.
+**Rejected alternative**: use only pre-trained embeddings. That hides the
+important idea: an embedding is a learnt representation.
 
-### Fine-tuner CamemBERT
+### Add an LSTM for text classification
 
-**Décision** : utiliser CamemBERT pour la classification de texte en français.
+**Decision**: introduce an LSTM classifier after the BoW + logistic regression
+pipeline.
 
-**Pourquoi** : CamemBERT est pré-entraîné sur du français, ce qui le rend plus
-adapté qu'un modèle anglophone générique pour des textes français.
+**Why**: the LSTM makes it possible to explain what sequential models bring:
+word order matters, notably for expressions such as "pas bon" (not good).
 
-**Alternative écartée** : entraîner un Transformer from scratch. Trop coûteux
-pour un projet pédagogique et inutile pour montrer le fine-tuning.
+**Rejected alternative**: stay with the BoW + logistic regression pipeline
+only. The baseline is useful, but it largely ignores the order and dynamics
+of the sentence.
+
+---
+
+## Phase 3 - Transformers and fine-tuning
+
+### Code attention by hand
+
+**Decision**: implement the attention mechanism before using a pre-trained
+model.
+
+**Why**: it makes the role of the Query, Key and Value matrices concrete. The
+Transformer is no longer a black box: one understands how each token can
+weight the other tokens.
+
+**Rejected alternative**: explain attention only in theory. The code makes the
+dimensions, the matrix products and the normalisation easier to check.
+
+### Add multi-head attention as an exercise
+
+**Decision**: implement several attention heads in parallel.
+
+**Why**: it shows that a Transformer can learn several kinds of relations
+between tokens at the same time.
+
+**Rejected alternative**: stick to a single head. Enough to understand the
+principle, but incomplete to explain modern Transformers.
+
+### Fine-tune CamemBERT
+
+**Decision**: use CamemBERT for French text classification.
+
+**Why**: CamemBERT is pre-trained on French, which makes it better suited than
+a generic English model for French texts.
+
+**Rejected alternative**: train a Transformer from scratch. Too expensive for
+a teaching project and unnecessary to show fine-tuning.
 
 ---
 
 ## Phase 4 - RAG
 
-### Construire un pipeline RAG minimal mais complet
+### Build a minimal but complete RAG pipeline
 
-**Décision** : implémenter indexation, retrieval, construction de prompt et
-génération optionnelle.
+**Decision**: implement indexing, retrieval, prompt building and optional
+generation.
 
-**Pourquoi** : le RAG est plus qu'un appel LLM. Il faut comprendre les étapes :
-représenter les documents, retrouver le contexte, construire le prompt, puis
-répondre en se basant sur ce contexte.
+**Why**: RAG is more than an LLM call. One has to understand the steps:
+represent the documents, retrieve the context, build the prompt, then answer
+based on this context.
 
-**Alternative écartée** : appeler directement un LLM avec toute la question.
-Cela ne montre pas la séparation entre retrieval et génération.
+**Rejected alternative**: call an LLM directly with the whole question. That
+does not show the separation between retrieval and generation.
 
-### Utiliser FAISS pour la recherche vectorielle
+### Use FAISS for vector search
 
-**Décision** : indexer les représentations avec FAISS.
+**Decision**: index the representations with FAISS.
 
-**Pourquoi** : FAISS est un outil standard pour la recherche de voisins en
-espace vectoriel. Il permet d'expliquer concrètement comment une question est
-rapprochée des documents.
+**Why**: FAISS is a standard tool for nearest-neighbour search in a vector
+space. It makes it possible to explain concretely how a question is matched
+with the documents.
 
-**Alternative écartée** : faire une boucle Python qui compare toutes les
-distances. Plus simple au début, mais moins représentatif des outils utilisés
-dans de vrais systèmes de retrieval.
+**Rejected alternative**: write a Python loop that compares all the
+distances. Simpler at first, but less representative of the tools used in
+real retrieval systems.
 
-### Fournir une version sans clé API
+### Provide a version without an API key
 
-**Décision** : ajouter des exercices RAG locaux qui fonctionnent sans appel à
-un fournisseur LLM.
+**Decision**: add local RAG exercises that work without calling an LLM
+provider.
 
-**Pourquoi** : le projet doit rester exécutable même sans clé API. Cela aide à
-isoler la partie retrieval de la partie génération.
+**Why**: the project must stay runnable even without an API key. It also
+helps isolate the retrieval part from the generation part.
 
-**Alternative écartée** : rendre l'appel LLM obligatoire. Cela aurait rendu le
-projet moins reproductible et plus dépendant de variables externes.
+**Rejected alternative**: make the LLM call mandatory. That would have made
+the project less reproducible and more dependent on external variables.
 
-### Comparer vecteurs TF-IDF et embeddings sémantiques
+### Compare TF-IDF vectors and semantic embeddings
 
-**Décision** : inclure une comparaison entre approche lexicale et approche
-sémantique.
+**Decision**: include a comparison between a lexical approach and a semantic
+approach.
 
-**Pourquoi** : TF-IDF est rapide et interprétable, mais dépend des mots exacts.
-Les embeddings sémantiques capturent mieux les reformulations. Les deux
-approches ont des forces différentes.
+**Why**: TF-IDF is fast and interpretable, but depends on the exact words.
+Semantic embeddings capture rephrasings better. The two approaches have
+different strengths.
 
-**Alternative écartée** : ne montrer que les embeddings. Cela aurait masqué
-l'intérêt d'une baseline lexicale simple.
+**Rejected alternative**: show only the embeddings. That would have hidden
+the value of a simple lexical baseline.
 
 ---
 
-## Pratiques transverses
+## Cross-cutting practices
 
-### Tester les briques déterministes dans la CI
+### Test the deterministic building blocks in CI
 
-**Décision** : exécuter dans GitHub Actions une suite légère couvrant
-l'attention NumPy, la cohérence du dataset et le RAG local TF-IDF + FAISS.
+**Decision**: run in GitHub Actions a light suite covering NumPy attention,
+dataset consistency and the local TF-IDF + FAISS RAG.
 
-**Pourquoi** : ces tests donnent un retour rapide et reproductible sans
-télécharger de dataset ou de modèle volumineux.
+**Why**: these tests give fast, reproducible feedback without downloading any
+large dataset or model.
 
-**Alternative écartée** : lancer le fine-tuning CamemBERT dans chaque CI. Ce
-serait lent, coûteux en ressources et fragile face aux indisponibilites réseau.
+**Rejected alternative**: run the CamemBERT fine-tuning in every CI run. It
+would be slow, resource-hungry and fragile when the network is unavailable.
 
-### Construire le projet comme un parcours progressif
+### Build the project as a progressive path
 
-**Décision** : organiser le repo en phases chronologiques plutôt qu'en
-modules techniques abstraits.
+**Decision**: organise the repo in chronological phases rather than abstract
+technical modules.
 
-**Pourquoi** : le projet est un parcours d'apprentissage. La structure doit
-montrer la progression : fondamentaux, NLP classique, Transformers, RAG.
+**Why**: the project is a learning path. The structure has to show the
+progression: fundamentals, classical NLP, Transformers, RAG.
 
-**Alternative écartée** : organiser uniquement par type de code (`models`,
-`data`, `utils`). Ce serait plus proche d'une application, mais moins lisible
-pour raconter l'apprentissage.
+**Rejected alternative**: organise only by type of code (`models`, `data`,
+`utils`). That would be closer to an application, but less readable to tell
+the learning story.
 
-### Garder des exercices dans chaque phase
+### Keep exercises in each phase
 
-**Décision** : ajouter des exercices pratiques en plus des scripts principaux.
+**Decision**: add hands-on exercises on top of the main scripts.
 
-**Pourquoi** : les exercices prouvent que les concepts ont été manipulés, pas
-seulement lus ou exécutés.
+**Why**: the exercises prove that the concepts were put into practice, not
+just read or run.
 
-**Alternative écartée** : ne garder que les scripts finaux. Cela aurait rendu
-le parcours moins démonstratif.
+**Rejected alternative**: keep only the final scripts. That would have made
+the path less convincing.

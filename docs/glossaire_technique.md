@@ -1,40 +1,40 @@
-# Glossaire technique et catégories
+# Technical glossary and categories
 
-Ce glossaire fixe le sens des termes employés dans le dépôt. Il distingue les
-données, représentations, algorithmes, architectures, modèles, index,
-pipelines et mesures afin d'éviter les raccourcis trompeurs.
+This glossary fixes the meaning of the terms used in the repository. It
+separates data, representations, algorithms, architectures, models, indexes,
+pipelines and measures, to avoid misleading shortcuts.
 
-| Terme | Catégorie correcte | Rôle dans le projet |
+| Term | Correct category | Role in the project |
 |---|---|---|
-| Corpus / dataset | Données | Ensemble de textes et labels utilisés pour entraîner ou évaluer. |
-| Tokenizer | Composant de prétraitement | Découpe le texte en tokens et produit des identifiants. Ce n'est pas un modèle de classification. |
-| Bag of Words (BoW) | Représentation vectorielle lexicale | Compte les occurrences des termes. BoW seul ne prédit aucune classe. |
-| TF-IDF | Méthode de pondération et vectorisation lexicale | Produit des vecteurs creux fondés sur les termes et leur rareté. Ce ne sont pas des embeddings appris. |
-| Régression logistique | Modèle statistique linéaire / algorithme de classification | Apprend à prédire positif ou négatif à partir des vecteurs BoW. |
-| BoW + régression logistique | Pipeline de classification | Enchaîne la représentation BoW et le classifieur linéaire. |
-| Embedding | Représentation vectorielle dense apprise | Encode un token, une phrase ou un document dans un espace vectoriel appris. |
-| Sentence Transformer | Modèle encodeur | Produit des embeddings sémantiques de phrases ou documents. |
-| LSTM | Architecture récurrente | Définit des cellules et connexions récurrentes ; le classifieur LSTM complet est un modèle entraîné. |
-| Transformer | Architecture neuronale | Utilise notamment l'attention ; une architecture n'est pas un checkpoint entraîné. |
-| CamemBERT | Modèle de langue pré-entraîné de type Transformer | Le checkpoint est adapté ici avec une tête de classification. |
-| Fine-tuning | Procédure d'entraînement | Adapte les paramètres d'un modèle pré-entraîné à une tâche cible. |
-| FAISS | Bibliothèque de recherche vectorielle | Construit et interroge un index de vecteurs. FAISS n'est ni un modèle ni un embedding. |
-| Index FAISS | Structure de données de recherche | Stocke les vecteurs et retourne leurs plus proches voisins. |
-| Retrieval | Composant de recherche | Sélectionne les documents ou passages pertinents avant la génération. |
-| RAG | Pipeline ou système | Combine retrieval, construction de contexte et génération. Le RAG n'est pas un modèle unique. |
-| LLM | Modèle de génération | Génère du texte à partir du prompt et du contexte récupérés. |
-| Loss | Fonction objectif et valeur d'optimisation | Mesure l'erreur différentiable minimisée pendant l'entraînement. |
-| Accuracy, précision, recall, F1, MRR, NDCG | Métriques d'évaluation | Mesurent la classification ou le classement ; elles ne sont pas optimisées de la même façon que la loss. |
-| Baseline | Point de comparaison expérimental | Peut designer un pipeline simple complet, mais son contenu doit toujours être précisé. |
+| Corpus / dataset | Data | Set of texts and labels used for training or evaluation. |
+| Tokenizer | Preprocessing component | Splits the text into tokens and produces identifiers. It is not a classification model. |
+| Bag of Words (BoW) | Lexical vector representation | Counts term occurrences. BoW alone predicts no class. |
+| TF-IDF | Lexical weighting and vectorisation method | Produces sparse vectors based on terms and their rarity. They are not learnt embeddings. |
+| Logistic regression | Linear statistical model / classification algorithm | Learns to predict positive or negative from the BoW vectors. |
+| BoW + logistic regression | Classification pipeline | Chains the BoW representation and the linear classifier. |
+| Embedding | Learnt dense vector representation | Encodes a token, a sentence or a document in a learnt vector space. |
+| Sentence Transformer | Encoder model | Produces semantic embeddings of sentences or documents. |
+| LSTM | Recurrent architecture | Defines recurrent cells and connections; the full LSTM classifier is a trained model. |
+| Transformer | Neural architecture | Uses attention in particular; an architecture is not a trained checkpoint. |
+| CamemBERT | Pre-trained Transformer language model | The checkpoint is adapted here with a classification head. |
+| Fine-tuning | Training procedure | Adapts the parameters of a pre-trained model to a target task. |
+| FAISS | Vector search library | Builds and queries an index of vectors. FAISS is neither a model nor an embedding. |
+| FAISS index | Search data structure | Stores the vectors and returns their nearest neighbours. |
+| Retrieval | Search component | Selects the relevant documents or passages before generation. |
+| RAG | Pipeline or system | Combines retrieval, context building and generation. RAG is not a single model. |
+| LLM | Generation model | Generates text from the retrieved prompt and context. |
+| Loss | Objective function and optimisation value | Measures the differentiable error minimised during training. |
+| Accuracy, precision, recall, F1, MRR, NDCG | Evaluation metrics | Measure classification or ranking; they are not optimised the same way as the loss. |
+| Baseline | Experimental reference point | Can mean a complete simple pipeline, but its content must always be stated. |
 
-## Nommage retenu
+## Naming used
 
-Dans ce dépôt, la comparaison Allociné oppose exactement :
+In this repository, the Allociné comparison sets exactly:
 
-1. le pipeline `Bag of Words + regression logistique` ;
-2. le classifieur `CamemBERT fine-tune`.
+1. the `Bag of Words + logistic regression` pipeline;
+2. against the `fine-tuned CamemBERT` classifier.
 
-Pour le RAG local, TF-IDF produit des **vecteurs lexicaux**, FAISS les indexe,
-le composant de retrieval retourne les documents et une étape distincte produit
-la réponse. Le terme **embedding sémantique** est réservé aux vecteurs appris
-par un encodeur comme Sentence Transformers.
+For the local RAG, TF-IDF produces **lexical vectors**, FAISS indexes them,
+the retrieval component returns the documents and a separate step produces
+the answer. The term **semantic embedding** is reserved for vectors learnt by
+an encoder such as Sentence Transformers.
