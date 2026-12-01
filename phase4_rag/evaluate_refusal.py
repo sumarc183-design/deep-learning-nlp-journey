@@ -1,4 +1,4 @@
-"""Evalue l'acceptation et le refus du RAG local, sans cle API."""
+"""Evaluates acceptance and refusal of the local RAG, without an API key."""
 
 import argparse
 import json
@@ -83,7 +83,7 @@ def save_figure(summary: dict, output_path: Path) -> None:
     import matplotlib.pyplot as plt
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    labels = ["Acceptation\nvalide", "Refus\nhors corpus", "Balanced\naccuracy"]
+    labels = ["Valid\nacceptance", "Out-of-corpus\nrefusal", "Balanced\naccuracy"]
     values = [
         summary["in_scope_acceptance_rate"],
         summary["out_of_scope_refusal_rate"],
@@ -93,7 +93,7 @@ def save_figure(summary: dict, output_path: Path) -> None:
     fig, ax = plt.subplots(figsize=(8.5, 4.8))
     bars = ax.bar(labels, values, color="#2563EB", edgecolor="#1E3A8A")
     ax.set_ylim(0, 1.08)
-    ax.set_ylabel("Taux")
+    ax.set_ylabel("Rate")
     ax.grid(axis="y", color="#E5E7EB", linewidth=0.8)
     ax.set_axisbelow(True)
     ax.spines[["top", "right"]].set_visible(False)
@@ -101,7 +101,7 @@ def save_figure(summary: dict, output_path: Path) -> None:
     fig.tight_layout(rect=(0, 0, 1, 0.84))
     left = ax.get_position().x0
     fig.suptitle(
-        "Evaluation du refus RAG",
+        "RAG refusal evaluation",
         x=left,
         y=0.97,
         ha="left",
@@ -111,7 +111,7 @@ def save_figure(summary: dict, output_path: Path) -> None:
     fig.text(
         left,
         0.89,
-        f"Seuil TF-IDF = {summary['threshold']:.2f}",
+        f"TF-IDF threshold = {summary['threshold']:.2f}",
         color="#4B5563",
         fontsize=10,
     )
@@ -129,14 +129,14 @@ def main() -> None:
 
     evaluation = evaluate(threshold=args.threshold)
     summary = evaluation["summary"]
-    print(f"Questions dans le corpus : {summary['in_scope_count']}")
-    print(f"Questions hors corpus    : {summary['out_of_scope_count']}")
-    print(f"Seuil de refus           : {summary['threshold']:.2f}")
-    print(f"Acceptation valide       : {summary['in_scope_acceptance_rate']:.3f}")
-    print(f"Refus hors corpus        : {summary['out_of_scope_refusal_rate']:.3f}")
+    print(f"In-corpus questions      : {summary['in_scope_count']}")
+    print(f"Out-of-corpus questions  : {summary['out_of_scope_count']}")
+    print(f"Refusal threshold        : {summary['threshold']:.2f}")
+    print(f"Valid acceptance         : {summary['in_scope_acceptance_rate']:.3f}")
+    print(f"Out-of-corpus refusal    : {summary['out_of_scope_refusal_rate']:.3f}")
     print(f"Balanced accuracy        : {summary['balanced_accuracy']:.3f}")
-    print(f"Faux refus               : {summary['false_refusal_count']}")
-    print(f"Fausses acceptations     : {summary['false_acceptance_count']}")
+    print(f"False refusals           : {summary['false_refusal_count']}")
+    print(f"False acceptances        : {summary['false_acceptance_count']}")
 
     if not args.no_write:
         args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -144,11 +144,11 @@ def main() -> None:
             json.dumps(evaluation, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        print(f"Resultats ecrits dans : {args.output}")
+        print(f"Results written to: {args.output}")
 
     if args.save_figure:
         save_figure(summary, args.save_figure)
-        print(f"Figure enregistree dans : {args.save_figure}")
+        print(f"Figure saved to: {args.save_figure}")
 
 
 if __name__ == "__main__":

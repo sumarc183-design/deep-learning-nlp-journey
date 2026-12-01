@@ -1,4 +1,4 @@
-"""Compare la stabilite du reseau XOR sur plusieurs seeds."""
+"""Compares the stability of the XOR network over several seeds."""
 
 import argparse
 import json
@@ -81,7 +81,7 @@ def save_figure(results: list[dict], output_path: Path) -> None:
     fig, ax = plt.subplots(figsize=(8.5, 4.8))
     bars = ax.bar(labels, losses, color="#2563EB", edgecolor="#1E3A8A")
     ax.set_xlabel("Seed")
-    ax.set_ylabel("Loss finale")
+    ax.set_ylabel("Final loss")
     ax.grid(axis="y", color="#E5E7EB", linewidth=0.8)
     ax.set_axisbelow(True)
     ax.spines[["top", "right"]].set_visible(False)
@@ -89,7 +89,7 @@ def save_figure(results: list[dict], output_path: Path) -> None:
     fig.tight_layout(rect=(0, 0, 1, 0.84))
     left = ax.get_position().x0
     fig.suptitle(
-        "Stabilite du reseau XOR selon la seed",
+        "XOR network stability across seeds",
         x=left,
         y=0.97,
         ha="left",
@@ -99,7 +99,7 @@ def save_figure(results: list[dict], output_path: Path) -> None:
     fig.text(
         left,
         0.89,
-        "Meme architecture et memes hyperparametres, seule l'initialisation change",
+        "Same architecture and hyperparameters, only the initialisation changes",
         color="#4B5563",
         fontsize=10,
     )
@@ -122,7 +122,7 @@ def main() -> None:
     ]
     summary = summarize(results)
 
-    print("Seed | Loss finale | Accuracy")
+    print("Seed | Final loss  | Accuracy")
     print("-----|-------------|---------")
     for result in results:
         print(
@@ -130,10 +130,10 @@ def main() -> None:
             f"{result['accuracy']:.1%}"
         )
 
-    print("\nResume")
-    print(f"Loss moyenne       : {summary['mean_final_loss']:.6f}")
-    print(f"Ecart-type loss    : {summary['std_final_loss']:.6f}")
-    print(f"Accuracy moyenne   : {summary['mean_accuracy']:.1%}")
+    print("\nSummary")
+    print(f"Mean loss          : {summary['mean_final_loss']:.6f}")
+    print(f"Loss std           : {summary['std_final_loss']:.6f}")
+    print(f"Mean accuracy      : {summary['mean_accuracy']:.1%}")
     print(
         "Convergences 100%  : "
         f"{summary['successful_runs']}/{summary['seed_count']}"
@@ -154,11 +154,11 @@ def main() -> None:
             json.dumps(payload, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        print(f"Resultats ecrits dans : {args.output}")
+        print(f"Results written to: {args.output}")
 
     if args.save_figure:
         save_figure(results, args.save_figure)
-        print(f"Figure enregistree dans : {args.save_figure}")
+        print(f"Figure saved to: {args.save_figure}")
 
 
 if __name__ == "__main__":

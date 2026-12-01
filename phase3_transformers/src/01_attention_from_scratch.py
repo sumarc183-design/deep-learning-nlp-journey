@@ -1,20 +1,21 @@
 """
-PHASE 3 - Étape 1 : Le mécanisme d'attention, codé à la main
+PHASE 3 - Step 1: The attention mechanism, coded by hand
 ================================================================
 
-C'est LE mécanisme qui a révolutionné le NLP (papier "Attention is All
-You Need", 2017) et qui est au cœur de tous les Transformers (BERT, GPT,
-LLaMA, etc.).
+This is THE mechanism that revolutionised NLP (the "Attention is All You
+Need" paper, 2017) and that sits at the heart of every Transformer (BERT,
+GPT, LLaMA, etc.).
 
-Rappel du problème avec le LSTM (Phase 2) : il compresse TOUTE la phrase
-dans un seul état caché final. Pour des phrases longues, l'info du début
-peut se "diluer". L'attention résout ça autrement : pour chaque mot,
-le modèle regarde DIRECTEMENT tous les autres mots de la phrase et décide
-lesquels sont importants pour comprendre celui-ci.
+Reminder of the problem with the LSTM (Phase 2): it compresses the WHOLE
+sentence into a single final hidden state. For long sentences, the
+information from the start can get "diluted". Attention solves this
+differently: for each word, the model looks DIRECTLY at all the other words
+of the sentence and decides which ones matter to understand it.
 
-Exemple intuitif : dans "le chat que le chien a poursuivi était noir",
-pour bien comprendre "était", le modèle doit "prêter attention" à "chat"
-(le sujet), même si "chien" et "poursuivi" sont plus proches dans la phrase.
+Intuitive example: in "le chat que le chien a poursuivi était noir" (the
+cat that the dog chased was black), to understand "était" (was), the model
+must "pay attention" to "chat" (cat, the subject), even though "chien" (dog)
+and "poursuivi" (chased) are closer in the sentence.
 """
 
 import numpy as np
@@ -24,33 +25,33 @@ np.random.seed(42)
 # ============================================================
 # 1. INTUITION : Query, Key, Value
 # ============================================================
-# Chaque mot génère 3 vecteurs (via des poids appris) :
-#   - Query (Q)  : "qu'est-ce que je cherche ?"
-#   - Key (K)    : "qu'est-ce que je représente ?" (pour être trouvé par les autres)
-#   - Value (V)  : "quelle information je transmets si on m'a trouvé pertinent ?"
+# Each word generates 3 vectors (through learnt weights):
+#   - Query (Q)  : "what am I looking for?"
+#   - Key (K)    : "what do I represent?" (to be found by the others)
+#   - Value (V)  : "what information do I pass on if I am found relevant?"
 #
-# Analogie : une recherche dans une bibliothèque.
-#   - Ta Query = ta question de recherche
-#   - Chaque livre a une Key = son résumé/mots-clés
-#   - Si Query et Key correspondent bien (produit scalaire élevé),
-#     tu récupères la Value = le contenu du livre
+# Analogy: a search in a library.
+#   - Your Query = your search question
+#   - Each book has a Key = its summary/keywords
+#   - If Query and Key match well (high dot product),
+#     you get the Value = the content of the book
 
-# Phrase jouet : 4 mots, chacun déjà représenté par un embedding de dim 4
-# (dans un vrai modèle, ce serait dim=768 ou plus, et appris)
+# Toy sentence: 4 words, each already represented by a dim-4 embedding
+# (in a real model, it would be dim=768 or more, and learnt)
 mots = ["le", "chat", "dort", "bien"]
 embedding_dim = 4
 
-# Embeddings fictifs (normalement appris, ici on les fixe pour l'exemple)
+# Made-up embeddings (normally learnt, fixed here for the example)
 X = np.random.randn(len(mots), embedding_dim)
-print("Embeddings d'entrée (4 mots x 4 dimensions) :")
+print("Input embeddings (4 words x 4 dimensions):")
 print(X)
 
 # ============================================================
 # 2. PROJECTIONS Q, K, V
 # ============================================================
-# Dans un vrai Transformer, W_Q, W_K, W_V sont des poids APPRIS pendant
-# l'entraînement (comme les W1, W2 de la Phase 1). Ici on les initialise
-# aléatoirement pour illustrer uniquement le calcul.
+# In a real Transformer, W_Q, W_K, W_V are weights LEARNT during
+# training (like W1, W2 in Phase 1). Here they are initialised
+# randomly only to illustrate the computation.
 W_Q = np.random.randn(embedding_dim, embedding_dim) * 0.5
 W_K = np.random.randn(embedding_dim, embedding_dim) * 0.5
 W_V = np.random.randn(embedding_dim, embedding_dim) * 0.5
@@ -59,31 +60,31 @@ Q = X @ W_Q  # (4, 4)
 K = X @ W_K  # (4, 4)
 V = X @ W_V  # (4, 4)
 
-print(f"\nQ, K, V ont chacun la forme : {Q.shape}")
+print(f"\nQ, K, V each have the shape: {Q.shape}")
 
 # ============================================================
-# 3. SCORES D'ATTENTION (scaled dot-product attention)
+# 3. ATTENTION SCORES (scaled dot-product attention)
 # ============================================================
-# Formule du papier original : Attention(Q,K,V) = softmax(QK^T / sqrt(d)) V
+# Formula from the original paper: Attention(Q,K,V) = softmax(QK^T / sqrt(d)) V
 #
-# QK^T : produit scalaire entre chaque Query et chaque Key
-#        -> mesure à quel point chaque mot est "pertinent" pour chaque autre
-# / sqrt(d) : normalisation pour stabiliser les gradients (évite des scores
-#             trop grands qui saturent le softmax)
-# softmax : transforme les scores en probabilités (qui somment à 1 par ligne)
+# QK^T: dot product between each Query and each Key
+#        -> measures how "relevant" each word is for every other
+# / sqrt(d): scaling to stabilise the gradients (avoids scores
+#             so large that they saturate the softmax)
+# softmax: turns the scores into probabilities (summing to 1 per row)
 def softmax(x, axis=-1):
     x_max = np.max(x, axis=axis, keepdims=True)
-    e_x = np.exp(x - x_max)  # stabilité numérique
+    e_x = np.exp(x - x_max)  # numerical stability
     return e_x / np.sum(e_x, axis=axis, keepdims=True)
 
 
-scores_bruts = Q @ K.T  # (4, 4) : scores_bruts[i][j] = pertinence du mot j pour le mot i
+scores_bruts = Q @ K.T  # (4, 4): raw_scores[i][j] = relevance of word j for word i
 scores_normalises = scores_bruts / np.sqrt(embedding_dim)
 poids_attention = softmax(scores_normalises, axis=-1)
 
-print("\n--- Matrice des poids d'attention (4x4) ---")
-print("Ligne i = pour le mot i, combien d'attention il porte à chaque mot j")
-print("(chaque ligne somme à 1.0)\n")
+print("\n--- Attention weight matrix (4x4) ---")
+print("Row i = for word i, how much attention it pays to each word j")
+print("(each row sums to 1.0)\n")
 header = "         " + "".join(f"{m:>8s}" for m in mots)
 print(header)
 for i, mot in enumerate(mots):
@@ -91,26 +92,26 @@ for i, mot in enumerate(mots):
     print(f"{mot:>8s} {ligne}")
 
 # ============================================================
-# 4. SORTIE FINALE : moyenne pondérée des Values
+# 4. FINAL OUTPUT: weighted average of the Values
 # ============================================================
 sortie = poids_attention @ V  # (4, 4)
 
-print(f"\nSortie finale (chaque mot est maintenant un mélange pondéré "
-      f"des Values de tous les mots) :")
+print(f"\nFinal output (each word is now a weighted mix "
+      f"of the Values of all the words):")
 print(sortie)
 
 print("""
---- Ce qu'il faut retenir ---
-1. Chaque mot ne se contente plus de "son" embedding initial : sa nouvelle
-   représentation est une COMBINAISON de tous les mots de la phrase,
-   pondérée par leur pertinence mutuelle.
-2. Contrairement au LSTM qui traite les mots un par un dans l'ordre,
-   l'attention regarde TOUS les mots EN MÊME TEMPS (parallélisable
-   -> beaucoup plus rapide à entraîner sur GPU).
-3. Dans un vrai Transformer :
-   - On répète ce mécanisme plusieurs fois en parallèle ("multi-head attention"),
-     chaque "tête" apprenant à capturer un type de relation différent
-   - On empile plusieurs couches de ce type
-   - W_Q, W_K, W_V sont appris par backpropagation, exactement comme
-     les poids de la Phase 1
+--- Key takeaways ---
+1. Each word no longer relies on "its" initial embedding alone: its new
+   representation is a COMBINATION of all the words of the sentence,
+   weighted by their mutual relevance.
+2. Unlike the LSTM, which processes words one by one in order, attention
+   looks at ALL the words AT THE SAME TIME (parallelisable
+   -> much faster to train on GPU).
+3. In a real Transformer:
+   - This mechanism is repeated several times in parallel ("multi-head
+     attention"), each "head" learning to capture a different kind of relation
+   - Several layers of this kind are stacked
+   - W_Q, W_K, W_V are learnt by backpropagation, exactly like the
+     weights of Phase 1
 """)

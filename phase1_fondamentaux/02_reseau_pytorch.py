@@ -1,13 +1,13 @@
 """
-PHASE 1 - Étape 2 : Le même réseau, mais en PyTorch
+PHASE 1 - Step 2: The same network, but in PyTorch
 =====================================================
 
-Compare ce fichier au précédent (01_reseau_from_scratch_numpy.py).
-Tout ce qu'on a codé à la main (forward, backward, gradients, mise à jour
-des poids) est fait automatiquement par PyTorch via l'autograd.
+Compare this file with the previous one (01_reseau_from_scratch_numpy.py).
+Everything we coded by hand (forward, backward, gradients, weight update)
+is done automatically by PyTorch through autograd.
 
-L'idée n'est PAS "PyTorch c'est mieux", mais : "maintenant je sais
-EXACTEMENT ce que ces quelques lignes font en interne".
+The idea is NOT "PyTorch is better", but: "now I know EXACTLY what these few
+lines do internally".
 """
 
 import torch
@@ -16,26 +16,26 @@ import torch.nn as nn
 torch.manual_seed(42)
 
 # ============================================================
-# 1. LES DONNÉES (identique à la version NumPy)
+# 1. THE DATA (identical to the NumPy version)
 # ============================================================
 X = torch.tensor([[0., 0.], [0., 1.], [1., 0.], [1., 1.]])
 y = torch.tensor([[0.], [1.], [1.], [0.]])
 
 # ============================================================
-# 2. LE MODÈLE
+# 2. THE MODEL
 # ============================================================
-# Équivalent EXACT de : W1, b1, sigmoid, W2, b2, sigmoid
-# nn.Linear fait automatiquement (X @ W + b), avec W et b initialisés
-# et suivis par l'autograd (le système qui calcule les gradients pour nous)
+# EXACT equivalent of: W1, b1, sigmoid, W2, b2, sigmoid
+# nn.Linear automatically computes (X @ W + b), with W and b initialised
+# and tracked by autograd (the system that computes the gradients for us)
 class ReseauXOR(nn.Module):
     def __init__(self, n_input=2, n_hidden=4, n_output=1):
         super().__init__()
-        self.couche1 = nn.Linear(n_input, n_hidden)   # équivalent W1, b1
-        self.couche2 = nn.Linear(n_hidden, n_output)  # équivalent W2, b2
+        self.couche1 = nn.Linear(n_input, n_hidden)   # equivalent to W1, b1
+        self.couche2 = nn.Linear(n_hidden, n_output)  # equivalent to W2, b2
         self.sigmoid = nn.Sigmoid()
 
     def forward(self, x):
-        # EXACTEMENT la même séquence que la fonction forward() en NumPy
+        # EXACTLY the same sequence as the forward() function in NumPy
         z1 = self.couche1(x)
         a1 = self.sigmoid(z1)
         z2 = self.couche2(a1)
@@ -46,64 +46,64 @@ class ReseauXOR(nn.Module):
 model = ReseauXOR()
 
 # ============================================================
-# 3. LOSS ET OPTIMISEUR
+# 3. LOSS AND OPTIMISER
 # ============================================================
-# BCELoss = exactement notre binary_cross_entropy codée à la main
+# BCELoss = exactly our hand-coded binary_cross_entropy
 criterion = nn.BCELoss()
 
-# SGD = Stochastic Gradient Descent = exactement notre boucle
+# SGD = Stochastic Gradient Descent = exactly our loop
 # "W -= learning_rate * gradient"
 optimizer = torch.optim.SGD(model.parameters(), lr=1.0)
 
 # ============================================================
-# 4. ENTRAÎNEMENT
+# 4. TRAINING
 # ============================================================
 n_epochs = 5000
 
-print("--- Début de l'entraînement (PyTorch) ---")
+print("--- Training start (PyTorch) ---")
 for epoch in range(n_epochs):
     # 1. Forward pass
     y_pred = model(X)
 
-    # 2. Calcul de la loss
+    # 2. Compute the loss
     loss = criterion(y_pred, y)
 
-    # 3. Backward pass — LA GRANDE DIFFÉRENCE avec NumPy :
-    #    loss.backward() calcule TOUS les gradients automatiquement
-    #    (c'est l'équivalent de notre fonction backward() codée à la main)
-    optimizer.zero_grad()  # on remet les gradients à zéro avant de les recalculer
+    # 3. Backward pass - THE BIG DIFFERENCE from NumPy:
+    #    loss.backward() computes ALL the gradients automatically
+    #    (it is the equivalent of our hand-coded backward() function)
+    optimizer.zero_grad()  # reset the gradients to zero before recomputing them
     loss.backward()
 
-    # 4. Mise à jour des poids — équivalent de nos lignes "W -= lr * dW"
+    # 4. Weight update - equivalent to our "W -= lr * dW" lines
     optimizer.step()
 
     if epoch % 1000 == 0:
         print(f"Epoch {epoch:5d} | Loss : {loss.item():.4f}")
 
-print(f"Epoch {n_epochs:5d} | Loss finale : {loss.item():.4f}")
+print(f"Epoch {n_epochs:5d} | Final loss: {loss.item():.4f}")
 
 # ============================================================
-# 5. VÉRIFICATION
+# 5. CHECK
 # ============================================================
-with torch.no_grad():  # pas besoin de calculer les gradients pour juste prédire
+with torch.no_grad():  # no need to compute gradients just to predict
     y_pred_final = model(X)
 
-print("\n--- Résultats finaux ---")
+print("\n--- Final results ---")
 for i in range(len(X)):
     pred = y_pred_final[i][0].item()
-    print(f"Entrée {X[i].tolist()} -> Prédit : {pred:.4f} "
-          f"(arrondi: {round(pred)}) | Vrai : {int(y[i][0].item())}")
+    print(f"Input {X[i].tolist()} -> Predicted: {pred:.4f} "
+          f"(rounded: {round(pred)}) | True: {int(y[i][0].item())}")
 
 # ============================================================
-# CORRESPONDANCE RÉCAPITULATIVE NumPy <-> PyTorch
+# SUMMARY OF CORRESPONDENCES NumPy <-> PyTorch
 # ============================================================
 """
-| Concept                  | NumPy (manuel)                | PyTorch (automatique)        |
+| Concept                  | NumPy (manual)                | PyTorch (automatic)          |
 |---------------------------|-------------------------------|-------------------------------|
-| Poids/biais                | np.random.randn, np.zeros    | nn.Linear(...)                |
-| Forward pass                | fonction forward() codée main | model(X) / self.forward(x)   |
-| Sigmoid                     | fonction sigmoid() codée main | nn.Sigmoid()                  |
-| Loss                        | binary_cross_entropy() codée  | nn.BCELoss()                   |
-| Calcul des gradients (backprop) | fonction backward() codée main | loss.backward() (autograd) |
-| Mise à jour des poids       | W -= lr * dW (boucle manuelle) | optimizer.step()             |
+| Weights/biases             | np.random.randn, np.zeros    | nn.Linear(...)                |
+| Forward pass                | hand-coded forward()          | model(X) / self.forward(x)   |
+| Sigmoid                     | hand-coded sigmoid()          | nn.Sigmoid()                  |
+| Loss                        | hand-coded binary_cross_entropy() | nn.BCELoss()              |
+| Gradient computation (backprop) | hand-coded backward()     | loss.backward() (autograd) |
+| Weight update               | W -= lr * dW (manual loop)    | optimizer.step()             |
 """

@@ -1,42 +1,43 @@
 """
-PHASE 4 - Étape 2 : Pipeline RAG complet (recherche + génération)
+PHASE 4 - Step 2: Full RAG pipeline (retrieval + generation)
 =====================================================================
 
-⚠️ IMPORTANT : ce script nécessite une clé API (Anthropic ou OpenAI)
-pour la partie génération. Je n'ai PAS pu le tester dans mon environnement
-(pas de clé API disponible ici). Le code suit les patterns standards des
-SDKs officiels — teste-le avec ta propre clé API et montre-moi l'erreur
-si besoin.
+IMPORTANT: this script needs an API key (Anthropic or OpenAI) for the
+generation part. It could NOT be tested in the original environment (no API
+key was available there). The code follows the standard patterns of the
+official SDKs - test it with your own API key.
 
-Le pipeline RAG en 4 étapes :
-    1. L'utilisateur pose une question
-    2. On RETROUVE les documents pertinents (étape 1, déjà testée)
-    3. On construit un PROMPT qui inclut ces documents comme contexte
-    4. On envoie ce prompt à un LLM, qui génère une réponse ANCRÉE
-       dans les documents fournis (plutôt que dans sa seule mémoire)
+The prompt and the answers are in French, like the corpus.
 
-C'est ce qui permet à un LLM de répondre sur des données privées/récentes
-qu'il n'a jamais vues pendant son entraînement (docs internes, actualité...).
+The RAG pipeline in 4 steps:
+    1. The user asks a question
+    2. The relevant documents are RETRIEVED (step 1, already tested)
+    3. A PROMPT is built that includes these documents as context
+    4. This prompt is sent to an LLM, which generates an answer GROUNDED
+       in the documents provided (rather than in its memory alone)
+
+This is what lets an LLM answer about private/recent data it never saw
+during its training (internal documents, news...).
 """
 
-# On réutilise la fonction de recherche de l'étape 1
+# Reuse the search function from step 1
 from importlib import import_module
 import sys
 import os
 
 sys.path.append(os.path.dirname(__file__))
-indexation = import_module("01_indexation_faiss")  # réutilise l'index déjà construit
+indexation = import_module("01_indexation_faiss")  # reuses the index already built
 rechercher = indexation.rechercher
 
 # ============================================================
-# 1. CONSTRUCTION DU PROMPT AVEC CONTEXTE
+# 1. BUILDING THE PROMPT WITH CONTEXT
 # ============================================================
 def construire_prompt(question, documents_pertinents):
     """
-    Construit un prompt qui force le modèle à s'appuyer sur les documents
-    fournis plutôt que sur sa mémoire générale. C'est la partie
-    "prompt engineering" du RAG — la qualité de cette construction a un
-    impact énorme sur la qualité des réponses.
+    Builds a prompt that forces the model to rely on the documents provided
+    rather than on its general memory. This is the "prompt engineering"
+    part of RAG - the quality of this construction has a huge impact on the
+    quality of the answers.
     """
     contexte = "\n\n".join(
         f"[Document {i+1}]\n{doc['document']}"
@@ -58,14 +59,14 @@ Réponse :"""
 
 
 # ============================================================
-# 2. APPEL AU LLM (génération)
+# 2. LLM CALL (generation)
 # ============================================================
-# Exemple avec l'API Anthropic (Claude). Nécessite : pip install anthropic
-# et une variable d'environnement ANTHROPIC_API_KEY définie.
+# Example with the Anthropic API (Claude). Requires: pip install anthropic
+# and an ANTHROPIC_API_KEY environment variable.
 def generer_reponse_anthropic(prompt):
     import anthropic
 
-    client = anthropic.Anthropic()  # lit la clé depuis ANTHROPIC_API_KEY
+    client = anthropic.Anthropic()  # reads the key from ANTHROPIC_API_KEY
     message = client.messages.create(
         model="claude-sonnet-4-6",
         max_tokens=500,
@@ -74,10 +75,10 @@ def generer_reponse_anthropic(prompt):
     return message.content[0].text
 
 
-# Alternative avec l'API OpenAI, si tu préfères GPT :
+# Alternative with the OpenAI API, if you prefer GPT:
 # def generer_reponse_openai(prompt):
 #     from openai import OpenAI
-#     client = OpenAI()  # lit la clé depuis OPENAI_API_KEY
+#     client = OpenAI()  # reads the key from OPENAI_API_KEY
 #     response = client.chat.completions.create(
 #         model="gpt-4o-mini",
 #         messages=[{"role": "user", "content": prompt}],
@@ -89,21 +90,21 @@ def generer_reponse_anthropic(prompt):
 # 3. PIPELINE COMPLET
 # ============================================================
 def repondre_avec_rag(question, k=2):
-    print(f"Question : {question}\n")
+    print(f"Question: {question}\n")
 
-    # Étape RETRIEVAL
+    # RETRIEVAL step
     documents_pertinents = rechercher(question, k=k)
-    print("--- Documents retrouvés ---")
+    print("--- Retrieved documents ---")
     for i, doc in enumerate(documents_pertinents, 1):
         print(f"[{i}] (score: {doc['score']:.3f}) {doc['document'][:80]}...")
 
-    # Étape construction du prompt
+    # Prompt building step
     prompt = construire_prompt(question, documents_pertinents)
-    print(f"\n--- Prompt envoyé au LLM ---\n{prompt}\n")
+    print(f"\n--- Prompt sent to the LLM ---\n{prompt}\n")
 
-    # Étape GENERATION
+    # GENERATION step
     reponse = generer_reponse_anthropic(prompt)
-    print(f"--- Réponse générée ---\n{reponse}")
+    print(f"--- Generated answer ---\n{reponse}")
     return reponse
 
 

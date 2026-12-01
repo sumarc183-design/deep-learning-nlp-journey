@@ -19,7 +19,7 @@ def load_script():
         module_name = f"journey_test_{path.stem}_{len(loaded_modules)}"
         spec = importlib.util.spec_from_file_location(module_name, path)
         if spec is None or spec.loader is None:
-            raise ImportError(f"Impossible de charger {path}")
+            raise ImportError(f"Cannot load {path}")
 
         module = importlib.util.module_from_spec(spec)
         sys.path.insert(0, str(path.parent))

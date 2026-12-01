@@ -1,17 +1,17 @@
 """
-PHASE 2 - Étape 1 : Baseline "bag of words" + régression logistique
+PHASE 2 - Step 1: "Bag of words" baseline + logistic regression
 ======================================================================
 
-Avant de sortir l'artillerie lourde (embeddings, LSTM), on établit une
-BASELINE simple. C'est une règle d'or en data science : toujours commencer
-par le pipeline le plus simple possible, pour avoir un point de comparaison.
-Ici, BoW est la representation et la regression logistique est le modele.
-Si ton classifieur LSTM ne fait pas mieux que cette baseline, ça vaut le coup de se
-demander pourquoi avant d'aller plus loin.
+Before bringing out the heavy artillery (embeddings, LSTM), we set a simple
+BASELINE. It is a golden rule in data science: always start with the
+simplest possible pipeline, to have a point of comparison.
+Here, BoW is the representation and logistic regression is the model.
+If your LSTM classifier does not do better than this baseline, it is worth
+asking why before going further.
 
-Bag of words (BoW) = on représente chaque phrase par un vecteur qui compte
-juste la présence/fréquence de chaque mot, SANS tenir compte de l'ordre
-ni du sens. C'est brutal mais souvent étonnamment efficace.
+Bag of words (BoW) = each sentence is represented by a vector that only
+counts the presence/frequency of each word, WITHOUT taking order or meaning
+into account. It is crude but often surprisingly effective.
 """
 
 import sys
@@ -22,63 +22,63 @@ from sklearn.metrics import accuracy_score
 
 from dataset import PHRASES, LABELS, PHRASES_TEST, LABELS_TEST
 
-# Force l'UTF-8 en sortie : évite un crash sur console Windows (cp1252) à
-# cause des symboles ✓/✗ utilisés plus bas.
+# Force UTF-8 output: avoids a crash on the Windows console (cp1252)
+# because of the ✓/✗ symbols used below.
 sys.stdout.reconfigure(encoding="utf-8")
 
 # ============================================================
 # 1. VECTORISATION (bag of words)
 # ============================================================
-# CountVectorizer transforme chaque phrase en un vecteur de comptage de mots.
-# Exemple : "je suis content" -> [0, 1, 1, 1, 0, 0, ...] (1 si le mot apparaît)
+# CountVectorizer turns each sentence into a word count vector.
+# Example: "je suis content" -> [0, 1, 1, 1, 0, 0, ...] (1 if the word appears)
 vectorizer = CountVectorizer()
-X_train = vectorizer.fit_transform(PHRASES)  # apprend le vocabulaire + transforme
-X_test = vectorizer.transform(PHRASES_TEST)   # transforme avec le MÊME vocabulaire
+X_train = vectorizer.fit_transform(PHRASES)  # learns the vocabulary + transforms
+X_test = vectorizer.transform(PHRASES_TEST)   # transforms with the SAME vocabulary
 
-print(f"Taille du vocabulaire appris : {len(vectorizer.vocabulary_)} mots")
-print(f"Exemple de vocabulaire : {list(vectorizer.vocabulary_.keys())[:10]}")
-print(f"\nForme de X_train : {X_train.shape}  (nb_phrases x taille_vocabulaire)")
+print(f"Learnt vocabulary size: {len(vectorizer.vocabulary_)} words")
+print(f"Vocabulary sample: {list(vectorizer.vocabulary_.keys())[:10]}")
+print(f"\nX_train shape: {X_train.shape}  (n_sentences x vocabulary_size)")
 
-# Regardons à quoi ressemble la première phrase une fois vectorisée
-print(f"\nPhrase : '{PHRASES[0]}'")
-print(f"Vecteur BoW (dense) : {X_train[0].toarray()}")
+# Let us see what the first sentence looks like once vectorised
+print(f"\nSentence: '{PHRASES[0]}'")
+print(f"BoW vector (dense): {X_train[0].toarray()}")
 
 # ============================================================
-# 2. ENTRAÎNEMENT DU CLASSIFIEUR
+# 2. CLASSIFIER TRAINING
 # ============================================================
-# Une simple régression logistique : elle apprend un poids par mot,
-# indiquant à quel point ce mot "pousse" vers positif ou négatif.
+# A simple logistic regression: it learns one weight per word,
+# showing how much that word "pushes" towards positive or negative.
 model = LogisticRegression(random_state=42)
 model.fit(X_train, LABELS)
 
 # ============================================================
-# 3. ÉVALUATION
+# 3. EVALUATION
 # ============================================================
 predictions = model.predict(X_test)
 accuracy = accuracy_score(LABELS_TEST, predictions)
 
-print(f"\n--- Résultats sur le jeu de test ---")
+print(f"\n--- Results on the test set ---")
 for phrase, pred, vrai in zip(PHRASES_TEST, predictions, LABELS_TEST):
     statut = "✓" if pred == vrai else "✗"
-    print(f"{statut} '{phrase}' -> prédit: {pred} | vrai: {vrai}")
+    print(f"{statut} '{phrase}' -> predicted: {pred} | true: {vrai}")
 
-print(f"\nAccuracy : {accuracy:.2%}")
+print(f"\nAccuracy: {accuracy:.2%}")
 
 # ============================================================
-# 4. INTERPRÉTABILITÉ : quels mots pèsent le plus ?
+# 4. INTERPRETABILITY: which words weigh the most?
 # ============================================================
-# Avantage de la régression logistique : on peut regarder les poids
-# et comprendre CE QUE le modèle a appris (contrairement à un classifieur LSTM,
-# qui est plus une boîte noire).
+# Advantage of logistic regression: we can look at the weights
+# and understand WHAT the model has learnt (unlike an LSTM classifier,
+# which is more of a black box).
 mots = vectorizer.get_feature_names_out()
 poids = model.coef_[0]
 
-# Les mots les plus "positifs" (poids élevé) et "négatifs" (poids bas)
+# The most "positive" (high weight) and "negative" (low weight) words
 indices_tries = poids.argsort()
-print("\nMots les plus associés au NÉGATIF :")
+print("\nWords most associated with NEGATIVE:")
 for i in indices_tries[:5]:
-    print(f"  {mots[i]:15s} poids={poids[i]:.3f}")
+    print(f"  {mots[i]:15s} weight={poids[i]:.3f}")
 
-print("\nMots les plus associés au POSITIF :")
+print("\nWords most associated with POSITIVE:")
 for i in indices_tries[-5:]:
-    print(f"  {mots[i]:15s} poids={poids[i]:.3f}")
+    print(f"  {mots[i]:15s} weight={poids[i]:.3f}")

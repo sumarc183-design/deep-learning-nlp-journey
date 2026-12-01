@@ -30,7 +30,7 @@ mlruns/
 resultats_finetuning/
 resultats_finetuning_allocine/
 
-# Datasets (souvent trop volumineux pour git)
+# Datasets (often too large for git)
 data/raw/
 data/*.csv
 phase2_nlp_classique/data/*
@@ -42,7 +42,7 @@ phase4_rag/corpus/*
 *.zip
 *.tar.gz
 
-# Environnement / secrets
+# Environment / secrets
 .env
 .env.local
 

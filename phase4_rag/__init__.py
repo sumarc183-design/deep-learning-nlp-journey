@@ -1,1 +1,1 @@
-"""Ressources et exercices de la phase RAG."""
+"""Resources and exercises of the RAG phase."""

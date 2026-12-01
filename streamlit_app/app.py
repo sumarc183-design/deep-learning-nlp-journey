@@ -1,9 +1,9 @@
-"""Point d'entrée de la démo en ligne (Streamlit Community Cloud).
+"""Entry point of the online demo (Streamlit Community Cloud).
 
-Streamlit Cloud lit la liste de dépendances placée à côté du script lancé. Ce dossier
-permet donc d'utiliser `streamlit_app/requirements.txt`, limité à ce dont l'interface
-hors ligne a besoin, au lieu du `requirements.txt` complet de la racine (torch,
-transformers…). Le script exécute simplement `app.py` de la racine à chaque rendu.
+Streamlit Cloud reads the dependency list placed next to the script it runs. This folder
+therefore lets it use `streamlit_app/requirements.txt`, limited to what the offline
+interface needs, instead of the full root `requirements.txt` (torch, transformers…).
+The script simply runs the root `app.py` at each render.
 """
 
 import runpy

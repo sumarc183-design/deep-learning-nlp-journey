@@ -71,15 +71,15 @@ def save_training_curve(
     ]
 
     if train_points:
-        loss_ax.plot(*zip(*train_points), marker="o", label="Loss entrainement")
+        loss_ax.plot(*zip(*train_points), marker="o", label="Training loss")
     if eval_points:
-        loss_ax.plot(*zip(*eval_points), marker="o", label="Loss validation")
+        loss_ax.plot(*zip(*eval_points), marker="o", label="Validation loss")
     if accuracy_points:
         accuracy_ax.plot(
             *zip(*accuracy_points),
             marker="o",
             color="#15803D",
-            label="Accuracy validation",
+            label="Validation accuracy",
         )
 
     loss_ax.set_ylabel("Loss")
@@ -93,11 +93,11 @@ def save_training_curve(
     accuracy_ax.grid(alpha=0.25)
     accuracy_ax.legend(loc="best")
 
-    fig.suptitle("Courbes d'apprentissage - CamemBERT", fontsize=16, weight="bold")
+    fig.suptitle("Learning curves - CamemBERT", fontsize=16, weight="bold")
     fig.text(
         0.5,
         0.925,
-        f"Modele : {model_name} | seed {seed} | {len(history)} epochs journalisees",
+        f"Model: {model_name} | seed {seed} | {len(history)} logged epochs",
         ha="center",
         color="#4B5563",
         fontsize=10,

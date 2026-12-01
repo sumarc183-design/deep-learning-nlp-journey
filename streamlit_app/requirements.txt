@@ -1,6 +1,6 @@
-# Dépendances de la démo en ligne (Streamlit Community Cloud) : interface hors ligne
-# seulement (synthèse, expériences, RAG local TF-IDF + FAISS, glossaire).
-# Le parcours complet (PyTorch, CamemBERT, Hugging Face) utilise ../requirements.txt.
+# Dependencies of the online demo (Streamlit Community Cloud): offline interface
+# only (summary, experiments, local TF-IDF + FAISS RAG, glossary).
+# The full path (PyTorch, CamemBERT, Hugging Face) uses ../requirements.txt.
 streamlit==1.67.0
 numpy==2.4.6
 scikit-learn==1.9.1

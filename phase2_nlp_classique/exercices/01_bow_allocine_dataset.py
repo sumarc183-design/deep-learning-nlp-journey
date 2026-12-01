@@ -1,16 +1,16 @@
 """
-Exercice 1 - Remplacer le petit corpus par un vrai dataset.
+Exercise 1 - Replace the small corpus with a real dataset.
 
-Dataset utilise : tblard/allocine (avis de films en francais).
+Dataset used: tblard/allocine (film reviews in French).
 
-Objectif :
-Reprendre le pipeline Bag of Words + regression logistique, mais avec un
-vrai corpus beaucoup plus grand que les 20 phrases pedagogiques de dataset.py.
+Goal:
+Take the Bag of Words + logistic regression pipeline again, but with a real
+corpus much larger than the 20 teaching sentences of dataset.py.
 
-Commande conseillee pour commencer :
+Suggested command to start with:
     python phase2_nlp_classique/exercices/01_bow_allocine_dataset.py --max-train 100 --max-test 50
 
-Puis augmente progressivement :
+Then increase progressively:
     python phase2_nlp_classique/exercices/01_bow_allocine_dataset.py --max-train 5000 --max-test 1000
 """
 
@@ -45,21 +45,21 @@ def main():
     parser.add_argument("--max-test", type=int, default=1000)
     args = parser.parse_args()
 
-    print("--- Chargement du dataset Allocine ---")
+    print("--- Loading the Allocine dataset ---")
     X_train, y_train, X_test, y_test = charger_allocine(args.max_train, args.max_test)
 
-    print(f"Exemples train : {len(X_train)}")
-    print(f"Exemples test  : {len(X_test)}")
-    print("\nExemple d'avis :")
+    print(f"Train examples: {len(X_train)}")
+    print(f"Test examples : {len(X_test)}")
+    print("\nSample review:")
     print(X_train[0][:500].replace("\n", " "))
-    print(f"Label : {y_train[0]} ({'positif' if y_train[0] == 1 else 'negatif'})")
+    print(f"Label: {y_train[0]} ({'positive' if y_train[0] == 1 else 'negative'})")
 
     vectorizer = CountVectorizer(max_features=20_000)
     X_train_bow = vectorizer.fit_transform(X_train)
     X_test_bow = vectorizer.transform(X_test)
 
-    print(f"\nTaille du vocabulaire garde : {len(vectorizer.vocabulary_)} mots")
-    print(f"Forme de X_train_bow : {X_train_bow.shape}")
+    print(f"\nVocabulary size kept: {len(vectorizer.vocabulary_)} words")
+    print(f"X_train_bow shape: {X_train_bow.shape}")
 
     model = LogisticRegression(max_iter=1000, random_state=42)
     model.fit(X_train_bow, y_train)
@@ -67,24 +67,24 @@ def main():
     predictions = model.predict(X_test_bow)
     accuracy = accuracy_score(y_test, predictions)
 
-    print("\n--- Resultats sur Allocine ---")
-    print(f"Accuracy : {accuracy:.2%}")
-    print("\nRapport de classification :")
-    print(classification_report(y_test, predictions, target_names=["negatif", "positif"]))
+    print("\n--- Results on Allocine ---")
+    print(f"Accuracy: {accuracy:.2%}")
+    print("\nClassification report:")
+    print(classification_report(y_test, predictions, target_names=["negative", "positive"]))
 
     mots = vectorizer.get_feature_names_out()
     poids = model.coef_[0]
     indices_tries = poids.argsort()
 
-    print("Mots les plus associes au NEGATIF :")
+    print("Words most associated with NEGATIVE:")
     for i in indices_tries[:10]:
-        print(f"  {mots[i]:20s} poids={poids[i]:.3f}")
+        print(f"  {mots[i]:20s} weight={poids[i]:.3f}")
 
-    print("\nMots les plus associes au POSITIF :")
+    print("\nWords most associated with POSITIVE:")
     for i in indices_tries[-10:]:
-        print(f"  {mots[i]:20s} poids={poids[i]:.3f}")
+        print(f"  {mots[i]:20s} weight={poids[i]:.3f}")
 
-    print("\nA toi de jouer : augmente --max-train et --max-test, puis compare l'accuracy.")
+    print("\nYour turn: increase --max-train and --max-test, then compare the accuracy.")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 """
-Corpus de connaissances pour les demos RAG.
+Knowledge corpus for the RAG demos (in French).
 
-Le corpus contient des paragraphes courts sur les notions vues dans le
-projet, plus quelques notes issues des exercices realises.
+The corpus contains short paragraphs on the notions covered in the project,
+plus a few notes from the exercises.
 """
 
 DOCUMENTS_BY_ID = {

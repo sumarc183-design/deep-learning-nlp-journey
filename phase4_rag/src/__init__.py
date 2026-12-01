@@ -1,1 +1,1 @@
-"""Composants reutilisables du pipeline RAG local."""
+"""Reusable components of the local RAG pipeline."""

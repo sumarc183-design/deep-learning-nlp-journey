@@ -1,18 +1,18 @@
 """
-PHASE 3 - Étape 2 : Fine-tuning d'un modèle pré-entraîné (Hugging Face)
+PHASE 3 - Step 2: Fine-tuning a pre-trained model (Hugging Face)
 ==========================================================================
 
-Jusqu'ici (Phase 2), on entraînait TOUT depuis zéro : embeddings compris.
-Avec seulement 20 phrases, c'est très limité.
+Until now (Phase 2), we trained EVERYTHING from scratch, embeddings included.
+With only 20 sentences, this is very limited.
 
-Le fine-tuning change complètement l'approche : on part d'un modèle DÉJÀ
-entraîné sur des milliards de mots (ici CamemBERT, un BERT français),
-qui a déjà une excellente compréhension de la langue. On ne fait
-qu'ADAPTER ce modèle à notre tâche spécifique, avec très peu de données.
+Fine-tuning changes the approach completely: we start from a model ALREADY
+trained on billions of words (here CamemBERT, a French BERT), which already
+has an excellent understanding of the language. We only ADAPT this model to
+our specific task, with very little data.
 
-C'est LA technique la plus utilisée en entreprise aujourd'hui : quasi
-personne ne réentraîne un Transformer depuis zéro (ça coûte des millions
-de dollars), on fine-tune plutôt un modèle existant.
+It is THE most widely used technique in industry today: almost nobody
+retrains a Transformer from scratch (it costs millions of dollars); an
+existing model is fine-tuned instead.
 """
 
 import argparse
@@ -44,7 +44,7 @@ from dataset import (
 from training_history import extract_training_history, save_training_curve
 
 
-parser = argparse.ArgumentParser(description="Fine-tune CamemBERT et evalue ses predictions.")
+parser = argparse.ArgumentParser(description="Fine-tunes CamemBERT and evaluates its predictions.")
 parser.add_argument("--epochs", type=int, default=20)
 parser.add_argument("--output-dir", type=Path, default=Path("resultats_finetuning"))
 parser.add_argument("--metrics-output", type=Path)
@@ -54,27 +54,27 @@ parser.add_argument("--save-training-curve", type=Path)
 args = parser.parse_args()
 
 # ============================================================
-# 1. CHARGER LE MODÈLE PRÉ-ENTRAÎNÉ ET SON TOKENIZER
+# 1. LOAD THE PRE-TRAINED MODEL AND ITS TOKENIZER
 # ============================================================
-# CamemBERT : un modèle BERT entraîné spécifiquement sur du français
-# (Facebook AI / Inria). "distilbert-base-multilingual-cased" serait
-# une alternative plus légère et multilingue.
+# CamemBERT: a BERT model trained specifically on French
+# (Facebook AI / Inria). "distilbert-base-multilingual-cased" would be
+# a lighter, multilingual alternative.
 NOM_MODELE = "camembert-base"
 SEED = 42
 
 set_seed(SEED)
 
-print(f"Téléchargement du tokenizer et du modèle '{NOM_MODELE}'...")
+print(f"Downloading the tokenizer and the model '{NOM_MODELE}'...")
 tokenizer = AutoTokenizer.from_pretrained(NOM_MODELE)
 model = AutoModelForSequenceClassification.from_pretrained(NOM_MODELE, num_labels=2)
-print("Modèle chargé avec succès.")
+print("Model loaded successfully.")
 
 # ============================================================
-# 2. PRÉPARATION DES DONNÉES
+# 2. DATA PREPARATION
 # ============================================================
-# Le tokenizer SentencePiece associe au checkpoint CamemBERT ne fait pas un simple split() :
-# il utilise du "subword tokenization" (SentencePiece), qui découpe même
-# les mots inconnus en morceaux plus petits mais reconnaissables.
+# The SentencePiece tokenizer that comes with the CamemBERT checkpoint does not just split():
+# it uses "subword tokenization" (SentencePiece), which splits even
+# unknown words into smaller but recognisable pieces.
 train_dataset = Dataset.from_dict({"text": PHRASES, "label": LABELS})
 validation_dataset = Dataset.from_dict({
     "text": PHRASES_VALIDATION_CAMEMBERT,
@@ -94,12 +94,12 @@ train_dataset = train_dataset.map(tokenize, batched=True)
 validation_dataset = validation_dataset.map(tokenize, batched=True)
 test_dataset = test_dataset.map(tokenize, batched=True)
 
-# Exemple de tokenisation pour illustrer le "subword tokenization"
+# Tokenisation example to illustrate "subword tokenization"
 exemple = tokenizer.tokenize("excellent produit je suis ravi")
-print(f"\nExemple de tokenisation CamemBERT : {exemple}")
+print(f"\nCamemBERT tokenisation example: {exemple}")
 
 # ============================================================
-# 3. CONFIGURATION DE L'ENTRAÎNEMENT (fine-tuning)
+# 3. TRAINING CONFIGURATION (fine-tuning)
 # ============================================================
 def compute_metrics(eval_pred):
     logits, labels = eval_pred
@@ -110,13 +110,13 @@ def compute_metrics(eval_pred):
 
 training_args = TrainingArguments(
     output_dir=str(args.output_dir),
-    num_train_epochs=args.epochs,  # la tête de classification est neuve (non pré-entraînée) :
-                                    # avec seulement 20 phrases, 5 epochs ne suffisent pas
-                                    # pour qu'elle converge (accuracy restait bloquée à 0.5)
+    num_train_epochs=args.epochs,  # the classification head is new (not pre-trained):
+                                    # with only 20 sentences, 5 epochs are not enough
+                                    # for it to converge (accuracy stayed stuck at 0.5)
     per_device_train_batch_size=4,
     per_device_eval_batch_size=4,
-    learning_rate=2e-5,            # taux d'apprentissage BAS : on ne veut pas
-                                    # "détruire" ce que le modèle a déjà appris
+    learning_rate=2e-5,            # LOW learning rate: we do not want to
+                                    # "destroy" what the model has already learnt
     eval_strategy="epoch",
     save_strategy="no",
     logging_steps=5,
@@ -136,16 +136,16 @@ trainer = Trainer(
 # ============================================================
 # 4. FINE-TUNING
 # ============================================================
-print("\n--- Début du fine-tuning ---")
+print("\n--- Fine-tuning start ---")
 trainer.train()
 
 # ============================================================
-# 5. ÉVALUATION FINALE
+# 5. FINAL EVALUATION
 # ============================================================
 validation_results = trainer.evaluate()
-print(f"\n--- Résultats finaux ---")
+print(f"\n--- Final results ---")
 print(validation_results)
-print("Jeu de validation suivi pendant l'entrainement")
+print("Validation set tracked during training")
 
 prediction_output = trainer.predict(test_dataset, metric_key_prefix="test")
 predictions = np.argmax(prediction_output.predictions, axis=-1)
@@ -158,10 +158,10 @@ precision, recall, f1, _ = precision_recall_fscore_support(
     zero_division=0,
 )
 
-print("\n--- Matrice de confusion ---")
-print("Jeu de test final, distinct de la validation")
-print("Lignes = vraies classes, colonnes = classes predites")
-print("Ordre des classes : 0=negatif, 1=positif")
+print("\n--- Confusion matrix ---")
+print("Final test set, separate from validation")
+print("Rows = true classes, columns = predicted classes")
+print("Class order: 0=negative, 1=positive")
 print(matrix)
 print(f"Accuracy        : {prediction_output.metrics['test_accuracy']:.3f}")
 print(f"Precision macro : {precision:.3f}")
@@ -210,7 +210,7 @@ if args.metrics_output:
         json.dumps(metrics_payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print(f"Metriques ecrites dans : {args.metrics_output}")
+    print(f"Metrics written to: {args.metrics_output}")
 
 if args.history_output:
     args.history_output.parent.mkdir(parents=True, exist_ok=True)
@@ -222,7 +222,7 @@ if args.history_output:
         json.dumps(history_payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print(f"Historique ecrit dans : {args.history_output}")
+    print(f"History written to: {args.history_output}")
 
 if args.save_training_curve:
     save_training_curve(
@@ -231,7 +231,7 @@ if args.save_training_curve:
         model_name=NOM_MODELE,
         seed=SEED,
     )
-    print(f"Courbe d'apprentissage enregistree dans : {args.save_training_curve}")
+    print(f"Learning curve saved to: {args.save_training_curve}")
 
 if args.save_confusion_matrix:
     import matplotlib.pyplot as plt
@@ -240,10 +240,10 @@ if args.save_confusion_matrix:
     fig, ax = plt.subplots(figsize=(6.4, 5.4))
     image = ax.imshow(matrix, cmap="Blues", vmin=0, vmax=max(1, int(matrix.max())))
     fig.colorbar(image, ax=ax, fraction=0.046, pad=0.04)
-    ax.set_xticks([0, 1], labels=["Negatif", "Positif"])
-    ax.set_yticks([0, 1], labels=["Negatif", "Positif"])
-    ax.set_xlabel("Classe predite")
-    ax.set_ylabel("Classe reelle")
+    ax.set_xticks([0, 1], labels=["Negative", "Positive"])
+    ax.set_yticks([0, 1], labels=["Negative", "Positive"])
+    ax.set_xlabel("Predicted class")
+    ax.set_ylabel("True class")
     for row in range(2):
         for column in range(2):
             value = matrix[row, column]
@@ -252,7 +252,7 @@ if args.save_confusion_matrix:
     fig.tight_layout(rect=(0, 0, 1, 0.82))
     left = ax.get_position().x0
     fig.suptitle(
-        "Matrice de confusion - CamemBERT",
+        "Confusion matrix - CamemBERT",
         x=left,
         y=0.97,
         ha="left",
@@ -262,7 +262,7 @@ if args.save_confusion_matrix:
     fig.text(
         left,
         0.89,
-        f"Jeu pedagogique : {len(PHRASES_TEST_CAMEMBERT)} phrases de test, seed {SEED}",
+        f"Teaching set: {len(PHRASES_TEST_CAMEMBERT)} test sentences, seed {SEED}",
         color="#4B5563",
         fontsize=10,
     )
@@ -273,16 +273,16 @@ if args.save_confusion_matrix:
         facecolor="white",
     )
     plt.close(fig)
-    print(f"Matrice enregistree dans : {args.save_confusion_matrix}")
+    print(f"Matrix saved to: {args.save_confusion_matrix}")
 
 print("""
---- Points clés ---
-1. On n'a quasiment rien codé du modèle lui-même : on a réutilisé un
-   Transformer déjà entraîné, et on l'a juste adapté à notre tâche
-   (une nouvelle "tête" de classification a été ajoutée par-dessus).
-2. Le tokenizer SentencePiece associe a CamemBERT gere le decoupage en sous-mots,
-   le padding, la troncature — tout ce qu'on codait à la main en Phase 2.
-3. Le learning_rate très bas (2e-5) est important : trop haut, on
-   détruirait les connaissances déjà apprises par le modèle
+--- Key points ---
+1. We coded almost nothing of the model itself: we reused an already
+   trained Transformer, and only adapted it to our task
+   (a new classification "head" was added on top).
+2. The SentencePiece tokenizer that comes with CamemBERT handles subword
+   splitting, padding, truncation - everything we coded by hand in Phase 2.
+3. The very low learning_rate (2e-5) matters: too high, and we would
+   destroy the knowledge the model has already learnt
    ("catastrophic forgetting").
 """)

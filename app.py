@@ -1,4 +1,4 @@
-"""Interface Streamlit offline du projet Deep Learning NLP Journey."""
+"""Offline Streamlit interface of the Deep Learning NLP Journey project."""
 
 import json
 from pathlib import Path
@@ -73,13 +73,13 @@ st.markdown(
 
 @st.cache_data
 def load_report(filename: str) -> dict:
-    """Charge un rapport JSON versionne dans le depot."""
+    """Loads a JSON report versioned in the repository."""
     return json.loads((REPORTS / filename).read_text(encoding="utf-8"))
 
 
 @st.cache_resource
 def load_rag():
-    """Construit une seule fois l'index FAISS pendant la session."""
+    """Builds the FAISS index only once per session."""
     return build_default_rag()
 
 
@@ -89,11 +89,11 @@ def percent(value: float) -> str:
 
 def show_header(section: str) -> None:
     st.title("Deep Learning NLP Journey")
-    st.caption(f"Parcours expérimental reproductible · {section}")
+    st.caption(f"Reproducible experimental path · {section}")
 
 
 def render_overview() -> None:
-    show_header("Synthèse")
+    show_header("Summary")
     allocine = load_report("allocine_model_comparison.json")
     retrieval = load_report("rag_retrieval_metrics.json")["summary"]
     refusal = load_report("rag_refusal_metrics.json")["summary"]
@@ -102,11 +102,11 @@ def render_overview() -> None:
     recall = retrieval[f"mean_recall_at_{retrieval_k}"]
 
     cols = st.columns(4)
-    cols[0].metric("Phases réalisées", "4 / 4")
+    cols[0].metric("Completed phases", "4 / 4")
     cols[1].metric(
-        "CamemBERT · test Allociné",
+        "CamemBERT · Allociné test",
         percent(allocine["pipelines"]["camembert_classifier"]["accuracy"]),
-        "vs 77.5 % pipeline lexical",
+        "vs 77.5 % lexical pipeline",
     )
     cols[2].metric(
         f"Recall@{retrieval_k} · RAG",
@@ -114,17 +114,17 @@ def render_overview() -> None:
         f"MRR {retrieval['mrr']:.3f}",
     )
     cols[3].metric(
-        "Refus hors corpus",
+        "Out-of-corpus refusal",
         percent(refusal["out_of_scope_refusal_rate"]),
-        f"seuil {refusal['threshold']:.2f}",
+        f"threshold {refusal['threshold']:.2f}",
     )
 
-    st.subheader("Progression technique")
+    st.subheader("Technical progression")
     phases = [
-        ("Phase 1", "Fondamentaux", f"Réseau XOR NumPy · {xor['successful_runs']}/{xor['seed_count']} convergences"),
-        ("Phase 2", "NLP classique", "Bag of Words, TF-IDF, régression logistique et LSTM"),
-        ("Phase 3", "Transformers", "Attention NumPy et classifieur CamemBERT fine-tuné"),
-        ("Phase 4", "RAG", f"TF-IDF + FAISS · {retrieval['question_count']} questions annotées"),
+        ("Phase 1", "Fundamentals", f"NumPy XOR network · {xor['successful_runs']}/{xor['seed_count']} convergences"),
+        ("Phase 2", "Classical NLP", "Bag of Words, TF-IDF, logistic regression and LSTM"),
+        ("Phase 3", "Transformers", "NumPy attention and fine-tuned CamemBERT classifier"),
+        ("Phase 4", "RAG", f"TF-IDF + FAISS · {retrieval['question_count']} annotated questions"),
     ]
     for number, name, detail in phases:
         st.markdown(
@@ -134,7 +134,7 @@ def render_overview() -> None:
             unsafe_allow_html=True,
         )
 
-    st.subheader("Comparaison sur Allociné")
+    st.subheader("Comparison on Allociné")
     st.image(
         str(FIGURES / "allocine_model_comparison.png"),
         width="stretch",
@@ -142,33 +142,33 @@ def render_overview() -> None:
 
 
 def render_experiments() -> None:
-    show_header("Expériences")
+    show_header("Experiments")
     experiment = st.selectbox(
-        "Résultat",
+        "Result",
         [
-            "Classification Allociné",
-            "Fine-tuning CamemBERT pédagogique",
-            "Stabilité du réseau XOR",
-            "Retrieval et refus RAG",
+            "Allociné classification",
+            "Teaching CamemBERT fine-tuning",
+            "XOR network stability",
+            "RAG retrieval and refusal",
         ],
     )
 
-    if experiment == "Classification Allociné":
+    if experiment == "Allociné classification":
         data = load_report("allocine_model_comparison.json")
         lexical = data["pipelines"]["bow_logistic_regression"]
         camembert = data["pipelines"]["camembert_classifier"]
         st.markdown(
-            '<div class="method-note">Même découpage de test : pipeline Bag of Words + '
-            'régression logistique contre classifieur CamemBERT fine-tuné.</div>',
+            '<div class="method-note">Same test split: Bag of Words + logistic regression '
+            'pipeline against the fine-tuned CamemBERT classifier.</div>',
             unsafe_allow_html=True,
         )
         cols = st.columns(3)
-        cols[0].metric("Accuracy · pipeline lexical", percent(lexical["accuracy"]))
+        cols[0].metric("Accuracy · lexical pipeline", percent(lexical["accuracy"]))
         cols[1].metric("Accuracy · CamemBERT", percent(camembert["accuracy"]))
         cols[2].metric("F1 macro · CamemBERT", f"{camembert['f1_macro']:.3f}")
         st.image(str(FIGURES / "allocine_model_comparison.png"), width="stretch")
 
-    elif experiment == "Fine-tuning CamemBERT pédagogique":
+    elif experiment == "Teaching CamemBERT fine-tuning":
         data = load_report("camembert_metrics.json")
         cols = st.columns(3)
         cols[0].metric("Accuracy validation", percent(data["validation_metrics"]["accuracy"]))
@@ -178,12 +178,12 @@ def render_experiments() -> None:
         left.image(str(FIGURES / "camembert_training_curve.png"), width="stretch")
         right.image(str(FIGURES / "camembert_confusion_matrix.png"), width="stretch")
 
-    elif experiment == "Stabilité du réseau XOR":
+    elif experiment == "XOR network stability":
         data = load_report("xor_seed_results.json")["summary"]
         cols = st.columns(3)
         cols[0].metric("Convergences", f"{data['successful_runs']} / {data['seed_count']}")
-        cols[1].metric("Loss finale moyenne", f"{data['mean_final_loss']:.6f}")
-        cols[2].metric("Écart-type de la loss", f"{data['std_final_loss']:.6f}")
+        cols[1].metric("Mean final loss", f"{data['mean_final_loss']:.6f}")
+        cols[2].metric("Loss standard deviation", f"{data['std_final_loss']:.6f}")
         left, right = st.columns(2)
         left.image(str(FIGURES / "xor_loss_curve.png"), width="stretch")
         right.image(str(FIGURES / "xor_seed_stability.png"), width="stretch")
@@ -197,39 +197,39 @@ def render_experiments() -> None:
         cols = st.columns(3)
         cols[0].metric(f"Precision@{retrieval_k}", f"{precision:.3f}")
         cols[1].metric(f"Recall@{retrieval_k}", f"{recall:.3f}")
-        cols[2].metric("Balanced accuracy · refus", f"{refusal['balanced_accuracy']:.3f}")
+        cols[2].metric("Balanced accuracy · refusal", f"{refusal['balanced_accuracy']:.3f}")
         left, right = st.columns(2)
         left.image(str(FIGURES / "rag_retrieval_metrics.png"), width="stretch")
         right.image(str(FIGURES / "rag_refusal_metrics.png"), width="stretch")
 
 
 def render_rag() -> None:
-    show_header("RAG local")
+    show_header("Local RAG")
     st.markdown(
-        '<div class="method-note">Retrieval lexical TF-IDF, index FAISS et réponse '
-        'extractive locale. Aucun LLM ni service externe.</div>',
+        '<div class="method-note">TF-IDF lexical retrieval, FAISS index and local extractive '
+        'answer. No LLM and no external service. The corpus and the answers are in French.</div>',
         unsafe_allow_html=True,
     )
 
     with st.form("rag_query"):
         question = st.text_input(
-            "Question",
+            "Question (in French)",
             value="Que combine le Retrieval-Augmented Generation pour produire une réponse ?",
         )
         left, right = st.columns(2)
-        top_k = left.slider("Documents retournés", 1, 5, 3)
-        threshold = right.slider("Seuil de refus", 0.0, 0.5, 0.16, 0.01)
-        submitted = st.form_submit_button("Interroger le corpus", type="primary")
+        top_k = left.slider("Documents returned", 1, 5, 3)
+        threshold = right.slider("Refusal threshold", 0.0, 0.5, 0.16, 0.01)
+        submitted = st.form_submit_button("Query the corpus", type="primary")
 
     if submitted:
         result = load_rag().repondre(question, k=top_k, seuil_score=threshold)
         if result["refused"]:
             st.warning(result["reponse"])
         else:
-            st.success("Réponse fondée sur le corpus local")
+            st.success("Answer grounded in the local corpus")
             st.write(result["reponse"])
 
-        st.subheader("Sources classées")
+        st.subheader("Ranked sources")
         for rank, source in enumerate(result["documents"], start=1):
             with st.expander(
                 f"{rank}. {source['source']} · score {source['score']:.3f}",
@@ -239,26 +239,26 @@ def render_rag() -> None:
 
 
 def render_glossary() -> None:
-    show_header("Glossaire")
+    show_header("Glossary")
     glossary = (ROOT / "docs" / "glossaire_technique.md").read_text(encoding="utf-8")
-    glossary = glossary.replace("# Glossaire technique et catégories", "## Catégories techniques", 1)
+    glossary = glossary.replace("# Technical glossary and categories", "## Technical categories", 1)
     st.markdown(glossary)
 
 
 st.sidebar.title("Navigation")
 page = st.sidebar.radio(
-    "Vue",
-    ["Synthèse", "Expériences", "RAG local", "Glossaire"],
+    "View",
+    ["Summary", "Experiments", "Local RAG", "Glossary"],
     label_visibility="collapsed",
 )
 st.sidebar.divider()
-st.sidebar.caption("Exécution locale · données et métriques versionnées")
+st.sidebar.caption("Local execution · versioned data and metrics")
 
-if page == "Synthèse":
+if page == "Summary":
     render_overview()
-elif page == "Expériences":
+elif page == "Experiments":
     render_experiments()
-elif page == "RAG local":
+elif page == "Local RAG":
     render_rag()
 else:
     render_glossary()

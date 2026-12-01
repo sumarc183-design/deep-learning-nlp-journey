@@ -1,29 +1,28 @@
 """
-PHASE 4 - Étape 1 : Indexation et recherche vectorielle avec FAISS
+PHASE 4 - Step 1: Indexing and vector search with FAISS
 ======================================================================
 
-Avant de générer une réponse (étape 2), il faut d'abord pouvoir RETROUVER
-les documents pertinents dans un corpus, potentiellement énorme (des
-milliers, voire des millions de documents). Parcourir tout le corpus à
-chaque requête serait bien trop lent.
+Before generating an answer (step 2), we first need to be able to FIND the
+relevant documents in a corpus that can be huge (thousands, or even millions
+of documents). Going through the whole corpus at each query would be far too
+slow.
 
-FAISS (Facebook AI Similarity Search) est une librairie optimisée pour
-faire de la recherche de similarité dans de grands volumes de vecteurs,
-en un temps raisonnable.
+FAISS (Facebook AI Similarity Search) is a library optimised for similarity
+search over large volumes of vectors, in a reasonable time.
 
-Le pipeline complet :
-    1. Chaque document est transformé en représentation vectorielle
-    2. Tous les vecteurs sont indexés dans FAISS
-    3. Une question est elle aussi transformée en vecteur
-    4. FAISS retrouve les documents dont le vecteur est le plus proche
+The full pipeline:
+    1. Each document is turned into a vector representation
+    2. All the vectors are indexed in FAISS
+    3. A question is also turned into a vector
+    4. FAISS retrieves the documents whose vector is closest
 
-Note sur les représentations utilisées ici : dans un vrai système RAG en
-production, on pourrait utiliser un encodeur d'embeddings dédié et pré-entraîné
-(ex: `sentence-transformers`, ou l'API d'embeddings d'OpenAI/Voyage/Cohere).
-Ici, pour rester 100% testable sans dépendance réseau externe, on utilise
-TF-IDF (vu que c'est du texte assez court et technique, ça fonctionne
-raisonnablement bien). Le README de cette phase explique comment
-brancher des embeddings sémantiques appris.
+Note on the representations used here: in a real production RAG system, a
+dedicated pre-trained embedding encoder could be used (e.g.
+`sentence-transformers`, or the OpenAI/Voyage/Cohere embedding APIs).
+Here, to stay 100% testable without an external network dependency, we use
+TF-IDF (since the text is rather short and technical, it works reasonably
+well). This phase's README explains how to plug in learnt semantic
+embeddings.
 """
 
 import numpy as np
@@ -33,46 +32,46 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from corpus import DOCUMENTS
 
 # ============================================================
-# 1. VECTORISATION LEXICALE DU CORPUS (vecteurs TF-IDF)
+# 1. LEXICAL VECTORISATION OF THE CORPUS (TF-IDF vectors)
 # ============================================================
 vectorizer = TfidfVectorizer()
 document_vectors = vectorizer.fit_transform(DOCUMENTS).toarray().astype("float32")
 
-print(f"Nombre de documents indexés : {len(DOCUMENTS)}")
-print(f"Dimension des vecteurs TF-IDF : {document_vectors.shape[1]}")
+print(f"Number of indexed documents: {len(DOCUMENTS)}")
+print(f"TF-IDF vector dimension: {document_vectors.shape[1]}")
 
 # ============================================================
 # 2. NORMALISATION
 # ============================================================
-# On normalise les vecteurs pour que le produit scalaire (dot product)
-# soit équivalent à une similarité cosinus. C'est une pratique standard
-# en recherche vectorielle.
+# Normalise the vectors so that the dot product
+# is equivalent to cosine similarity. It is a standard practice
+# in vector search.
 faiss.normalize_L2(document_vectors)
 
 # ============================================================
-# 3. CRÉATION DE L'INDEX FAISS
+# 3. CREATING THE FAISS INDEX
 # ============================================================
-# IndexFlatIP = recherche EXACTE (pas d'approximation) par produit scalaire
-# ("IP" = Inner Product). Pour des corpus énormes (millions de documents),
-# on utiliserait plutôt un index approximatif (ex: IndexIVFFlat, HNSW)
-# pour un compromis vitesse/précision.
+# IndexFlatIP = EXACT search (no approximation) by dot product
+# ("IP" = Inner Product). For huge corpora (millions of documents),
+# an approximate index would be used instead (e.g. IndexIVFFlat, HNSW)
+# for a speed/precision trade-off.
 dimension = document_vectors.shape[1]
 index = faiss.IndexFlatIP(dimension)
 index.add(document_vectors)
 
-print(f"Index FAISS créé avec {index.ntotal} vecteurs.")
+print(f"FAISS index created with {index.ntotal} vectors.")
 
 
 # ============================================================
-# 4. FONCTION DE RECHERCHE
+# 4. SEARCH FUNCTION
 # ============================================================
 def rechercher(question, k=2):
-    """Retourne les k documents les plus pertinents pour une question donnée."""
+    """Returns the k most relevant documents for a given question."""
     vecteur_question = vectorizer.transform([question]).toarray().astype("float32")
     faiss.normalize_L2(vecteur_question)
 
-    # index.search retourne les distances (scores de similarité) et les
-    # indices des k documents les plus proches
+    # index.search returns the distances (similarity scores) and the
+    # indices of the k closest documents
     scores, indices = index.search(vecteur_question, k)
 
     resultats = []
@@ -82,7 +81,7 @@ def rechercher(question, k=2):
 
 
 # ============================================================
-# 5. DÉMONSTRATION
+# 5. DEMONSTRATION
 # ============================================================
 questions_test = [
     "Comment fonctionne l'algorithme de backpropagation ?",
@@ -92,7 +91,7 @@ questions_test = [
 
 for question in questions_test:
     print(f"\n{'=' * 70}")
-    print(f"Question : {question}")
+    print(f"Question: {question}")
     print(f"{'-' * 70}")
     resultats = rechercher(question, k=2)
     for i, res in enumerate(resultats, 1):
@@ -101,14 +100,14 @@ for question in questions_test:
 
 print(f"""
 {'=' * 70}
---- Points clés ---
-1. La recherche est vectorielle et lexicale : TF-IDF compare les termes
-   partagés et leur importance, sans comprendre seul leur sens.
-2. FAISS permet de scaler cette recherche à des millions de documents
-   tout en restant rapide (index optimisés en C++).
-3. Ici on utilise TF-IDF par simplicité (100% local, pas de téléchargement).
-   En production, des embeddings sémantiques produits par `sentence-transformers` ou une
-   API d'embeddings (OpenAI, Voyage, Cohere...) donneraient des résultats
-   sémantiquement bien plus fins (ex: comprendre que "backprop" et
-   "rétropropagation" désignent la même chose, même sans mot commun).
+--- Key points ---
+1. The search is vector-based and lexical: TF-IDF compares the shared terms
+   and their importance, without understanding their meaning on its own.
+2. FAISS makes it possible to scale this search to millions of documents
+   while staying fast (indexes optimised in C++).
+3. Here TF-IDF is used for simplicity (100% local, no download).
+   In production, semantic embeddings produced by `sentence-transformers` or
+   an embedding API (OpenAI, Voyage, Cohere...) would give much finer
+   semantic results (e.g. understanding that "backprop" and
+   "rétropropagation" mean the same thing, even with no word in common).
 """)

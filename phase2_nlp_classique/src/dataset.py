@@ -1,16 +1,16 @@
 """
-Dataset partagé pour la Phase 2.
+Shared dataset for Phase 2.
 
-On utilise un petit corpus fait main (avis sur des produits, en français)
-plutôt qu'un dataset externe volumineux, pour deux raisons :
-1. Pédagogique : on veut comprendre le mécanisme, pas attendre un téléchargement
-2. Pratique : ça tourne instantanément, même sur une machine modeste
+We use a small hand-made corpus (product reviews, in French) rather than a
+large external dataset, for two reasons:
+1. Teaching: we want to understand the mechanism, not wait for a download
+2. Practical: it runs instantly, even on a modest machine
 
-Dans un vrai projet, tu remplacerais ça par un dataset réel
-(ex: Allociné reviews, Amazon reviews FR, ton propre corpus d'entreprise...).
+In a real project, you would replace it with a real dataset
+(e.g. Allociné reviews, French Amazon reviews, your own company corpus...).
 """
 
-# Avis positifs (label 1) et négatifs (label 0)
+# Positive (label 1) and negative (label 0) reviews
 PHRASES = [
     # Positifs
     "ce produit est vraiment excellent",
@@ -23,7 +23,7 @@ PHRASES = [
     "produit conforme à la description parfait",
     "je recommande vivement cet article",
     "très bonne expérience globale",
-    # Négatifs
+    # Negative
     "ce produit est vraiment décevant",
     "je suis très déçu de mon achat",
     "mauvaise qualité je ne recommande pas",
@@ -36,9 +36,9 @@ PHRASES = [
     "très mauvaise expérience globale",
 ]
 
-LABELS = [1] * 10 + [0] * 10  # 1 = positif, 0 = négatif
+LABELS = [1] * 10 + [0] * 10  # 1 = positive, 0 = negative
 
-# Petit jeu de test (phrases jamais vues à l'entraînement)
+# Small test set (sentences never seen during training)
 PHRASES_TEST = [
     "excellent produit je suis ravi",
     "quel gâchis très mauvaise qualité",
@@ -47,8 +47,8 @@ PHRASES_TEST = [
 ]
 LABELS_TEST = [1, 0, 1, 0]
 
-# Jeu de validation CamemBERT utilise pour suivre l'apprentissage par epoch.
-# Il est distinct de l'entrainement et du test final publie ci-dessous.
+# CamemBERT validation set used to track learning per epoch.
+# It is separate from the training set and from the final test set below.
 PHRASES_VALIDATION_CAMEMBERT = [
     # Positifs
     "interface claire et prise en main immediate",
@@ -65,8 +65,8 @@ PHRASES_VALIDATION_CAMEMBERT = [
 ]
 LABELS_VALIDATION_CAMEMBERT = [1] * 5 + [0] * 5
 
-# Jeu plus large reserve a l'evaluation CamemBERT. Il reste pedagogique, mais
-# evite de publier une matrice de confusion fondee sur seulement 4 exemples.
+# Larger set reserved for the CamemBERT evaluation. It is still for teaching, but
+# avoids publishing a confusion matrix based on only 4 examples.
 PHRASES_TEST_CAMEMBERT = PHRASES_TEST + [
     # Positifs
     "service impeccable et equipe tres reactive",

@@ -1,16 +1,18 @@
 """
-Mini chatbot RAG local, sans cle API.
+Local mini RAG chatbot, without an API key.
 
-Le chatbot :
-1. indexe le corpus avec TF-IDF + FAISS ;
-2. retrouve les documents pertinents pour une question ;
-3. refuse de repondre si le meilleur score est trop faible ;
-4. produit une reponse extractive simple.
+The chatbot:
+1. indexes the corpus with TF-IDF + FAISS;
+2. retrieves the relevant documents for a question;
+3. refuses to answer if the best score is too low;
+4. produces a simple extractive answer.
 
-Mode interactif :
+The corpus, the questions and the answers are in French.
+
+Interactive mode:
     python phase4_rag/exercices/03_mini_chatbot_rag_local.py
 
-Mode question unique :
+Single-question mode:
     python phase4_rag/exercices/03_mini_chatbot_rag_local.py --question "Que combine le Retrieval-Augmented Generation pour produire une reponse ?"
 """
 
@@ -28,11 +30,11 @@ MiniRAG = LocalRAG
 
 
 def afficher_resultat(resultat, afficher_sources=True):
-    print("\nReponse :")
+    print("\nAnswer:")
     print(resultat["reponse"])
 
     if afficher_sources:
-        print("\nSources retrouvees :")
+        print("\nRetrieved sources:")
         for i, doc in enumerate(resultat["documents"], 1):
             print(
                 f"[{i}] {doc['source']} | score={doc['score']:.3f} | "
@@ -41,13 +43,13 @@ def afficher_resultat(resultat, afficher_sources=True):
 
 
 def mode_interactif(rag):
-    print("Mini chatbot RAG local")
-    print("Tape une question, ou 'exit' pour quitter.\n")
+    print("Local mini RAG chatbot")
+    print("Type a question (in French), or 'exit' to quit.\n")
 
     while True:
         question = input("Question > ").strip()
         if question.lower() in {"exit", "quit", "q"}:
-            print("Fin du chatbot.")
+            print("End of the chatbot.")
             break
         if not question:
             continue

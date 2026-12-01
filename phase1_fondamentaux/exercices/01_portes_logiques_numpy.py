@@ -1,15 +1,15 @@
 """
-Exercice 1 - Adapter le reseau NumPy a AND / OR / XOR.
+Exercise 1 - Adapt the NumPy network to AND / OR / XOR.
 
-Le but est de changer les donnees, pas toute l'architecture.
-Commence par modifier seulement PROBLEME.
+The goal is to change the data, not the whole architecture.
+Start by changing only PROBLEME.
 """
 
 import numpy as np
 
 np.random.seed(42)
 
-# Change cette ligne : "OR", "AND" ou "XOR"
+# Change this line: "OR", "AND" or "XOR"
 PROBLEME = "XOR"
 
 X = np.array(
@@ -28,7 +28,7 @@ elif PROBLEME == "OR":
 elif PROBLEME == "XOR":
     y = np.array([[0], [1], [1], [0]])
 else:
-    raise ValueError('PROBLEME doit valoir "AND", "OR" ou "XOR"')
+    raise ValueError('PROBLEME must be "AND", "OR" or "XOR"')
 
 
 def sigmoid(z):
@@ -82,7 +82,7 @@ b2 = np.zeros((1, n_output))
 learning_rate = 1.0
 n_epochs = 5000
 
-print(f"--- Entrainement du probleme {PROBLEME} ---")
+print(f"--- Training on the {PROBLEME} problem ---")
 for epoch in range(n_epochs):
     y_pred, cache = forward(X, W1, b1, W2, b2)
     loss = binary_cross_entropy(y, y_pred)
@@ -98,10 +98,10 @@ for epoch in range(n_epochs):
 
 y_pred_final, _ = forward(X, W1, b1, W2, b2)
 
-print(f"Epoch {n_epochs:5d} | Loss finale : {loss:.4f}")
-print("\n--- Resultats finaux ---")
+print(f"Epoch {n_epochs:5d} | Final loss: {loss:.4f}")
+print("\n--- Final results ---")
 for i in range(len(X)):
     pred = y_pred_final[i][0]
-    print(f"Entree {X[i]} -> predit : {pred:.4f} (arrondi: {round(pred)}) | vrai : {y[i][0]}")
+    print(f"Input {X[i]} -> predicted: {pred:.4f} (rounded: {round(pred)}) | true: {y[i][0]}")
 
-print("\nA toi de jouer : change PROBLEME en AND, puis en XOR.")
+print("\nYour turn: change PROBLEME to AND, then to XOR.")

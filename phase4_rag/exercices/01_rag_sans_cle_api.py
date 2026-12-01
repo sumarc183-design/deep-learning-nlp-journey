@@ -1,11 +1,11 @@
 """
-Exercice 1 - RAG sans cle API.
+Exercise 1 - RAG without an API key.
 
-Un vrai RAG utilise souvent un LLM pour generer la reponse finale.
-Ici, on remplace le LLM par une reponse extractive simple :
-on reprend les documents retrouves et on construit une reponse courte.
+A real RAG often uses an LLM to generate the final answer.
+Here, the LLM is replaced by a simple extractive answer:
+the retrieved documents are taken and a short answer is built from them.
 
-Cela permet de comprendre le pipeline sans cle Anthropic/OpenAI.
+This makes it possible to understand the pipeline without an Anthropic/OpenAI key.
 """
 
 import sys
@@ -44,26 +44,26 @@ Reponse :"""
 
 def generer_reponse_sans_llm(documents_pertinents, seuil_score=0.16):
     """
-    Simulation simple :
-    - si le meilleur score est trop bas, on refuse de repondre ;
-    - sinon, on synthese les documents retrouves en les listant.
+    Simple simulation:
+    - if the best score is too low, refuse to answer;
+    - otherwise, sum up the retrieved documents by listing them.
     """
     return build_extractive_answer(documents_pertinents, threshold=seuil_score)
 
 
 def repondre_avec_rag_sans_cle(question, k=2):
-    print(f"Question : {question}\n")
+    print(f"Question: {question}\n")
 
     documents_pertinents = rechercher(question, k=k)
-    print("--- Documents retrouves ---")
+    print("--- Retrieved documents ---")
     for i, doc in enumerate(documents_pertinents, 1):
         print(f"[{i}] score={doc['score']:.3f} | {doc['document']}")
 
     prompt = construire_prompt(question, documents_pertinents)
-    print(f"\n--- Prompt RAG construit ---\n{prompt}")
+    print(f"\n--- Built RAG prompt ---\n{prompt}")
 
     reponse = generer_reponse_sans_llm(documents_pertinents)
-    print(f"\n--- Reponse sans LLM ---\n{reponse}")
+    print(f"\n--- Answer without an LLM ---\n{reponse}")
 
 
 if __name__ == "__main__":

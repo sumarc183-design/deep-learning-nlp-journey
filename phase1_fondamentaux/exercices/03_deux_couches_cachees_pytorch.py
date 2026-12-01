@@ -1,12 +1,12 @@
 """
-Exercice 3 - Ajouter une deuxieme couche cachee avec PyTorch.
+Exercise 3 - Add a second hidden layer with PyTorch.
 
-Objectif :
-Comparer avec l'exercice NumPy `02_deux_couches_cachees_numpy.py`.
+Goal:
+Compare with the NumPy exercise `02_deux_couches_cachees_numpy.py`.
 
-Ici, on ne code plus la retropropagation a la main :
-    - loss.backward() calcule les gradients
-    - optimizer.step() met les poids a jour
+Here, backpropagation is no longer coded by hand:
+    - loss.backward() computes the gradients
+    - optimizer.step() updates the weights
 """
 
 import torch
@@ -47,7 +47,7 @@ optimizer = torch.optim.SGD(model.parameters(), lr=1.0)
 
 n_epochs = 8000
 
-print("--- Entrainement XOR avec deux couches cachees (PyTorch) ---")
+print("--- XOR training with two hidden layers (PyTorch) ---")
 for epoch in range(n_epochs):
     y_pred = model(X)
     loss = criterion(y_pred, y)
@@ -59,17 +59,17 @@ for epoch in range(n_epochs):
     if epoch % 1000 == 0:
         print(f"Epoch {epoch:5d} | Loss : {loss.item():.4f}")
 
-print(f"Epoch {n_epochs:5d} | Loss finale : {loss.item():.4f}")
+print(f"Epoch {n_epochs:5d} | Final loss: {loss.item():.4f}")
 
 with torch.no_grad():
     y_pred_final = model(X)
 
-print("\n--- Resultats finaux ---")
+print("\n--- Final results ---")
 for i in range(len(X)):
     pred = y_pred_final[i][0].item()
     print(
-        f"Entree {X[i].tolist()} -> predit : {pred:.4f} "
-        f"(arrondi: {round(pred)}) | vrai : {int(y[i][0].item())}"
+        f"Input {X[i].tolist()} -> predicted: {pred:.4f} "
+        f"(rounded: {round(pred)}) | true: {int(y[i][0].item())}"
     )
 
-print("\nA toi de jouer : change n_hidden1, n_hidden2 ou le lr de l'optimiseur.")
+print("\nYour turn: change n_hidden1, n_hidden2 or the optimiser's lr.")

@@ -1,19 +1,19 @@
 """
-PHASE 2 - Étape 2 : Comprendre les Word Embeddings
+PHASE 2 - Step 2: Understanding word embeddings
 =====================================================
 
-Problème avec le bag-of-words (étape 1) : chaque mot est traité comme
-totalement indépendant des autres. Pour le modèle, "excellent" et
-"parfait" n'ont RIEN en commun, alors que sémantiquement ils sont proches.
+Problem with bag-of-words (step 1): each word is treated as totally
+independent from the others. For the model, "excellent" and "parfait"
+(perfect) have NOTHING in common, although they are semantically close.
 
-Un embedding résout ça : chaque mot devient un VECTEUR de nombres
-(ex: 8, 16, 300 dimensions...) appris de telle sorte que des mots au
-sens proche aient des vecteurs proches (mesuré par similarité cosinus).
+An embedding solves this: each word becomes a VECTOR of numbers
+(e.g. 8, 16, 300 dimensions...) learnt so that words with close meanings
+have close vectors (measured by cosine similarity).
 
-Ici, on entraîne des embeddings DE ZÉRO sur notre petit corpus pour bien
-voir le mécanisme. En pratique (Phase 3), on utilisera des embeddings
-déjà pré-entraînés sur des milliards de mots (via les Transformers),
-bien plus riches que ce qu'on peut apprendre sur 20 phrases.
+Here, we train embeddings FROM SCRATCH on our small corpus to see the
+mechanism clearly. In practice (Phase 3), we will use embeddings already
+pre-trained on billions of words (through Transformers), much richer than
+what can be learnt from 20 sentences.
 """
 
 import torch
@@ -25,28 +25,28 @@ from dataset import PHRASES
 torch.manual_seed(42)
 
 # ============================================================
-# 1. CONSTRUCTION DU VOCABULAIRE
+# 1. BUILDING THE VOCABULARY
 # ============================================================
-# On découpe chaque phrase en mots (tokenisation naïve : juste un split)
+# Split each sentence into words (naive tokenisation: just a split)
 tokens_par_phrase = [phrase.split() for phrase in PHRASES]
 tous_les_mots = sorted(set(mot for phrase in tokens_par_phrase for mot in phrase))
 
-# On associe un indice entier à chaque mot (le vocabulaire)
+# Map each word to an integer index (the vocabulary)
 PAD_INDEX = 0
 UNK_INDEX = 1
 mot_vers_indice = {mot: i + 2 for i, mot in enumerate(tous_les_mots)}
 indice_vers_mot = {i: mot for mot, i in mot_vers_indice.items()}
 
 vocab_size = len(mot_vers_indice) + 2
-print(f"Taille du vocabulaire : {vocab_size} mots uniques")
+print(f"Vocabulary size: {vocab_size} unique words")
 
 # ============================================================
-# 2. LA COUCHE D'EMBEDDING
+# 2. THE EMBEDDING LAYER
 # ============================================================
-# nn.Embedding est essentiellement une GRANDE TABLE (matrice) :
-# une ligne par mot du vocabulaire, et chaque ligne est un vecteur
-# de `embedding_dim` nombres, initialisés aléatoirement puis APPRIS
-# pendant l'entraînement (comme n'importe quel poids de réseau).
+# nn.Embedding is essentially a BIG TABLE (matrix):
+# one row per vocabulary word, and each row is a vector
+# of `embedding_dim` numbers, initialised randomly then LEARNT
+# during training (like any network weight).
 embedding_dim = 8
 embedding = nn.Embedding(
     num_embeddings=vocab_size,
@@ -54,20 +54,20 @@ embedding = nn.Embedding(
     padding_idx=PAD_INDEX,
 )
 
-# Regardons le vecteur associé au mot "excellent" AVANT tout entraînement
-# (à ce stade, c'est du bruit aléatoire, pas encore de sens)
+# Look at the vector associated with the word "excellent" BEFORE any training
+# (at this stage it is random noise, with no meaning yet)
 idx_excellent = mot_vers_indice["excellent"]
-print(f"\nVecteur initial (aléatoire) pour 'excellent' :")
+print(f"\nInitial (random) vector for 'excellent':")
 print(embedding(torch.tensor([idx_excellent])))
 
 # ============================================================
-# 3. ENTRAÎNER LES EMBEDDINGS DANS UN VRAI RÉSEAU
+# 3. TRAINING THE EMBEDDINGS IN A REAL NETWORK
 # ============================================================
-# On construit un petit réseau de classification qui utilise cette
-# couche d'embedding. En l'entraînant sur la tâche de sentiment,
-# les embeddings vont progressivement capturer du sens : les mots
-# utilisés dans des contextes similaires (positifs / négatifs) vont
-# se rapprocher dans l'espace vectoriel.
+# We build a small classification network that uses this
+# embedding layer. By training it on the sentiment task,
+# the embeddings progressively capture meaning: the words
+# used in similar contexts (positive / negative) will
+# move closer in the vector space.
 class ClassifieurAvecEmbeddings(nn.Module):
     def __init__(self, vocab_size, embedding_dim, hidden_dim=16):
         super().__init__()
@@ -80,19 +80,19 @@ class ClassifieurAvecEmbeddings(nn.Module):
         self.fc2 = nn.Linear(hidden_dim, 1)
 
     def forward(self, x):
-        # x : indices des mots dans la phrase, shape (batch, longueur_max)
+        # x: indices of the words in the sentence, shape (batch, max_length)
         emb = self.embedding(x)              # (batch, longueur, embedding_dim)
         mask = (x != PAD_INDEX).unsqueeze(-1)
         token_count = mask.sum(dim=1).clamp(min=1)
         emb_moyenne = (emb * mask).sum(dim=1) / token_count
-        # Il s'agit d'un mean pooling masque, pas du modele Word2Vec CBOW.
+        # This is masked mean pooling, not the Word2Vec CBOW model.
         h = F.relu(self.fc1(emb_moyenne))
         out = torch.sigmoid(self.fc2(h))
         return out
 
 
 def phrase_vers_indices(phrase, longueur_max=6):
-    """Convertit une phrase en liste d'indices, complétée avec du padding (0)."""
+    """Converts a sentence into a list of indices, padded with 0."""
     mots = phrase.split()
     indices = [mot_vers_indice.get(m, UNK_INDEX) for m in mots]
     indices = indices[:longueur_max]
@@ -110,7 +110,7 @@ model = ClassifieurAvecEmbeddings(vocab_size, embedding_dim)
 criterion = nn.BCELoss()
 optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
 
-print("\n--- Entraînement du classifieur avec embeddings ---")
+print("\n--- Training the classifier with embeddings ---")
 for epoch in range(300):
     y_pred = model(X)
     loss = criterion(y_pred, y)
@@ -121,30 +121,30 @@ for epoch in range(300):
         print(f"Epoch {epoch:3d} | Loss : {loss.item():.4f}")
 
 # ============================================================
-# 4. VÉRIFIER QUE LES EMBEDDINGS ONT APPRIS DU SENS
+# 4. CHECK THAT THE EMBEDDINGS HAVE LEARNT MEANING
 # ============================================================
-# On calcule la similarité cosinus entre paires de mots.
-# On s'attend à ce que des mots de même polarité (positif/positif ou
-# négatif/négatif) soient plus proches que des mots de polarité opposée.
+# Compute the cosine similarity between pairs of words.
+# We expect words with the same polarity (positive/positive or
+# negative/negative) to be closer than words with opposite polarity.
 def similarite_cosinus(mot1, mot2):
     v1 = model.embedding(torch.tensor([mot_vers_indice[mot1]]))
     v2 = model.embedding(torch.tensor([mot_vers_indice[mot2]]))
     return F.cosine_similarity(v1, v2).item()
 
-print("\n--- Similarités après entraînement ---")
+print("\n--- Similarities after training ---")
 paires = [
-    ("excellent", "parfait"),      # deux mots positifs -> devrait être proche
-    ("décevant", "mauvais"),       # deux mots négatifs -> devrait être proche
-    ("excellent", "décevant"),     # positif vs négatif -> devrait être + éloigné
+    ("excellent", "parfait"),      # two positive words -> should be close
+    ("décevant", "mauvais"),       # two negative words -> should be close
+    ("excellent", "décevant"),     # positive vs negative -> should be further apart
     ("bon", "mauvais"),
 ]
 for mot1, mot2 in paires:
     sim = similarite_cosinus(mot1, mot2)
-    print(f"similarité('{mot1}', '{mot2}') = {sim:.3f}")
+    print(f"similarity('{mot1}', '{mot2}') = {sim:.3f}")
 
 print("""
-Note pédagogique : avec seulement 20 phrases d'entraînement, les embeddings
-n'auront pas un sens aussi net qu'avec un vrai corpus de millions de phrases.
-Le but ici est de comprendre le MÉCANISME (une table de vecteurs qui s'ajuste
-par gradient descent), pas d'obtenir des embeddings de qualité production.
+Teaching note: with only 20 training sentences, the embeddings will not
+have a meaning as clear-cut as with a real corpus of millions of sentences.
+The goal here is to understand the MECHANISM (a table of vectors adjusted
+by gradient descent), not to get production-quality embeddings.
 """)

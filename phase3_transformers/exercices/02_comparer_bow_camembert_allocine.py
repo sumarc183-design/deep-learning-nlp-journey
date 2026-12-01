@@ -31,7 +31,7 @@ def _select(split, size: int, name: str):
         raise ValueError(f"--max-{name} doit etre superieur a zero")
     if size > len(split):
         raise ValueError(
-            f"--max-{name}={size} depasse les {len(split)} exemples disponibles"
+            f"--max-{name}={size} exceeds the {len(split)} available examples"
         )
     return split.shuffle(seed=SEED).select(range(size))
 
@@ -133,8 +133,8 @@ def rounded_metrics(metrics: dict) -> dict:
 def main():
     parser = argparse.ArgumentParser(
         description=(
-            "Compare le pipeline BoW + regression logistique au classifieur "
-            "CamemBERT fine-tune sur des splits Allocine distincts."
+            "Compares the BoW + logistic regression pipeline with the fine-tuned "
+            "CamemBERT classifier on separate Allocine splits."
         )
     )
     parser.add_argument("--max-train", type=int, default=200)
@@ -147,23 +147,23 @@ def main():
     parser.add_argument("--save-figure", type=Path)
     args = parser.parse_args()
 
-    print("--- Chargement du dataset reel Allocine ---")
+    print("--- Loading the real Allocine dataset ---")
     train, validation, test = charger_allocine(
         args.max_train,
         args.max_validation,
         args.max_test,
     )
-    print(f"Exemples train      : {len(train)}")
-    print(f"Exemples validation : {len(validation)}")
-    print(f"Exemples test final : {len(test)}")
+    print(f"Train examples      : {len(train)}")
+    print(f"Validation examples : {len(validation)}")
+    print(f"Final test examples : {len(test)}")
 
-    print("\n--- Pipeline de reference : BoW + regression logistique ---")
+    print("\n--- Reference pipeline: BoW + logistic regression ---")
     bow_metrics, vocabulary_size = evaluer_pipeline_bow(train, test)
-    print(f"Taille vocabulaire : {vocabulary_size}")
-    print(f"Accuracy pipeline BoW + LR : {bow_metrics['accuracy']:.2%}")
-    print(f"F1 macro pipeline BoW + LR : {bow_metrics['f1_macro']:.3f}")
+    print(f"Vocabulary size: {vocabulary_size}")
+    print(f"BoW + LR pipeline accuracy : {bow_metrics['accuracy']:.2%}")
+    print(f"BoW + LR pipeline macro F1 : {bow_metrics['f1_macro']:.3f}")
 
-    print("\n--- Classifieur Transformer : CamemBERT fine-tune ---")
+    print("\n--- Transformer classifier: fine-tuned CamemBERT ---")
     camembert_metrics = evaluer_camembert(
         train,
         validation,
@@ -172,9 +172,9 @@ def main():
         max_length=args.max_length,
         output_dir=args.output_dir,
     )
-    print(f"Accuracy validation CamemBERT : {camembert_metrics['validation_accuracy']:.2%}")
-    print(f"Accuracy test CamemBERT       : {camembert_metrics['accuracy']:.2%}")
-    print(f"F1 macro test CamemBERT       : {camembert_metrics['f1_macro']:.3f}")
+    print(f"CamemBERT validation accuracy: {camembert_metrics['validation_accuracy']:.2%}")
+    print(f"CamemBERT test accuracy      : {camembert_metrics['accuracy']:.2%}")
+    print(f"CamemBERT test macro F1      : {camembert_metrics['f1_macro']:.3f}")
 
     results = {
         "configuration": {
@@ -200,11 +200,11 @@ def main():
             json.dumps(results, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        print(f"Metriques ecrites dans : {args.metrics_output}")
+        print(f"Metrics written to: {args.metrics_output}")
 
     if args.save_figure:
         save_comparison_figure(results, args.save_figure)
-        print(f"Figure enregistree dans : {args.save_figure}")
+        print(f"Figure saved to: {args.save_figure}")
 
 
 if __name__ == "__main__":

@@ -1,13 +1,14 @@
 """
-Exercice 2 - Comparer unigrams et bigrams.
+Exercise 2 - Compare unigrams and bigrams.
 
-Probleme :
-La representation Bag of Words avec unigrammes encode les mots separement.
-Donc "pas bon" contient le mot "bon", qui peut pousser vers positif.
+Problem:
+The Bag of Words representation with unigrams encodes words separately.
+So "pas bon" (not good) contains the word "bon" (good), which can push
+towards positive.
 
-Solution classique :
-Ajouter des bigrams, c'est-a-dire des groupes de 2 mots consecutifs.
-Le modele peut alors apprendre que "pas bon" est negatif.
+Classic solution:
+Add bigrams, i.e. groups of 2 consecutive words.
+The model can then learn that "pas bon" is negative.
 """
 
 import sys
@@ -67,14 +68,14 @@ def entrainer_et_afficher(nom, vectorizer):
     scores = model.predict_proba(X_test)[:, 1]
 
     print(f"\n--- {nom} ---")
-    print(f"Taille vocabulaire : {len(vectorizer.vocabulary_)}")
-    print("Exemples de vocabulaire :")
+    print(f"Vocabulary size: {len(vectorizer.vocabulary_)}")
+    print("Vocabulary examples:")
     print(list(vectorizer.vocabulary_.keys())[:20])
 
-    print("\nPredictions :")
+    print("\nPredictions:")
     for phrase, pred, score in zip(PHRASES_TEST, predictions, scores):
-        sentiment = "positif" if pred == 1 else "negatif"
-        print(f"'{phrase}' -> {sentiment} (score positif: {score:.3f})")
+        sentiment = "positive" if pred == 1 else "negative"
+        print(f"'{phrase}' -> {sentiment} (positive score: {score:.3f})")
 
 
 entrainer_et_afficher(
@@ -88,6 +89,6 @@ entrainer_et_afficher(
 )
 
 print(
-    "\nA retenir : les bigrams ajoutent des expressions comme 'pas bon' "
-    "ou 'ne recommande', ce qui aide le modele a mieux gerer la negation."
+    "\nKey takeaway: bigrams add expressions such as 'pas bon' (not good) "
+    "or 'ne recommande' (do not recommend), which helps the model handle negation better."
 )

@@ -1,4 +1,4 @@
-"""Configuration lexicale partagee par les demos RAG locales."""
+"""Lexical configuration shared by the local RAG demos."""
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.pipeline import FeatureUnion
@@ -13,7 +13,7 @@ STOP_WORDS_FR = [
 
 
 def build_lexical_vectorizer() -> FeatureUnion:
-    """Combine mots et n-grammes de caracteres avec normalisation NFKD."""
+    """Combines words and character n-grams with NFKD normalisation."""
     return FeatureUnion([
         (
             "words",

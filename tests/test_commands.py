@@ -9,10 +9,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 COMMAND_TIMEOUT_SECONDS = 120
 
 COMMAND_CASES = [
-    ("phase1_fondamentaux/01_reseau_from_scratch_numpy.py", "Loss finale"),
-    ("phase2_nlp_classique/src/01_bag_of_words_baseline.py", "Accuracy :"),
-    ("phase3_transformers/src/01_attention_from_scratch.py", "Matrice des poids d'attention"),
-    ("phase3_transformers/exercices/01_multi_head_attention_numpy.py", "Sortie concatenee des tetes"),
+    ("phase1_fondamentaux/01_reseau_from_scratch_numpy.py", "Final loss"),
+    ("phase2_nlp_classique/src/01_bag_of_words_baseline.py", "Accuracy:"),
+    ("phase3_transformers/src/01_attention_from_scratch.py", "Attention weight matrix"),
+    ("phase3_transformers/exercices/01_multi_head_attention_numpy.py", "Concatenated output of the heads"),
     ("phase4_rag/exercices/01_rag_sans_cle_api.py", "Je ne trouve pas assez d'information"),
 ]
 
@@ -69,9 +69,9 @@ def test_rag_evaluation_command_runs_without_writing_results():
     )
 
     assert completed.returncode == 0, completed.stderr
-    assert "Precision@3 moyenne : 0.333" in completed.stdout
-    assert "Recall@3 moyenne : 1.000" in completed.stdout
-    assert "MRR : 1.000" in completed.stdout
+    assert "Mean Precision@3: 0.333" in completed.stdout
+    assert "Mean Recall@3: 1.000" in completed.stdout
+    assert "MRR: 1.000" in completed.stdout
 
 
 @pytest.mark.parametrize(

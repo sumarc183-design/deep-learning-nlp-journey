@@ -1,11 +1,11 @@
 """
-Exercice 2 - Ajouter une deuxieme couche cachee en NumPy.
+Exercise 2 - Add a second hidden layer in NumPy.
 
-Architecture :
-    2 entrees -> couche cachee 1 -> couche cachee 2 -> sortie
+Architecture:
+    2 inputs -> hidden layer 1 -> hidden layer 2 -> output
 
-On reprend XOR, puis on ajoute les poids W2/b2 pour la deuxieme couche
-cachee et W3/b3 pour la sortie.
+We take XOR again, then add the W2/b2 weights for the second hidden layer
+and W3/b3 for the output.
 """
 
 import numpy as np
@@ -56,18 +56,18 @@ def backward(X, y, cache, W2, W3):
     a2 = cache["a2"]
     a3 = cache["a3"]
 
-    # Couche de sortie
+    # Output layer
     dz3 = a3 - y
     dW3 = (a2.T @ dz3) / m
     db3 = np.sum(dz3, axis=0, keepdims=True) / m
 
-    # Deuxieme couche cachee
+    # Second hidden layer
     da2 = dz3 @ W3.T
     dz2 = da2 * sigmoid_derivative(a2)
     dW2 = (a1.T @ dz2) / m
     db2 = np.sum(dz2, axis=0, keepdims=True) / m
 
-    # Premiere couche cachee
+    # First hidden layer
     da1 = dz2 @ W2.T
     dz1 = da1 * sigmoid_derivative(a1)
     dW1 = (X.T @ dz1) / m
@@ -98,7 +98,7 @@ b3 = np.zeros((1, n_output))
 learning_rate = 1
 n_epochs = 8000
 
-print("--- Entrainement XOR avec deux couches cachees ---")
+print("--- XOR training with two hidden layers ---")
 for epoch in range(n_epochs):
     y_pred, cache = forward(X, W1, b1, W2, b2, W3, b3)
     loss = binary_cross_entropy(y, y_pred)
@@ -116,10 +116,10 @@ for epoch in range(n_epochs):
 
 y_pred_final, _ = forward(X, W1, b1, W2, b2, W3, b3)
 
-print(f"Epoch {n_epochs:5d} | Loss finale : {loss:.4f}")
-print("\n--- Resultats finaux ---")
+print(f"Epoch {n_epochs:5d} | Final loss: {loss:.4f}")
+print("\n--- Final results ---")
 for i in range(len(X)):
     pred = y_pred_final[i][0]
-    print(f"Entree {X[i]} -> predit : {pred:.4f} (arrondi: {round(pred)}) | vrai : {y[i][0]}")
+    print(f"Input {X[i]} -> predicted: {pred:.4f} (rounded: {round(pred)}) | true: {y[i][0]}")
 
-print("\nA toi de jouer : change n_hidden1, n_hidden2, learning_rate ou n_epochs.")
+print("\nYour turn: change n_hidden1, n_hidden2, learning_rate or n_epochs.")

@@ -53,19 +53,19 @@ def save_comparison_figure(results: dict, output_path: Path) -> None:
         positions - width / 2,
         bow_values,
         width,
-        label="BoW + regression logistique",
+        label="BoW + logistic regression",
     )
     metrics_ax.bar(
         positions + width / 2,
         camembert_values,
         width,
-        label="Classifieur CamemBERT fine-tune",
+        label="Fine-tuned CamemBERT classifier",
         color="#15803D",
     )
     metrics_ax.set_xticks(positions, labels)
     metrics_ax.set_ylim(0, 1.05)
     metrics_ax.set_ylabel("Score")
-    metrics_ax.set_title("Metriques sur le test final")
+    metrics_ax.set_title("Metrics on the final test set")
     metrics_ax.grid(axis="y", alpha=0.25)
     metrics_ax.legend(
         loc="upper center",
@@ -75,11 +75,11 @@ def save_comparison_figure(results: dict, output_path: Path) -> None:
 
     image = matrix_ax.imshow(matrix, cmap="Blues", vmin=0, vmax=max(1, int(matrix.max())))
     fig.colorbar(image, ax=matrix_ax, fraction=0.046, pad=0.04)
-    matrix_ax.set_xticks([0, 1], labels=["Negatif", "Positif"])
-    matrix_ax.set_yticks([0, 1], labels=["Negatif", "Positif"])
-    matrix_ax.set_xlabel("Classe predite")
-    matrix_ax.set_ylabel("Classe reelle")
-    matrix_ax.set_title("Classifieur CamemBERT")
+    matrix_ax.set_xticks([0, 1], labels=["Negative", "Positive"])
+    matrix_ax.set_yticks([0, 1], labels=["Negative", "Positive"])
+    matrix_ax.set_xlabel("Predicted class")
+    matrix_ax.set_ylabel("True class")
+    matrix_ax.set_title("CamemBERT classifier")
     for row in range(2):
         for column in range(2):
             value = int(matrix[row, column])
@@ -88,7 +88,7 @@ def save_comparison_figure(results: dict, output_path: Path) -> None:
 
     config = results["configuration"]
     fig.suptitle(
-        "Comparaison de pipelines sur le dataset reel Allocine",
+        "Pipeline comparison on the real Allocine dataset",
         fontsize=16,
         weight="bold",
     )

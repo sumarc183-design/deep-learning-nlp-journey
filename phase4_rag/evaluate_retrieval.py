@@ -1,4 +1,4 @@
-"""Evaluation reproductible du retrieval TF-IDF + FAISS, sans cle API."""
+"""Reproducible evaluation of the TF-IDF + FAISS retrieval, without an API key."""
 
 import argparse
 import json
@@ -76,7 +76,7 @@ def evaluate(k: int = 3) -> dict:
 
 
 def save_metrics_figure(summary: dict, output_path: Path) -> None:
-    """Sauvegarde un graphique construit avec les metriques calculees."""
+    """Saves a chart built from the computed metrics."""
     import matplotlib.pyplot as plt
 
     k = summary["k"]
@@ -99,7 +99,7 @@ def save_metrics_figure(summary: dict, output_path: Path) -> None:
     fig.tight_layout(rect=(0, 0, 1, 0.84))
     left = ax.get_position().x0
     fig.suptitle(
-        "Metriques de retrieval RAG offline",
+        "Offline RAG retrieval metrics",
         x=left,
         y=0.97,
         ha="left",
@@ -109,13 +109,13 @@ def save_metrics_figure(summary: dict, output_path: Path) -> None:
     fig.text(
         left,
         0.89,
-        f"{summary['question_count']} questions annotees, top-k = {k}",
+        f"{summary['question_count']} annotated questions, top-k = {k}",
         color="#4B5563",
         fontsize=10,
     )
     fig.savefig(output_path, dpi=160, bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    print(f"Figure enregistree dans : {output_path}")
+    print(f"Figure saved to: {output_path}")
 
 
 def main() -> None:
@@ -128,10 +128,10 @@ def main() -> None:
 
     evaluation = evaluate(k=args.top_k)
     summary = evaluation["summary"]
-    print(f"Questions evaluees : {summary['question_count']}")
-    print(f"Precision@{args.top_k} moyenne : {summary[f'mean_precision_at_{args.top_k}']:.3f}")
-    print(f"Recall@{args.top_k} moyenne : {summary[f'mean_recall_at_{args.top_k}']:.3f}")
-    print(f"MRR : {summary['mrr']:.3f}")
+    print(f"Evaluated questions: {summary['question_count']}")
+    print(f"Mean Precision@{args.top_k}: {summary[f'mean_precision_at_{args.top_k}']:.3f}")
+    print(f"Mean Recall@{args.top_k}: {summary[f'mean_recall_at_{args.top_k}']:.3f}")
+    print(f"MRR: {summary['mrr']:.3f}")
 
     if args.save_figure:
         save_metrics_figure(summary, args.save_figure)
@@ -142,7 +142,7 @@ def main() -> None:
             json.dumps(evaluation, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        print(f"Resultats ecrits dans : {args.output}")
+        print(f"Results written to: {args.output}")
 
 
 if __name__ == "__main__":

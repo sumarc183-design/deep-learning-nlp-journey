@@ -1,20 +1,20 @@
 """
-Exercice 2 - Comparer vecteurs TF-IDF et embeddings semantiques.
+Exercise 2 - Compare TF-IDF vectors and semantic embeddings.
 
-Objectif :
-Comparer deux manieres de transformer les documents en vecteurs :
+Goal:
+Compare two ways of turning the documents into vectors:
 
-1. TF-IDF :
-   - rapide
+1. TF-IDF:
+   - fast
    - local
-   - base surtout sur les mots partages
+   - based mostly on shared words
 
-2. Sentence Transformers :
-   - plus lourd
-   - telecharge un modele la premiere fois
-   - capture mieux le sens des phrases
+2. Sentence Transformers:
+   - heavier
+   - downloads a model the first time
+   - captures the meaning of sentences better
 
-Commande :
+Command:
     python phase4_rag/exercices/02_embeddings_semantiques.py
 """
 
@@ -59,7 +59,7 @@ def rechercher(index, vecteur_question, documents, k=2):
 
 def demo_tfidf():
     print("\n" + "=" * 70)
-    print("Methode 1 : TF-IDF")
+    print("Method 1: TF-IDF")
     print("=" * 70)
 
     vectorizer = TfidfVectorizer()
@@ -74,21 +74,21 @@ def demo_tfidf():
 
 def demo_sentence_transformers():
     print("\n" + "=" * 70)
-    print("Methode 2 : embeddings semantiques")
+    print("Method 2: semantic embeddings")
     print("=" * 70)
 
     try:
         from sentence_transformers import SentenceTransformer
     except ImportError:
         print(
-            "sentence-transformers n'est pas installe. Lance :\n"
+            "sentence-transformers is not installed. Run:\n"
             "pip install sentence-transformers"
         )
         return
 
     nom_modele = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-    print(f"Chargement du modele : {nom_modele}")
-    print("La premiere execution peut telecharger le modele.")
+    print(f"Loading the model: {nom_modele}")
+    print("The first run may download the model.")
 
     model = SentenceTransformer(nom_modele)
     embeddings_semantiques = normaliser(model.encode(DOCUMENTS, convert_to_numpy=True))
@@ -101,7 +101,7 @@ def demo_sentence_transformers():
 
 
 def afficher_resultats(question, resultats):
-    print(f"\nQuestion : {question}")
+    print(f"\nQuestion: {question}")
     for i, res in enumerate(resultats, 1):
         print(f"[{i}] score={res['score']:.3f}")
         print(f"    {res['document']}")
@@ -112,13 +112,13 @@ if __name__ == "__main__":
     demo_sentence_transformers()
 
     print("""
---- A retenir ---
-TF-IDF marche bien quand la question partage des mots avec les documents.
-Les embeddings semantiques peuvent mieux marcher quand les mots changent
-mais que le sens reste proche.
+--- Key takeaways ---
+TF-IDF works well when the question shares words with the documents.
+Semantic embeddings can work better when the words change but the meaning
+stays close.
 
-A toi de jouer :
-- change les questions dans QUESTIONS ;
-- ajoute un document dans phase4_rag/src/corpus.py ;
-- compare quelle representation permet a l'index de retrouver le meilleur document.
+Your turn:
+- change the questions in QUESTIONS;
+- add a document to phase4_rag/src/corpus.py;
+- compare which representation lets the index find the best document.
 """)
