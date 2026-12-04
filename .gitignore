@@ -30,6 +30,7 @@ wandb/
 mlruns/
 resultats_finetuning/
 resultats_finetuning_allocine/
+resultats_allocine_seed_study/
 
 # Datasets (often too large for git)
 data/raw/

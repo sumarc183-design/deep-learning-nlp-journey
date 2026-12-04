@@ -34,7 +34,8 @@ they automate and compare each approach with a simpler baseline.
 - Full and light CI environments with pinned dependency versions.
 - 24 annotated RAG questions and 12 documents with stable identifiers.
 - Recall@3 = 1.000 and MRR = 1.000 on the published local evaluation.
-- 24 known questions accepted and 10 out-of-corpus questions refused.
+- 22 of 24 known questions accepted, 10 of 10 off-topic questions refused,
+  6 of 12 near-scope questions without an answer refused (held-out half).
 - Mini chatbot able to cite the corpus and refuse an off-topic question.
 - Documentation of the technical decisions and the limitations per phase.
 - Online demo: [deep-learning-nlp-journey.streamlit.app](https://deep-learning-nlp-journey.streamlit.app/).

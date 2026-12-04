@@ -101,8 +101,12 @@ pre-trained model.
   exact;
 - the version without an API key produces an extractive or simulated answer,
   less fluent than a real LLM;
-- the pipeline must refuse to answer if the corpus does not contain the
-  information.
+- the extractive engine refuses when the best score is below `0.16` or when
+  the passages cover less than 60% of the question's terms; this lexical
+  check refuses only half of the near-scope questions without an answer
+  (6 of 12 in the held-out test half);
+- the published RAG metrics cover the extractive engine only, not the
+  optional generation with Anthropic.
 
 **Key takeaways**:
 - a reliable RAG depends as much on retrieval as on the prompt;

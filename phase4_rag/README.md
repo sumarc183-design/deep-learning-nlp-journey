@@ -18,10 +18,12 @@ are in French.
 
 - `src/corpus.py`: the project's knowledge corpus.
 - `src/01_indexation_faiss.py`: TF-IDF + FAISS.
-- `src/02_rag_pipeline.py`: RAG pipeline with an optional LLM call.
+- `src/local_rag.py`: extractive engine used by the demo (retrieval, refusal, support check).
+- `src/02_rag_pipeline.py`: optional generation with Anthropic, citations checked.
 - `eval_dataset.jsonl`: annotated questions and expected sources.
 - `evaluate_retrieval.py`: Precision@K, Recall@K and MRR without an API key.
-- `evaluate_refusal.py`: valid acceptance and refusal of out-of-corpus questions.
+- `refusal_eval_dataset.jsonl`, `hard_refusal_dataset.jsonl`: off-topic and near-scope questions.
+- `evaluate_refusal.py`: acceptance and refusal, calibration and test halves.
 - `exercices/01_rag_sans_cle_api.py`: local RAG without an API key.
 - `exercices/02_embeddings_semantiques.py`: TF-IDF lexical vectors vs semantic embeddings.
 - `exercices/03_mini_chatbot_rag_local.py`: local mini RAG chatbot.
@@ -47,29 +49,54 @@ Published results on 24 annotated questions with `top-k=3`:
 
 The 24 expected sources are found in the top 3 and ranked first.
 
-Refusal evaluation at the `0.16` threshold:
+## Refusal: two checks
 
-| Metric | Value |
-|---|---:|
-| Acceptance of the 24 known questions | 1.000 |
-| Refusal of the 10 out-of-corpus questions | 1.000 |
-| Balanced accuracy | 1.000 |
+`src/local_rag.py` answers only if both checks pass:
 
-The lowest valid score is `0.1912` and the highest out-of-corpus score
-`0.1523`. The separation is correct on this set, but the threshold must be
-revalidated when the corpus or the wordings change.
+1. **Retrieval**: the best TF-IDF score reaches `0.16`. A question that
+   shares no term with the corpus returns no document, and a zero-score
+   document is never used (the threshold must be positive).
+2. **Support**: the passages kept cover at least 60% of the question's
+   content terms. Otherwise the status is "passage found, no supported
+   answer" and the missing terms are shown. Only the sentences that contain
+   a question term go into the answer.
 
-## With an API key
+`hard_refusal_dataset.jsonl` adds 42 harder questions, split into a
+calibration half and a test half: 24 near-scope questions the corpus cannot
+answer ("how many parameters does CamemBERT have?"), 12 paraphrases and
+6 questions that need two sources. The minimum coverage is chosen on the
+calibration half only (rule: the highest value that keeps at least 90% of
+the answerable calibration questions accepted).
 
-The `src/02_rag_pipeline.py` script can call Anthropic if the
-`ANTHROPIC_API_KEY` variable is set:
+| Set | Acceptance of answerable questions | Refusal of unanswerable questions |
+|---|---:|---:|
+| Original set (24 known, 10 off-topic) | 22 / 24 | 10 / 10 |
+| Hard test half, score threshold only | 9 / 9 | 0 / 12 |
+| Hard test half, with the support check | 8 / 9 | 6 / 12 |
+
+The support check is lexical: it catches half of the near-scope questions
+of the test half, not all of them ("which GPU trained CamemBERT?" is still
+answered with the Allociné comparison). The 6 two-source questions are all
+accepted, but the answer uses both expected sources in only 3 of them. The
+list of generic question words was written while reading the whole hard set,
+so the test figures are indicative, on 21 questions. Details per question:
+`reports/rag_refusal_metrics.json`.
+
+## Optional generation (Anthropic)
+
+`src/02_rag_pipeline.py` is not what the metrics above measure. It reuses
+the same retrieval and support check, does not call the LLM when the engine
+refuses, asks for a `[Document n]` citation after each sentence and withholds
+an answer whose citations are missing or point to a document that was not
+provided. The prompt is printed only with `--show-prompt`. The only provider
+implemented is Anthropic; it needs credentials (`ANTHROPIC_API_KEY` or an
+`ant auth login` profile).
 
 ```bash
-set ANTHROPIC_API_KEY=your-key-here
-python phase4_rag/src/02_rag_pipeline.py
+python phase4_rag/src/02_rag_pipeline.py --question "Comment un LSTM capture-t-il l'ordre des mots ?"
 ```
 
-Without an API key, use the local exercise instead.
+Without credentials, use the local exercise instead.
 
 ## Key takeaways
 

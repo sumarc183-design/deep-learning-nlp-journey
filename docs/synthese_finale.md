@@ -10,9 +10,11 @@ limitations per phase in `docs/limitations.md`.
 The project provides a runnable path going from a NumPy network coded by hand
 to CamemBERT and a local TF-IDF + FAISS RAG. The offline experiments are
 reproducible without an API key and covered by a test suite. The retrieval
-finds the right source in first place on 24 annotated questions. At the
-lexical threshold `0.16`, the 24 known questions are accepted and the 10
-out-of-corpus questions are refused.
+finds the right source in first place on 24 annotated questions. The
+extractive engine refuses the 10 off-topic questions and accepts 22 of the
+24 known ones. On near-scope questions the corpus cannot answer, its support
+check refuses 6 of 12 in a held-out test half (0 of 12 with the score
+threshold alone).
 
 These results validate how the project works on its teaching corpus. They do
 not prove production performance or generalisation to large real-world data.
@@ -30,9 +32,9 @@ not prove production performance or generalisation to large real-world data.
 | Allociné - fine-tuned CamemBERT classifier | Accuracy / macro F1 | 0.905 / 0.904 | 200 train, 100 validation, 200 final test |
 | RAG retrieval | Precision@3 | 0.333 | One relevant source out of 3 results |
 | RAG retrieval | Recall@3 / MRR | 1.000 / 1.000 | 24 questions, right source always first |
-| RAG refusal | Valid acceptance | 1.000 | 24 known questions |
-| RAG refusal | Out-of-corpus refusal | 1.000 | 10 out-of-corpus questions |
-| RAG refusal | Balanced accuracy | 1.000 | Lexical threshold 0.16 |
+| RAG refusal | Valid acceptance | 0.917 | 22 of 24 known questions |
+| RAG refusal | Out-of-corpus refusal | 1.000 | 10 off-topic questions |
+| RAG refusal | Near-scope refusal | 0.500 | 6 of 12, held-out test half, support check |
 
 The Precision@3 of `0.333` is mechanical: each question has a single expected
 relevant source and the engine returns three documents. Recall@3 and MRR are
@@ -70,10 +72,13 @@ n-grams. Unicode normalisation reduces the effect of accents, and the
 characters notably bring `embedding` close to `embeddings`. FAISS then ranks
 the documents by cosine similarity.
 
-**RAG refusal**: a question is refused when the best score is below `0.16`.
-The lowest valid score observed is `0.1912` and the highest out-of-corpus
-score `0.1523`. The separation is correct on the current set, but the margin
-stays small and will need revalidating if the corpus changes.
+**RAG refusal**: a question is refused when the best score is below `0.16`
+or when the passages cover less than 60% of its content terms. The second
+check targets questions on the project that ask for a detail the corpus does
+not contain: their score is often high (CamemBERT, Allociné), but the
+passage does not answer. The coverage threshold is chosen on a calibration
+half; the test half gives 8 of 9 answerable questions accepted and 6 of 12
+near-scope questions refused. The check is lexical and remains partial.
 
 **CamemBERT**: the pre-trained model gets a new binary classification head.
 Fine-tuning uses a fixed seed, a low learning rate and 20 epochs on 20
@@ -95,8 +100,9 @@ accuracy and the CamemBERT classifier `0.905`; the CamemBERT matrix
 - The 24 RAG questions only cover two wordings per document.
 - The 10 out-of-corpus questions do not represent every possible adversarial
   wording.
-- The `0.16` threshold is calibrated on 34 questions and its separation margin
-  is modest; it must not be treated as universal.
+- The `0.16` threshold and the 60% coverage are calibrated on small sets;
+  the support check refuses only half of the near-scope questions without an
+  answer, and its test figures are indicative (21 questions).
 - Lexical retrieval stays less robust to synonyms with no word or character
   overlap than a good semantic embedding model.
 - The Allociné experiment brings real evidence, but 200 training reviews and a
@@ -114,8 +120,8 @@ accuracy and the CamemBERT classifier `0.905`; the CamemBERT matrix
    metadata.
 2. Have the questions and relevant sources annotated by several people.
 3. Compare lexical retrieval with semantic embeddings on the same set.
-4. Calibrate the refusal threshold on a validation set separate from the final
-   set.
+4. Replace the lexical support check with an answer-level check (an
+   entailment or a judge model), calibrated on a separate set.
 5. Evaluate the generated answers: faithfulness, relevance, citations and
    correct abstention rate.
 6. Evaluate CamemBERT on a real dataset with cross-validation, confidence

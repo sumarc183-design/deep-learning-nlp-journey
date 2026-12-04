@@ -208,3 +208,33 @@ just read or run.
 
 **Rejected alternative**: keep only the final scripts. That would have made
 the path less convincing.
+
+### Refuse a passage that does not answer the question
+
+**Decision**: on top of the `0.16` score threshold, the extractive engine
+checks that the passages cover at least 60% of the question's content terms,
+and reports "passage found, no supported answer" otherwise. Zero-score
+documents are never used.
+
+**Why**: questions on the project that ask for a missing detail ("how many
+parameters does CamemBERT have?") scored well above the threshold and were
+answered with an unrelated passage. The coverage threshold is chosen on a
+calibration half; a held-out half measures it (6 of 12 such questions
+refused, 8 of 9 answerable questions accepted).
+
+**Rejected alternative**: raise the score threshold. Several of these
+questions score higher than valid ones, so a higher threshold would refuse
+valid questions first.
+
+### Measure the CamemBERT gain over several seeds
+
+**Decision**: keep the published one-run comparison on Allociné, and add a
+study over five seeds and two training sizes on a fixed 1,000-review test
+sample, with pinned Hugging Face revisions, the indices of every example,
+per-example predictions and a paired bootstrap interval.
+
+**Why**: one run with 200 training reviews and one seed cannot say how much
+of the 13-point gain depends on the sample or the seed.
+
+**Rejected alternative**: rerun only the original configuration with more
+seeds. The training size matters as much as the seed for this comparison.

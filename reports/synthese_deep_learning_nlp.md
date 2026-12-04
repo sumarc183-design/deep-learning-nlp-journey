@@ -110,8 +110,9 @@ Key points:
 - the local mini chatbot makes it possible to test a RAG without an API key;
 - the annotated evaluation finds the 24 expected sources in first place, with
   Recall@3 = 1.000 and MRR = 1.000;
-- at the 0.16 threshold, the 24 known questions are accepted and the 10
-  out-of-corpus questions are refused, a balanced accuracy of 1.000.
+- the extractive engine refuses the 10 off-topic questions and accepts 22
+  of the 24 known ones; its support check refuses 6 of 12 near-scope
+  questions without an answer in a held-out test half.
 
 ## Skills acquired
 

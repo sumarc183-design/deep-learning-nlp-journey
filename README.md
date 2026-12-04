@@ -62,7 +62,7 @@ RAG without an API key and reproduce its annotated metrics.
 ### Phase 4 - RAG
 
 - [x] Indexing and vector search with FAISS (`phase4_rag/src/01_indexation_faiss.py`)
-- [x] Full RAG pipeline with a prompt and an optional LLM call (`phase4_rag/src/02_rag_pipeline.py`)
+- [x] Optional generation with Anthropic, citations checked (`phase4_rag/src/02_rag_pipeline.py`, not covered by the metrics)
 - [x] Exercise: RAG without an API key
 - [x] Exercise: compare TF-IDF lexical vectors and semantic embeddings
 - [x] Bonus: local mini RAG chatbot
@@ -256,10 +256,14 @@ corresponds to 181 reviews out of 200 correctly classified.
 
 ![Offline RAG retrieval metrics](reports/figures/rag_retrieval_metrics.png)
 
-With the lexical threshold `0.16`, the 24 known questions are accepted and
-the 10 out-of-corpus questions are refused: balanced accuracy `1.000`, with no
-false refusal or false acceptance. This threshold is calibrated on a small set
-of 34 questions and will need revalidating if the corpus changes.
+The extractive engine answers only if the best score reaches `0.16` and the
+passages cover at least 60% of the question's content terms. It refuses the
+10 off-topic questions and accepts 22 of the 24 known ones. On a harder set
+split into calibration and test halves, it refuses 6 of the 12 near-scope
+test questions that the corpus cannot answer ("which GPU trained
+CamemBERT?"), against 0 of 12 with the score threshold alone, and accepts 8
+of 9 answerable ones. The check is lexical and partial; details in
+[phase4_rag/README.md](phase4_rag/README.md).
 
 ![RAG refusal evaluation](reports/figures/rag_refusal_metrics.png)
 
@@ -273,3 +277,11 @@ python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py --max
 python phase4_rag/evaluate_retrieval.py --no-write --save-figure reports/figures/rag_retrieval_metrics.png
 python phase4_rag/evaluate_refusal.py --no-write --save-figure reports/figures/rag_refusal_metrics.png
 ```
+
+## Licence and reuse
+
+The code is published for viewing only: all rights reserved, see
+[LICENSE](LICENSE) (in French). Reuse, modification or redistribution needs
+the author's written permission. The public data and models used keep their
+own licences: [Allociné dataset card](https://huggingface.co/datasets/tblard/allocine)
+and [CamemBERT model card](https://huggingface.co/almanach/camembert-base).
