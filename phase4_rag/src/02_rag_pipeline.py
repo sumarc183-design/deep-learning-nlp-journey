@@ -1,115 +1,140 @@
 """
-PHASE 4 - Step 2: Full RAG pipeline (retrieval + generation)
-=====================================================================
+PHASE 4 - Step 2: RAG pipeline with an optional generation step (Anthropic)
+==========================================================================
 
-IMPORTANT: this script needs an API key (Anthropic or OpenAI) for the
-generation part. It could NOT be tested in the original environment (no API
-key was available there). The code follows the standard patterns of the
-official SDKs - test it with your own API key.
+This script is optional and is NOT what the published RAG metrics measure.
+The metrics in reports/rag_*.json and the online demo cover the extractive
+engine only (local_rag.py: TF-IDF retrieval, score threshold, support check).
+
+Here the same engine retrieves the passages, then an LLM writes the answer.
+The only provider implemented is Anthropic (Claude), through the official
+`anthropic` SDK; it needs credentials (ANTHROPIC_API_KEY or an
+`ant auth login` profile). The model defaults to claude-opus-5-5 and can be
+changed with the ANTHROPIC_MODEL environment variable.
+
+Guarantees, in order:
+    1. Retrieval and support check of the extractive engine: if the engine
+       refuses, the LLM is not called and the refusal is returned.
+    2. The prompt asks for a [Document n] citation after each sentence.
+    3. The answer is checked: it must cite at least one document, every
+       citation must point to a document that was provided, and every
+       sentence must carry a citation (or the answer must say the documents
+       do not contain the information). Otherwise it is withheld.
+    4. The prompt is printed only with --show-prompt.
 
 The prompt and the answers are in French, like the corpus.
-
-The RAG pipeline in 4 steps:
-    1. The user asks a question
-    2. The relevant documents are RETRIEVED (step 1, already tested)
-    3. A PROMPT is built that includes these documents as context
-    4. This prompt is sent to an LLM, which generates an answer GROUNDED
-       in the documents provided (rather than in its memory alone)
-
-This is what lets an LLM answer about private/recent data it never saw
-during its training (internal documents, news...).
+Run: python phase4_rag/src/02_rag_pipeline.py --question "..." [--show-prompt]
 """
 
-# Reuse the search function from step 1
-from importlib import import_module
-import sys
+import argparse
 import os
+from pathlib import Path
+import re
+import sys
 
-sys.path.append(os.path.dirname(__file__))
-indexation = import_module("01_indexation_faiss")  # reuses the index already built
-rechercher = indexation.rechercher
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from phase4_rag.src.local_rag import build_default_rag  # noqa: E402
 
-# ============================================================
-# 1. BUILDING THE PROMPT WITH CONTEXT
-# ============================================================
-def construire_prompt(question, documents_pertinents):
-    """
-    Builds a prompt that forces the model to rely on the documents provided
-    rather than on its general memory. This is the "prompt engineering"
-    part of RAG - the quality of this construction has a huge impact on the
-    quality of the answers.
-    """
+
+DEFAULT_MODEL = "claude-opus-5-5"
+NO_INFORMATION = "Les documents ne contiennent pas cette information."
+_CITATION = re.compile(r"\[Document (\d+)\]")
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+
+
+def construire_prompt(question: str, documents: list[dict]) -> str:
+    """Prompt that restricts the model to the documents and asks for citations."""
     contexte = "\n\n".join(
-        f"[Document {i+1}]\n{doc['document']}"
-        for i, doc in enumerate(documents_pertinents)
+        f"[Document {i}]\n{doc['document']}" for i, doc in enumerate(documents, start=1)
     )
-
-    prompt = f"""Voici des documents de référence :
+    return f"""Voici des documents de référence :
 
 {contexte}
 
-En te basant UNIQUEMENT sur les documents ci-dessus, réponds à la question suivante.
-Si les documents ne contiennent pas l'information nécessaire, dis-le clairement
-plutôt que d'inventer une réponse.
+Réponds à la question en t'appuyant UNIQUEMENT sur ces documents.
+Termine chaque phrase par la citation du document qui la justifie, au format
+[Document n]. Si les documents ne contiennent pas l'information demandée,
+réponds exactement : "{NO_INFORMATION}"
 
-Question : {question}
-
-Réponse :"""
-    return prompt
+Question : {question}"""
 
 
-# ============================================================
-# 2. LLM CALL (generation)
-# ============================================================
-# Example with the Anthropic API (Claude). Requires: pip install anthropic
-# and an ANTHROPIC_API_KEY environment variable.
-def generer_reponse_anthropic(prompt):
+def verifier_citations(answer: str, document_count: int) -> list[str]:
+    """Problems found in the citations of a generated answer (empty if none)."""
+    text = answer.strip()
+    if text == NO_INFORMATION:
+        return []
+    cited = [int(number) for number in _CITATION.findall(text)]
+    problems = []
+    if not cited:
+        problems.append("the answer cites no document")
+    unknown = sorted({number for number in cited if not 1 <= number <= document_count})
+    if unknown:
+        problems.append(f"it cites documents that were not provided: {unknown}")
+    uncited = [
+        sentence for sentence in _SENTENCE_END.split(text)
+        if sentence.strip() and not _CITATION.search(sentence)
+    ]
+    if uncited:
+        problems.append(f"{len(uncited)} sentence(s) without a citation")
+    return problems
+
+
+def generer_reponse_anthropic(prompt: str) -> str:
+    """Calls Claude. Raises RuntimeError if the request is refused."""
     import anthropic
 
-    client = anthropic.Anthropic()  # reads the key from ANTHROPIC_API_KEY
-    message = client.messages.create(
-        model="claude-sonnet-4-6",
-        max_tokens=500,
+    client = anthropic.Anthropic()  # credentials from the environment
+    message = client.beta.messages.create(
+        model=os.getenv("ANTHROPIC_MODEL", DEFAULT_MODEL),
+        max_tokens=2000,
+        output_config={"effort": "low"},
+        # Server-side fallback if the model declines for a policy reason.
+        betas=["server-side-fallback-2026-07-01"],
+        extra_body={"fallbacks": "default"},
         messages=[{"role": "user", "content": prompt}],
     )
-    return message.content[0].text
+    if message.stop_reason == "refusal":
+        raise RuntimeError("The model declined to answer.")
+    return "".join(block.text for block in message.content if block.type == "text")
 
 
-# Alternative with the OpenAI API, if you prefer GPT:
-# def generer_reponse_openai(prompt):
-#     from openai import OpenAI
-#     client = OpenAI()  # reads the key from OPENAI_API_KEY
-#     response = client.chat.completions.create(
-#         model="gpt-4o-mini",
-#         messages=[{"role": "user", "content": prompt}],
-#     )
-#     return response.choices[0].message.content
+def repondre_avec_rag(question: str, *, k: int = 3, show_prompt: bool = False,
+                      generate=generer_reponse_anthropic) -> dict:
+    """Retrieval and support check, then generation and citation check."""
+    rag = build_default_rag()
+    retrieval = rag.repondre(question, k=k)
+    if retrieval["refused"]:
+        return {"status": retrieval["status"], "reponse": retrieval["reponse"], "sources": []}
+
+    documents = [doc for doc in retrieval["documents"] if doc["source"] in retrieval["used_sources"]]
+    prompt = construire_prompt(question, documents)
+    if show_prompt:
+        print(f"--- Prompt sent to the LLM ---\n{prompt}\n")
+
+    answer = generate(prompt)
+    problems = verifier_citations(answer, len(documents))
+    if problems:
+        return {
+            "status": "withheld",
+            "reponse": "Generated answer withheld: " + "; ".join(problems) + ".",
+            "sources": [doc["source"] for doc in documents],
+        }
+    return {"status": "answered", "reponse": answer, "sources": [doc["source"] for doc in documents]}
 
 
-# ============================================================
-# 3. PIPELINE COMPLET
-# ============================================================
-def repondre_avec_rag(question, k=2):
-    print(f"Question: {question}\n")
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Optional generative RAG (Anthropic).")
+    parser.add_argument("--question", default="Comment un LSTM capture-t-il l'ordre des mots ?")
+    parser.add_argument("--k", type=int, default=3)
+    parser.add_argument("--show-prompt", action="store_true", help="print the full prompt")
+    args = parser.parse_args()
 
-    # RETRIEVAL step
-    documents_pertinents = rechercher(question, k=k)
-    print("--- Retrieved documents ---")
-    for i, doc in enumerate(documents_pertinents, 1):
-        print(f"[{i}] (score: {doc['score']:.3f}) {doc['document'][:80]}...")
-
-    # Prompt building step
-    prompt = construire_prompt(question, documents_pertinents)
-    print(f"\n--- Prompt sent to the LLM ---\n{prompt}\n")
-
-    # GENERATION step
-    reponse = generer_reponse_anthropic(prompt)
-    print(f"--- Generated answer ---\n{reponse}")
-    return reponse
+    result = repondre_avec_rag(args.question, k=args.k, show_prompt=args.show_prompt)
+    print(f"Status : {result['status']}")
+    print(f"Sources: {', '.join(result['sources']) or '-'}")
+    print(result["reponse"])
 
 
-# ============================================================
-# 4. TEST
-# ============================================================
 if __name__ == "__main__":
-    repondre_avec_rag("Comment un LSTM capture-t-il l'ordre des mots ?")
+    main()

@@ -6,6 +6,12 @@
     "mean_recall_at_3": 1.0,
     "mrr": 1.0
   },
+  "environment": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.0",
+    "faiss-cpu": "1.14.3"
+  },
   "details": [
     {
       "question": "Comment la backpropagation calcule-t-elle les gradients du reseau ?",

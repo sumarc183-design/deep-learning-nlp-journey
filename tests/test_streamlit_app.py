@@ -65,3 +65,11 @@ def test_streamlit_rag_metrics_view_loads_without_exception():
         "Balanced accuracy · refusal",
         "Near-scope refusal · test",
     ]
+
+
+def test_cloud_entry_point_runs_the_same_app():
+    cloud_entry = APP_PATH.parent / "streamlit_app" / "app.py"
+    app = AppTest.from_file(cloud_entry).run(timeout=30)
+
+    assert not app.exception
+    assert app.title[0].value == "Deep Learning NLP Journey"

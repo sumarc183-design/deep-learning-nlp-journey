@@ -32,3 +32,14 @@ def build_lexical_vectorizer() -> FeatureUnion:
             ),
         ),
     ])
+
+
+def environment() -> dict:
+    """Versions that the lexical metrics depend on, stored in the reports."""
+    from importlib.metadata import version
+    import platform
+
+    return {
+        "python": platform.python_version(),
+        **{name: version(name) for name in ("numpy", "scikit-learn", "faiss-cpu")},
+    }

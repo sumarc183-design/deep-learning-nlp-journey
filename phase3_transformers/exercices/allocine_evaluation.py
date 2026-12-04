@@ -106,3 +106,31 @@ def save_comparison_figure(results: dict, output_path: Path) -> None:
     fig.tight_layout(rect=(0, 0, 1, 0.87))
     fig.savefig(output_path, dpi=160, bbox_inches="tight", facecolor="white")
     plt.close(fig)
+
+
+def paired_bootstrap_difference(
+    labels,
+    predictions_a,
+    predictions_b,
+    *,
+    n_resamples: int = 2000,
+    seed: int = 0,
+) -> dict:
+    """Accuracy of B minus accuracy of A on the same test examples, with a
+    95% percentile interval from a paired bootstrap (the same resampled
+    examples are scored for both models), and the discordant pairs."""
+    labels = np.asarray(labels)
+    correct_a = np.asarray(predictions_a) == labels
+    correct_b = np.asarray(predictions_b) == labels
+    rng = np.random.default_rng(seed)
+    samples = rng.integers(0, len(labels), size=(n_resamples, len(labels)))
+    differences = correct_b[samples].mean(axis=1) - correct_a[samples].mean(axis=1)
+    low, high = np.percentile(differences, [2.5, 97.5])
+    return {
+        "difference": round(float(correct_b.mean() - correct_a.mean()), 4),
+        "ci95_low": round(float(low), 4),
+        "ci95_high": round(float(high), 4),
+        "only_a_correct": int((correct_a & ~correct_b).sum()),
+        "only_b_correct": int((correct_b & ~correct_a).sum()),
+        "n_resamples": n_resamples,
+    }

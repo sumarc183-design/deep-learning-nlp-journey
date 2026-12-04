@@ -36,6 +36,7 @@ MIN_CALIBRATION_ACCEPTANCE = 0.90
 COVERAGE_GRID = [round(step / 20, 2) for step in range(0, 21)]
 
 sys.path.insert(0, str(PHASE_DIR.parent))
+from phase4_rag.src.lexical import environment
 from phase4_rag.src.local_rag import DEFAULT_MIN_COVERAGE, build_default_rag
 
 
@@ -162,6 +163,7 @@ def evaluate(threshold: float = DEFAULT_THRESHOLD, min_coverage: float | None = 
     ])
     return {
         "summary": summary,
+        "environment": environment(),
         "hard_questions": {
             "selection_rule": (
                 "highest min_coverage with calibration acceptance >= "

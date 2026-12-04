@@ -12,6 +12,7 @@ DEFAULT_OUTPUT_PATH = PHASE_DIR.parent / "reports" / "rag_retrieval_metrics.json
 
 sys.path.insert(0, str(PHASE_DIR.parent))
 from phase4_rag.src.local_rag import build_default_rag
+from phase4_rag.src.lexical import environment
 
 
 rag = build_default_rag()
@@ -72,7 +73,7 @@ def evaluate(k: int = 3) -> dict:
         f"mean_{recall_key}": round(sum(item[recall_key] for item in details) / count, 4),
         "mrr": round(sum(item["reciprocal_rank"] for item in details) / count, 4),
     }
-    return {"summary": summary, "details": details}
+    return {"summary": summary, "environment": environment(), "details": details}
 
 
 def save_metrics_figure(summary: dict, output_path: Path) -> None:
