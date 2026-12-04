@@ -1,0 +1,42 @@
+{"question": "Combien de parametres et quelle taille de vocabulaire a CamemBERT ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "calibration"}
+{"question": "Sur quel GPU CamemBERT a-t-il ete entraine pour la comparaison Allocine ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "test"}
+{"question": "Quel taux d'apprentissage exact a ete utilise pour le fine-tuning de CamemBERT ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "calibration"}
+{"question": "Combien de couches cachees comporte le reseau XOR de la phase 1 ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "test"}
+{"question": "Quelle dimension ont les embeddings utilises dans le projet ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "calibration"}
+{"question": "Combien de tetes d'attention utilise le Transformer du projet ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "test"}
+{"question": "Combien de documents contient l'index FAISS du chatbot RAG ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "calibration"}
+{"question": "Quelle est la taille du vocabulaire SentencePiece de CamemBERT ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "test"}
+{"question": "Quel est le F1 macro de la regression logistique sur Allocine ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "calibration"}
+{"question": "Combien d'epoques a dure l'entrainement du LSTM ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "test"}
+{"question": "Quel optimiseur est utilise avec la backpropagation dans la phase 1 ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "calibration"}
+{"question": "Quelle valeur de dropout limite le sur-apprentissage dans le projet ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "test"}
+{"question": "Combien de temps a dure l'entrainement de CamemBERT sur Allocine ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "calibration"}
+{"question": "Quel modele d'embeddings semantiques utilise le chatbot RAG local ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "test"}
+{"question": "Combien de questions contient le jeu d'evaluation du RAG ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "calibration"}
+{"question": "Quelle precision@3 obtient la recherche du RAG local ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "test"}
+{"question": "Quelle fonction d'activation utilise la couche cachee du reseau XOR ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "calibration"}
+{"question": "Quel est le rappel de CamemBERT sur les avis negatifs d'Allocine ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "test"}
+{"question": "Combien d'avis de test contient l'echantillon Allocine de la phase 2 ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "calibration"}
+{"question": "Quelle taille de lot est utilisee pour le fine-tuning de CamemBERT ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "test"}
+{"question": "Qui a propose le mecanisme d'attention et en quelle annee ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "calibration"}
+{"question": "Quelle longueur maximale de sequence utilise le LSTM ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "test"}
+{"question": "Combien de sous-mots contient le vocabulaire BPE du projet ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "calibration"}
+{"question": "Quelle accuracy atteint le LSTM sur Allocine ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "test"}
+{"question": "Pourquoi XOR a-t-il besoin d'une couche cachee ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["xor"], "split": "calibration"}
+{"question": "Quelle accuracy obtient CamemBERT avec 200 avis d'entrainement ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["camembert_comparison"], "split": "test"}
+{"question": "Pourquoi garder un faible taux d'apprentissage pendant le fine-tuning ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["fine_tuning"], "split": "calibration"}
+{"question": "Comment un tokenizer gere-t-il un mot rare ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["tokenization"], "split": "test"}
+{"question": "A quoi reconnait-on qu'un modele sur-apprend ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["overfitting"], "split": "calibration"}
+{"question": "Comment mesure-t-on la proximite entre deux embeddings ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["embeddings"], "split": "test"}
+{"question": "Le chatbot RAG de la phase 4 a-t-il besoin d'une cle API ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["rag_local"], "split": "calibration"}
+{"question": "Dans quel sens la backpropagation parcourt-elle les couches du reseau ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["backpropagation"], "split": "test"}
+{"question": "Quelle formule utilise le mecanisme d'attention ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["attention"], "split": "calibration"}
+{"question": "Quelle accuracy atteint la regression logistique avec 5000 avis ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["bow_allocine"], "split": "test"}
+{"question": "Pourquoi un LSTM tient-il compte de l'ordre des mots ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["lstm"], "split": "calibration"}
+{"question": "Sur quoi s'appuient les reponses generees par un RAG ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["rag"], "split": "test"}
+{"question": "Quelle accuracy obtiennent la regression logistique avec 5000 avis et CamemBERT avec 200 avis sur Allocine ?", "expected": "accept", "category": "multi_source", "expected_sources": ["bow_allocine", "camembert_comparison"], "split": "calibration"}
+{"question": "Comment un LSTM traite-t-il une sequence et comment l'attention calcule-t-elle ses scores ?", "expected": "accept", "category": "multi_source", "expected_sources": ["lstm", "attention"], "split": "test"}
+{"question": "Que combine le RAG et que fait le chatbot RAG local de la phase 4 ?", "expected": "accept", "category": "multi_source", "expected_sources": ["rag", "rag_local"], "split": "calibration"}
+{"question": "Qu'est-ce qu'un embedding et comment un tokenizer decoupe-t-il le texte ?", "expected": "accept", "category": "multi_source", "expected_sources": ["embeddings", "tokenization"], "split": "test"}
+{"question": "En quoi consiste le fine-tuning et qu'est-ce que le sur-apprentissage ?", "expected": "accept", "category": "multi_source", "expected_sources": ["fine_tuning", "overfitting"], "split": "calibration"}
+{"question": "Comment la backpropagation calcule-t-elle les gradients et pourquoi XOR demande-t-il une couche cachee ?", "expected": "accept", "category": "multi_source", "expected_sources": ["backpropagation", "xor"], "split": "test"}

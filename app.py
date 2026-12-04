@@ -194,10 +194,23 @@ def render_experiments() -> None:
         retrieval_k = retrieval["k"]
         precision = retrieval[f"mean_precision_at_{retrieval_k}"]
         recall = retrieval[f"mean_recall_at_{retrieval_k}"]
-        cols = st.columns(3)
+        hard_test = load_report("rag_refusal_metrics.json")["hard_questions"]["by_split"]["test"]
+        st.markdown(
+            '<div class="method-note">These metrics measure the extractive demo only '
+            '(TF-IDF retrieval, score threshold and support check). The optional generative '
+            'script is not evaluated. Near-scope questions are about the project but ask for '
+            'a detail the corpus does not contain.</div>',
+            unsafe_allow_html=True,
+        )
+        cols = st.columns(4)
         cols[0].metric(f"Precision@{retrieval_k}", f"{precision:.3f}")
         cols[1].metric(f"Recall@{retrieval_k}", f"{recall:.3f}")
         cols[2].metric("Balanced accuracy · refusal", f"{refusal['balanced_accuracy']:.3f}")
+        cols[3].metric(
+            "Near-scope refusal · test",
+            f"{round(hard_test['refusal_rate'] * hard_test['unanswerable_count'])}"
+            f" / {hard_test['unanswerable_count']}",
+        )
         left, right = st.columns(2)
         left.image(str(FIGURES / "rag_retrieval_metrics.png"), width="stretch")
         right.image(str(FIGURES / "rag_refusal_metrics.png"), width="stretch")
@@ -207,7 +220,10 @@ def render_rag() -> None:
     show_header("Local RAG")
     st.markdown(
         '<div class="method-note">TF-IDF lexical retrieval, FAISS index and local extractive '
-        'answer. No LLM and no external service. The corpus and the answers are in French.</div>',
+        'answer. No LLM and no external service. The corpus and the answers are in French. '
+        'An answer is given only if the passages cover enough of the question; a question on '
+        'the project that asks for a detail absent from the corpus is refused, though not '
+        'always (see Experiments).</div>',
         unsafe_allow_html=True,
     )
 
@@ -218,17 +234,28 @@ def render_rag() -> None:
         )
         left, right = st.columns(2)
         top_k = left.slider("Documents returned", 1, 5, 3)
-        threshold = right.slider("Refusal threshold", 0.0, 0.5, 0.16, 0.01)
+        # The threshold never goes down to 0: a zero score means no shared term.
+        threshold = right.slider("Refusal threshold", 0.05, 0.5, 0.16, 0.01)
         submitted = st.form_submit_button("Query the corpus", type="primary")
 
     if submitted:
         result = load_rag().repondre(question, k=top_k, seuil_score=threshold)
-        if result["refused"]:
-            st.warning(result["reponse"])
-        else:
-            st.success("Answer grounded in the local corpus")
+        if result["status"] == "answered":
+            st.success("Answer supported by the local corpus")
             st.write(result["reponse"])
+            st.caption(
+                f"Built from: {', '.join(result['used_sources'])} · "
+                f"{result['coverage']:.0%} of the question terms covered"
+            )
+        elif result["status"] == "passage_without_answer":
+            st.warning("Passage found, but no supported answer")
+            st.write(result["reponse"])
+        else:
+            st.warning(result["reponse"])
 
+        if not result["documents"]:
+            st.caption("No document shares a term with this question.")
+            return
         st.subheader("Ranked sources")
         for rank, source in enumerate(result["documents"], start=1):
             with st.expander(

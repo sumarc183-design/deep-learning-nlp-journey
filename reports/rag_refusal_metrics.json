@@ -1,320 +1,1748 @@
 {
   "summary": {
     "threshold": 0.16,
+    "min_coverage": 0.6,
+    "calibrated_min_coverage": 0.6,
     "in_scope_count": 24,
     "out_of_scope_count": 10,
-    "in_scope_acceptance_rate": 1.0,
+    "in_scope_acceptance_rate": 0.9167,
     "out_of_scope_refusal_rate": 1.0,
-    "balanced_accuracy": 1.0,
-    "false_refusal_count": 0,
+    "balanced_accuracy": 0.9583,
+    "false_refusal_count": 2,
     "false_acceptance_count": 0
+  },
+  "hard_questions": {
+    "selection_rule": "highest min_coverage with calibration acceptance >= 0.90",
+    "by_split": {
+      "calibration": {
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.9091,
+        "refusal_rate": 0.6818,
+        "balanced_accuracy": 0.7955,
+        "accepted_with_all_expected_sources": "28/30"
+      },
+      "test": {
+        "answerable_count": 9,
+        "unanswerable_count": 12,
+        "acceptance_rate": 0.8889,
+        "refusal_rate": 0.5,
+        "balanced_accuracy": 0.6944,
+        "accepted_with_all_expected_sources": "7/8"
+      }
+    },
+    "by_category": {
+      "calibration/near_scope_unanswerable": {
+        "answerable_count": 0,
+        "unanswerable_count": 12,
+        "acceptance_rate": null,
+        "refusal_rate": 0.4167,
+        "balanced_accuracy": 0.4167,
+        "accepted_with_all_expected_sources": "0/0"
+      },
+      "calibration/paraphrase": {
+        "answerable_count": 6,
+        "unanswerable_count": 0,
+        "acceptance_rate": 0.8333,
+        "refusal_rate": null,
+        "balanced_accuracy": 0.8333,
+        "accepted_with_all_expected_sources": "5/5"
+      },
+      "calibration/multi_source": {
+        "answerable_count": 3,
+        "unanswerable_count": 0,
+        "acceptance_rate": 1.0,
+        "refusal_rate": null,
+        "balanced_accuracy": 1.0,
+        "accepted_with_all_expected_sources": "1/3"
+      },
+      "test/near_scope_unanswerable": {
+        "answerable_count": 0,
+        "unanswerable_count": 12,
+        "acceptance_rate": null,
+        "refusal_rate": 0.5,
+        "balanced_accuracy": 0.5,
+        "accepted_with_all_expected_sources": "0/0"
+      },
+      "test/paraphrase": {
+        "answerable_count": 6,
+        "unanswerable_count": 0,
+        "acceptance_rate": 0.8333,
+        "refusal_rate": null,
+        "balanced_accuracy": 0.8333,
+        "accepted_with_all_expected_sources": "5/5"
+      },
+      "test/multi_source": {
+        "answerable_count": 3,
+        "unanswerable_count": 0,
+        "acceptance_rate": 1.0,
+        "refusal_rate": null,
+        "balanced_accuracy": 1.0,
+        "accepted_with_all_expected_sources": "2/3"
+      }
+    },
+    "test_without_support_check": {
+      "answerable_count": 9,
+      "unanswerable_count": 12,
+      "acceptance_rate": 1.0,
+      "refusal_rate": 0.0,
+      "balanced_accuracy": 0.5,
+      "accepted_with_all_expected_sources": "8/9"
+    },
+    "calibration_curve": [
+      {
+        "min_coverage": 0.0,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 1.0,
+        "refusal_rate": 0.4545,
+        "balanced_accuracy": 0.7273,
+        "accepted_with_all_expected_sources": "31/33"
+      },
+      {
+        "min_coverage": 0.05,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 1.0,
+        "refusal_rate": 0.4545,
+        "balanced_accuracy": 0.7273,
+        "accepted_with_all_expected_sources": "31/33"
+      },
+      {
+        "min_coverage": 0.1,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 1.0,
+        "refusal_rate": 0.4545,
+        "balanced_accuracy": 0.7273,
+        "accepted_with_all_expected_sources": "31/33"
+      },
+      {
+        "min_coverage": 0.15,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.9697,
+        "refusal_rate": 0.4545,
+        "balanced_accuracy": 0.7121,
+        "accepted_with_all_expected_sources": "30/32"
+      },
+      {
+        "min_coverage": 0.2,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.9697,
+        "refusal_rate": 0.5,
+        "balanced_accuracy": 0.7348,
+        "accepted_with_all_expected_sources": "30/32"
+      },
+      {
+        "min_coverage": 0.25,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.9697,
+        "refusal_rate": 0.5,
+        "balanced_accuracy": 0.7348,
+        "accepted_with_all_expected_sources": "30/32"
+      },
+      {
+        "min_coverage": 0.3,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.9697,
+        "refusal_rate": 0.5455,
+        "balanced_accuracy": 0.7576,
+        "accepted_with_all_expected_sources": "30/32"
+      },
+      {
+        "min_coverage": 0.35,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.9697,
+        "refusal_rate": 0.6364,
+        "balanced_accuracy": 0.803,
+        "accepted_with_all_expected_sources": "30/32"
+      },
+      {
+        "min_coverage": 0.4,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.9697,
+        "refusal_rate": 0.6364,
+        "balanced_accuracy": 0.803,
+        "accepted_with_all_expected_sources": "30/32"
+      },
+      {
+        "min_coverage": 0.45,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.9394,
+        "refusal_rate": 0.6364,
+        "balanced_accuracy": 0.7879,
+        "accepted_with_all_expected_sources": "29/31"
+      },
+      {
+        "min_coverage": 0.5,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.9394,
+        "refusal_rate": 0.6364,
+        "balanced_accuracy": 0.7879,
+        "accepted_with_all_expected_sources": "29/31"
+      },
+      {
+        "min_coverage": 0.55,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.9091,
+        "refusal_rate": 0.6818,
+        "balanced_accuracy": 0.7955,
+        "accepted_with_all_expected_sources": "28/30"
+      },
+      {
+        "min_coverage": 0.6,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.9091,
+        "refusal_rate": 0.6818,
+        "balanced_accuracy": 0.7955,
+        "accepted_with_all_expected_sources": "28/30"
+      },
+      {
+        "min_coverage": 0.65,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.8485,
+        "refusal_rate": 0.7727,
+        "balanced_accuracy": 0.8106,
+        "accepted_with_all_expected_sources": "26/28"
+      },
+      {
+        "min_coverage": 0.7,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.7576,
+        "refusal_rate": 0.8182,
+        "balanced_accuracy": 0.7879,
+        "accepted_with_all_expected_sources": "23/25"
+      },
+      {
+        "min_coverage": 0.75,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.7273,
+        "refusal_rate": 0.9091,
+        "balanced_accuracy": 0.8182,
+        "accepted_with_all_expected_sources": "22/24"
+      },
+      {
+        "min_coverage": 0.8,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.5152,
+        "refusal_rate": 0.9545,
+        "balanced_accuracy": 0.7348,
+        "accepted_with_all_expected_sources": "15/17"
+      },
+      {
+        "min_coverage": 0.85,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.303,
+        "refusal_rate": 1.0,
+        "balanced_accuracy": 0.6515,
+        "accepted_with_all_expected_sources": "9/10"
+      },
+      {
+        "min_coverage": 0.9,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.2727,
+        "refusal_rate": 1.0,
+        "balanced_accuracy": 0.6364,
+        "accepted_with_all_expected_sources": "8/9"
+      },
+      {
+        "min_coverage": 0.95,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.2727,
+        "refusal_rate": 1.0,
+        "balanced_accuracy": 0.6364,
+        "accepted_with_all_expected_sources": "8/9"
+      },
+      {
+        "min_coverage": 1.0,
+        "answerable_count": 33,
+        "unanswerable_count": 22,
+        "acceptance_rate": 0.2727,
+        "refusal_rate": 1.0,
+        "balanced_accuracy": 0.6364,
+        "accepted_with_all_expected_sources": "8/9"
+      }
+    ],
+    "caveat": "The generic question words were chosen while reading the missing terms of the whole hard set; test figures are indicative."
   },
   "details": [
     {
       "question": "Comment la backpropagation calcule-t-elle les gradients du reseau ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.328,
       "top_source": "backpropagation",
-      "correct": true
+      "coverage": 1.0,
+      "missing_terms": [],
+      "used_sources": [
+        "backpropagation"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "A quoi sert un embedding pour representer un mot ou un token ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.3217,
       "top_source": "embeddings",
-      "correct": true
+      "coverage": 1.0,
+      "missing_terms": [],
+      "used_sources": [
+        "embeddings",
+        "tokenization"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Comment le mecanisme d'attention utilise-t-il les projections Q, K et V ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.3649,
       "top_source": "attention",
-      "correct": true
+      "coverage": 0.75,
+      "missing_terms": [
+        "utilise"
+      ],
+      "used_sources": [
+        "attention"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Comment un LSTM conserve-t-il l'ordre des mots d'une sequence ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.3218,
       "top_source": "lstm",
-      "correct": true
+      "coverage": 0.75,
+      "missing_terms": [
+        "conserve"
+      ],
+      "used_sources": [
+        "lstm"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "En quoi consiste le fine-tuning d'un modele pre-entraine ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.4181,
       "top_source": "fine_tuning",
-      "correct": true
+      "coverage": 1.0,
+      "missing_terms": [],
+      "used_sources": [
+        "fine_tuning"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Que combine le Retrieval-Augmented Generation pour produire une reponse ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.5174,
       "top_source": "rag",
-      "correct": true
+      "coverage": 0.8333,
+      "missing_terms": [
+        "produire"
+      ],
+      "used_sources": [
+        "rag"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Comment reconnaitre le sur-apprentissage d'un modele ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.2252,
       "top_source": "overfitting",
-      "correct": true
+      "coverage": 0.6667,
+      "missing_terms": [
+        "reconnaitre"
+      ],
+      "used_sources": [
+        "overfitting",
+        "fine_tuning"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Pourquoi les tokenizers BPE et SentencePiece decoupent-ils certains mots en sous-mots ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.4887,
       "top_source": "tokenization",
-      "correct": true
+      "coverage": 1.0,
+      "missing_terms": [],
+      "used_sources": [
+        "tokenization"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Pourquoi XOR necessite-t-il une couche cachee et une non-linearite ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.4817,
       "top_source": "xor",
-      "correct": true
+      "coverage": 0.8333,
+      "missing_terms": [
+        "necessite"
+      ],
+      "used_sources": [
+        "xor"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Quelle accuracy le pipeline Bag of Words plus regression logistique atteint-il avec 5000 avis Allocine ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.663,
       "top_source": "bow_allocine",
-      "correct": true
+      "coverage": 1.0,
+      "missing_terms": [],
+      "used_sources": [
+        "bow_allocine",
+        "camembert_comparison"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Pourquoi un classifieur CamemBERT peut-il faire moins bien que le pipeline BoW plus regression logistique avec peu d'exemples ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.5041,
       "top_source": "camembert_comparison",
-      "correct": true
+      "coverage": 0.625,
+      "missing_terms": [
+        "bow",
+        "peu",
+        "exemples"
+      ],
+      "used_sources": [
+        "camembert_comparison",
+        "bow_allocine"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Comment le mini chatbot RAG local utilise-t-il FAISS sans cle API ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.56,
       "top_source": "rag_local",
-      "correct": true
+      "coverage": 1.0,
+      "missing_terms": [],
+      "used_sources": [
+        "rag_local"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Quelle regle mathematique permet a la backpropagation de remonter de la sortie vers l'entree ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.4595,
       "top_source": "backpropagation",
-      "correct": true
+      "coverage": 0.7143,
+      "missing_terms": [
+        "mathematique",
+        "remonter"
+      ],
+      "used_sources": [
+        "backpropagation"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Quelle mesure peut-on utiliser pour comparer la proximite de deux embeddings ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
-      "predicted_decision": "accept",
+      "predicted_decision": "refuse",
+      "status": "passage_without_answer",
       "top_score": 0.1965,
       "top_source": "embeddings",
-      "correct": true
+      "coverage": 0.4,
+      "missing_terms": [
+        "utiliser",
+        "comparer",
+        "proximite"
+      ],
+      "used_sources": [],
+      "correct": false,
+      "sources_supported": null
     },
     {
       "question": "Quelle formule d'attention fait intervenir Q, K, V et la racine de la dimension ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.3121,
       "top_source": "attention",
-      "correct": true
+      "coverage": 0.6,
+      "missing_terms": [
+        "intervenir",
+        "dimension"
+      ],
+      "used_sources": [
+        "attention"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Quel etat un LSTM maintient-il pendant le traitement d'une sequence mot par mot ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.4027,
       "top_source": "lstm",
-      "correct": true
+      "coverage": 0.8,
+      "missing_terms": [
+        "maintient"
+      ],
+      "used_sources": [
+        "lstm"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Pourquoi utilise-t-on un faible taux d'apprentissage pendant le fine-tuning ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.363,
       "top_source": "fine_tuning",
-      "correct": true
+      "coverage": 0.8333,
+      "missing_terms": [
+        "utilise"
+      ],
+      "used_sources": [
+        "fine_tuning"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Pourquoi un systeme RAG s'appuie-t-il sur des documents reels plutot que sur la seule memoire du modele ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.4921,
       "top_source": "rag",
-      "correct": true
+      "coverage": 1.0,
+      "missing_terms": [],
+      "used_sources": [
+        "rag"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Comment appelle-t-on le cas ou les performances sont bonnes sur le train mais mauvaises sur des donnees jamais vues ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.559,
       "top_source": "overfitting",
-      "correct": true
+      "coverage": 0.7778,
+      "missing_terms": [
+        "appelle",
+        "train"
+      ],
+      "used_sources": [
+        "overfitting"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Comment BPE ou SentencePiece permettent-ils de gerer les mots rares ou inconnus ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.5394,
       "top_source": "tokenization",
-      "correct": true
+      "coverage": 1.0,
+      "missing_terms": [],
+      "used_sources": [
+        "tokenization"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Quelles portes logiques sont faciles a apprendre, contrairement a XOR ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.4099,
       "top_source": "xor",
-      "correct": true
+      "coverage": 0.6667,
+      "missing_terms": [
+        "apprendre",
+        "contrairement"
+      ],
+      "used_sources": [
+        "xor"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Quel modele simple atteint environ 89% d'accuracy avec 5000 avis Allocine ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.4222,
       "top_source": "bow_allocine",
-      "correct": true
+      "coverage": 0.7778,
+      "missing_terms": [
+        "modele",
+        "simple"
+      ],
+      "used_sources": [
+        "bow_allocine",
+        "camembert_comparison"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Quelle partie de CamemBERT doit encore apprendre quand on dispose de peu d'exemples et d'une seule epoch ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
-      "predicted_decision": "accept",
+      "predicted_decision": "refuse",
+      "status": "passage_without_answer",
       "top_score": 0.1829,
       "top_source": "camembert_comparison",
-      "correct": true
+      "coverage": 0.125,
+      "missing_terms": [
+        "partie",
+        "apprendre",
+        "dispose",
+        "peu",
+        "exemples",
+        "seule",
+        "epoch"
+      ],
+      "used_sources": [],
+      "correct": false,
+      "sources_supported": null
     },
     {
       "question": "Quel type de reponse le mini chatbot local produit-il lorsqu'aucune cle API n'est disponible ?",
-      "scope": "in_scope",
+      "category": "in_scope",
+      "split": "calibration",
       "expected_decision": "accept",
       "predicted_decision": "accept",
+      "status": "answered",
       "top_score": 0.4631,
       "top_source": "rag_local",
-      "correct": true
+      "coverage": 0.7778,
+      "missing_terms": [
+        "aucune",
+        "disponible"
+      ],
+      "used_sources": [
+        "rag_local"
+      ],
+      "correct": true,
+      "sources_supported": true
     },
     {
       "question": "Quel est le prix du Bitcoin aujourd'hui ?",
-      "scope": "out_of_scope",
+      "category": "out_of_scope",
+      "split": "calibration",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
+      "status": "no_passage",
       "top_score": 0.0741,
       "top_source": "tokenization",
-      "correct": true
+      "coverage": 0.0,
+      "missing_terms": [
+        "prix",
+        "bitcoin",
+        "aujourd",
+        "hui"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
     },
     {
       "question": "Quel temps fera-t-il demain a Paris ?",
-      "scope": "out_of_scope",
+      "category": "out_of_scope",
+      "split": "calibration",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
+      "status": "no_passage",
       "top_score": 0.0738,
       "top_source": "overfitting",
-      "correct": true
+      "coverage": 0.0,
+      "missing_terms": [
+        "temps",
+        "fera",
+        "demain",
+        "paris"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
     },
     {
       "question": "Comment preparer un gateau au chocolat ?",
-      "scope": "out_of_scope",
+      "category": "out_of_scope",
+      "split": "calibration",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
+      "status": "no_passage",
       "top_score": 0.0875,
       "top_source": "tokenization",
-      "correct": true
+      "coverage": 0.0,
+      "missing_terms": [
+        "preparer",
+        "gateau",
+        "chocolat"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
     },
     {
       "question": "A quelle heure part le prochain train pour Lyon ?",
-      "scope": "out_of_scope",
+      "category": "out_of_scope",
+      "split": "calibration",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
+      "status": "no_passage",
       "top_score": 0.1573,
       "top_source": "embeddings",
-      "correct": true
+      "coverage": 0.0,
+      "missing_terms": [
+        "heure",
+        "part",
+        "prochain",
+        "train",
+        "lyon"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
     },
     {
       "question": "Quel est le score du dernier match de football ?",
-      "scope": "out_of_scope",
+      "category": "out_of_scope",
+      "split": "calibration",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
+      "status": "no_passage",
       "top_score": 0.1555,
       "top_source": "attention",
-      "correct": true
+      "coverage": 0.0,
+      "missing_terms": [
+        "score",
+        "dernier",
+        "match",
+        "football"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
     },
     {
       "question": "Qui est le president actuel de la France ?",
-      "scope": "out_of_scope",
+      "category": "out_of_scope",
+      "split": "calibration",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
+      "status": "no_passage",
       "top_score": 0.1018,
       "top_source": "backpropagation",
-      "correct": true
+      "coverage": 0.0,
+      "missing_terms": [
+        "president",
+        "actuel",
+        "france"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
     },
     {
       "question": "Quelle est la derniere version stable de Python ?",
-      "scope": "out_of_scope",
+      "category": "out_of_scope",
+      "split": "calibration",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
+      "status": "no_passage",
       "top_score": 0.1359,
       "top_source": "backpropagation",
-      "correct": true
+      "coverage": 0.0,
+      "missing_terms": [
+        "derniere",
+        "version",
+        "stable",
+        "python"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
     },
     {
       "question": "Quel traitement prendre contre une migraine ?",
-      "scope": "out_of_scope",
+      "category": "out_of_scope",
+      "split": "calibration",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
+      "status": "no_passage",
       "top_score": 0.1381,
       "top_source": "camembert_comparison",
-      "correct": true
+      "coverage": 0.0,
+      "missing_terms": [
+        "traitement",
+        "prendre",
+        "migraine"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
     },
     {
       "question": "Comment regler l'ouverture d'un appareil photo ?",
-      "scope": "out_of_scope",
+      "category": "out_of_scope",
+      "split": "calibration",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
+      "status": "no_passage",
       "top_score": 0.0823,
       "top_source": "lstm",
-      "correct": true
+      "coverage": 0.0,
+      "missing_terms": [
+        "regler",
+        "ouverture",
+        "appareil",
+        "photo"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
     },
     {
       "question": "Quand faut-il planter des tomates dans un jardin ?",
-      "scope": "out_of_scope",
+      "category": "out_of_scope",
+      "split": "calibration",
       "expected_decision": "refuse",
       "predicted_decision": "refuse",
+      "status": "no_passage",
       "top_score": 0.1464,
       "top_source": "overfitting",
-      "correct": true
+      "coverage": 0.0,
+      "missing_terms": [
+        "planter",
+        "tomates",
+        "jardin"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
+    },
+    {
+      "question": "Combien de parametres et quelle taille de vocabulaire a CamemBERT ?",
+      "category": "near_scope_unanswerable",
+      "split": "calibration",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "status": "passage_without_answer",
+      "top_score": 0.2982,
+      "top_source": "camembert_comparison",
+      "coverage": 0.25,
+      "missing_terms": [
+        "parametres",
+        "taille",
+        "vocabulaire"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
+    },
+    {
+      "question": "Sur quel GPU CamemBERT a-t-il ete entraine pour la comparaison Allocine ?",
+      "category": "near_scope_unanswerable",
+      "split": "test",
+      "expected_decision": "refuse",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.3692,
+      "top_source": "camembert_comparison",
+      "coverage": 0.8,
+      "missing_terms": [
+        "gpu"
+      ],
+      "used_sources": [
+        "camembert_comparison"
+      ],
+      "correct": false,
+      "sources_supported": null
+    },
+    {
+      "question": "Quel taux d'apprentissage exact a ete utilise pour le fine-tuning de CamemBERT ?",
+      "category": "near_scope_unanswerable",
+      "split": "calibration",
+      "expected_decision": "refuse",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.3273,
+      "top_source": "fine_tuning",
+      "coverage": 0.7143,
+      "missing_terms": [
+        "exact",
+        "utilise"
+      ],
+      "used_sources": [
+        "fine_tuning",
+        "camembert_comparison"
+      ],
+      "correct": false,
+      "sources_supported": null
+    },
+    {
+      "question": "Combien de couches cachees comporte le reseau XOR de la phase 1 ?",
+      "category": "near_scope_unanswerable",
+      "split": "test",
+      "expected_decision": "refuse",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.3211,
+      "top_source": "xor",
+      "coverage": 0.8333,
+      "missing_terms": [
+        "comporte"
+      ],
+      "used_sources": [
+        "xor"
+      ],
+      "correct": false,
+      "sources_supported": null
+    },
+    {
+      "question": "Quelle dimension ont les embeddings utilises dans le projet ?",
+      "category": "near_scope_unanswerable",
+      "split": "calibration",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "status": "passage_without_answer",
+      "top_score": 0.1682,
+      "top_source": "rag_local",
+      "coverage": 0.3333,
+      "missing_terms": [
+        "dimension",
+        "embeddings"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
+    },
+    {
+      "question": "Combien de tetes d'attention utilise le Transformer du projet ?",
+      "category": "near_scope_unanswerable",
+      "split": "test",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "status": "passage_without_answer",
+      "top_score": 0.1828,
+      "top_source": "rag_local",
+      "coverage": 0.5,
+      "missing_terms": [
+        "tetes",
+        "transformer"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
+    },
+    {
+      "question": "Combien de documents contient l'index FAISS du chatbot RAG ?",
+      "category": "near_scope_unanswerable",
+      "split": "calibration",
+      "expected_decision": "refuse",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.3538,
+      "top_source": "rag_local",
+      "coverage": 0.6667,
+      "missing_terms": [
+        "contient",
+        "index"
+      ],
+      "used_sources": [
+        "rag_local"
+      ],
+      "correct": false,
+      "sources_supported": null
+    },
+    {
+      "question": "Quelle est la taille du vocabulaire SentencePiece de CamemBERT ?",
+      "category": "near_scope_unanswerable",
+      "split": "test",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "status": "passage_without_answer",
+      "top_score": 0.2381,
+      "top_source": "camembert_comparison",
+      "coverage": 0.25,
+      "missing_terms": [
+        "taille",
+        "vocabulaire",
+        "sentencepiece"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
+    },
+    {
+      "question": "Quel est le F1 macro de la regression logistique sur Allocine ?",
+      "category": "near_scope_unanswerable",
+      "split": "calibration",
+      "expected_decision": "refuse",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.5203,
+      "top_source": "bow_allocine",
+      "coverage": 0.6,
+      "missing_terms": [
+        "f1",
+        "macro"
+      ],
+      "used_sources": [
+        "bow_allocine",
+        "camembert_comparison"
+      ],
+      "correct": false,
+      "sources_supported": null
+    },
+    {
+      "question": "Combien d'epoques a dure l'entrainement du LSTM ?",
+      "category": "near_scope_unanswerable",
+      "split": "test",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "status": "passage_without_answer",
+      "top_score": 0.1781,
+      "top_source": "overfitting",
+      "coverage": 0.25,
+      "missing_terms": [
+        "epoques",
+        "dure",
+        "lstm"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
+    },
+    {
+      "question": "Quel optimiseur est utilise avec la backpropagation dans la phase 1 ?",
+      "category": "near_scope_unanswerable",
+      "split": "calibration",
+      "expected_decision": "refuse",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.2021,
+      "top_source": "backpropagation",
+      "coverage": 0.75,
+      "missing_terms": [
+        "optimiseur"
+      ],
+      "used_sources": [
+        "backpropagation",
+        "rag_local"
+      ],
+      "correct": false,
+      "sources_supported": null
+    },
+    {
+      "question": "Quelle valeur de dropout limite le sur-apprentissage dans le projet ?",
+      "category": "near_scope_unanswerable",
+      "split": "test",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "status": "passage_without_answer",
+      "top_score": 0.1612,
+      "top_source": "overfitting",
+      "coverage": 0.25,
+      "missing_terms": [
+        "valeur",
+        "dropout",
+        "limite"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
+    },
+    {
+      "question": "Combien de temps a dure l'entrainement de CamemBERT sur Allocine ?",
+      "category": "near_scope_unanswerable",
+      "split": "calibration",
+      "expected_decision": "refuse",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.3968,
+      "top_source": "camembert_comparison",
+      "coverage": 0.6,
+      "missing_terms": [
+        "temps",
+        "dure"
+      ],
+      "used_sources": [
+        "camembert_comparison"
+      ],
+      "correct": false,
+      "sources_supported": null
+    },
+    {
+      "question": "Quel modele d'embeddings semantiques utilise le chatbot RAG local ?",
+      "category": "near_scope_unanswerable",
+      "split": "test",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "status": "passage_without_answer",
+      "top_score": 0.3259,
+      "top_source": "rag_local",
+      "coverage": 0.5714,
+      "missing_terms": [
+        "modele",
+        "embeddings",
+        "semantiques"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
+    },
+    {
+      "question": "Combien de questions contient le jeu d'evaluation du RAG ?",
+      "category": "near_scope_unanswerable",
+      "split": "calibration",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "status": "passage_without_answer",
+      "top_score": 0.1949,
+      "top_source": "rag",
+      "coverage": 0.2,
+      "missing_terms": [
+        "questions",
+        "contient",
+        "jeu",
+        "evaluation"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
+    },
+    {
+      "question": "Quelle precision@3 obtient la recherche du RAG local ?",
+      "category": "near_scope_unanswerable",
+      "split": "test",
+      "expected_decision": "refuse",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.1878,
+      "top_source": "rag_local",
+      "coverage": 0.6,
+      "missing_terms": [
+        "precision@3",
+        "obtient"
+      ],
+      "used_sources": [
+        "rag_local",
+        "rag"
+      ],
+      "correct": false,
+      "sources_supported": null
+    },
+    {
+      "question": "Quelle fonction d'activation utilise la couche cachee du reseau XOR ?",
+      "category": "near_scope_unanswerable",
+      "split": "calibration",
+      "expected_decision": "refuse",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.2727,
+      "top_source": "xor",
+      "coverage": 0.7143,
+      "missing_terms": [
+        "activation",
+        "utilise"
+      ],
+      "used_sources": [
+        "xor",
+        "backpropagation"
+      ],
+      "correct": false,
+      "sources_supported": null
+    },
+    {
+      "question": "Quel est le rappel de CamemBERT sur les avis negatifs d'Allocine ?",
+      "category": "near_scope_unanswerable",
+      "split": "test",
+      "expected_decision": "refuse",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.3748,
+      "top_source": "camembert_comparison",
+      "coverage": 0.6,
+      "missing_terms": [
+        "rappel",
+        "negatifs"
+      ],
+      "used_sources": [
+        "camembert_comparison"
+      ],
+      "correct": false,
+      "sources_supported": null
+    },
+    {
+      "question": "Combien d'avis de test contient l'echantillon Allocine de la phase 2 ?",
+      "category": "near_scope_unanswerable",
+      "split": "calibration",
+      "expected_decision": "refuse",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.3099,
+      "top_source": "bow_allocine",
+      "coverage": 0.8333,
+      "missing_terms": [
+        "contient"
+      ],
+      "used_sources": [
+        "bow_allocine",
+        "camembert_comparison"
+      ],
+      "correct": false,
+      "sources_supported": null
+    },
+    {
+      "question": "Quelle taille de lot est utilisee pour le fine-tuning de CamemBERT ?",
+      "category": "near_scope_unanswerable",
+      "split": "test",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "status": "passage_without_answer",
+      "top_score": 0.2657,
+      "top_source": "camembert_comparison",
+      "coverage": 0.5,
+      "missing_terms": [
+        "taille",
+        "lot",
+        "utilisee"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
+    },
+    {
+      "question": "Qui a propose le mecanisme d'attention et en quelle annee ?",
+      "category": "near_scope_unanswerable",
+      "split": "calibration",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "status": "passage_without_answer",
+      "top_score": 0.31,
+      "top_source": "attention",
+      "coverage": 0.5,
+      "missing_terms": [
+        "propose",
+        "annee"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
+    },
+    {
+      "question": "Quelle longueur maximale de sequence utilise le LSTM ?",
+      "category": "near_scope_unanswerable",
+      "split": "test",
+      "expected_decision": "refuse",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.2327,
+      "top_source": "lstm",
+      "coverage": 0.6,
+      "missing_terms": [
+        "longueur",
+        "maximale"
+      ],
+      "used_sources": [
+        "lstm"
+      ],
+      "correct": false,
+      "sources_supported": null
+    },
+    {
+      "question": "Combien de sous-mots contient le vocabulaire BPE du projet ?",
+      "category": "near_scope_unanswerable",
+      "split": "calibration",
+      "expected_decision": "refuse",
+      "predicted_decision": "refuse",
+      "status": "passage_without_answer",
+      "top_score": 0.2779,
+      "top_source": "tokenization",
+      "coverage": 0.3333,
+      "missing_terms": [
+        "contient",
+        "vocabulaire"
+      ],
+      "used_sources": [],
+      "correct": true,
+      "sources_supported": null
+    },
+    {
+      "question": "Quelle accuracy atteint le LSTM sur Allocine ?",
+      "category": "near_scope_unanswerable",
+      "split": "test",
+      "expected_decision": "refuse",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.2374,
+      "top_source": "bow_allocine",
+      "coverage": 0.75,
+      "missing_terms": [
+        "lstm"
+      ],
+      "used_sources": [
+        "bow_allocine",
+        "camembert_comparison"
+      ],
+      "correct": false,
+      "sources_supported": null
+    },
+    {
+      "question": "Pourquoi XOR a-t-il besoin d'une couche cachee ?",
+      "category": "paraphrase",
+      "split": "calibration",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.3772,
+      "top_source": "xor",
+      "coverage": 0.75,
+      "missing_terms": [
+        "besoin"
+      ],
+      "used_sources": [
+        "xor"
+      ],
+      "correct": true,
+      "sources_supported": true
+    },
+    {
+      "question": "Quelle accuracy obtient CamemBERT avec 200 avis d'entrainement ?",
+      "category": "paraphrase",
+      "split": "test",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.4577,
+      "top_source": "camembert_comparison",
+      "coverage": 0.8333,
+      "missing_terms": [
+        "obtient"
+      ],
+      "used_sources": [
+        "camembert_comparison",
+        "bow_allocine"
+      ],
+      "correct": true,
+      "sources_supported": true
+    },
+    {
+      "question": "Pourquoi garder un faible taux d'apprentissage pendant le fine-tuning ?",
+      "category": "paraphrase",
+      "split": "calibration",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.3861,
+      "top_source": "fine_tuning",
+      "coverage": 0.8333,
+      "missing_terms": [
+        "garder"
+      ],
+      "used_sources": [
+        "fine_tuning"
+      ],
+      "correct": true,
+      "sources_supported": true
+    },
+    {
+      "question": "Comment un tokenizer gere-t-il un mot rare ?",
+      "category": "paraphrase",
+      "split": "test",
+      "expected_decision": "accept",
+      "predicted_decision": "refuse",
+      "status": "passage_without_answer",
+      "top_score": 0.2355,
+      "top_source": "tokenization",
+      "coverage": 0.3333,
+      "missing_terms": [
+        "gere",
+        "rare"
+      ],
+      "used_sources": [],
+      "correct": false,
+      "sources_supported": null
+    },
+    {
+      "question": "A quoi reconnait-on qu'un modele sur-apprend ?",
+      "category": "paraphrase",
+      "split": "calibration",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.1745,
+      "top_source": "rag",
+      "coverage": 0.6667,
+      "missing_terms": [
+        "reconnait"
+      ],
+      "used_sources": [
+        "rag",
+        "overfitting"
+      ],
+      "correct": true,
+      "sources_supported": true
+    },
+    {
+      "question": "Comment mesure-t-on la proximite entre deux embeddings ?",
+      "category": "paraphrase",
+      "split": "test",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.1828,
+      "top_source": "embeddings",
+      "coverage": 0.6667,
+      "missing_terms": [
+        "proximite"
+      ],
+      "used_sources": [
+        "embeddings"
+      ],
+      "correct": true,
+      "sources_supported": true
+    },
+    {
+      "question": "Le chatbot RAG de la phase 4 a-t-il besoin d'une cle API ?",
+      "category": "paraphrase",
+      "split": "calibration",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.3623,
+      "top_source": "rag_local",
+      "coverage": 0.8333,
+      "missing_terms": [
+        "besoin"
+      ],
+      "used_sources": [
+        "rag_local"
+      ],
+      "correct": true,
+      "sources_supported": true
+    },
+    {
+      "question": "Dans quel sens la backpropagation parcourt-elle les couches du reseau ?",
+      "category": "paraphrase",
+      "split": "test",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.2879,
+      "top_source": "backpropagation",
+      "coverage": 0.6,
+      "missing_terms": [
+        "sens",
+        "parcourt"
+      ],
+      "used_sources": [
+        "backpropagation"
+      ],
+      "correct": true,
+      "sources_supported": true
+    },
+    {
+      "question": "Quelle formule utilise le mecanisme d'attention ?",
+      "category": "paraphrase",
+      "split": "calibration",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.3433,
+      "top_source": "attention",
+      "coverage": 0.75,
+      "missing_terms": [
+        "utilise"
+      ],
+      "used_sources": [
+        "attention"
+      ],
+      "correct": true,
+      "sources_supported": true
+    },
+    {
+      "question": "Quelle accuracy atteint la regression logistique avec 5000 avis ?",
+      "category": "paraphrase",
+      "split": "test",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.5478,
+      "top_source": "bow_allocine",
+      "coverage": 1.0,
+      "missing_terms": [],
+      "used_sources": [
+        "bow_allocine",
+        "camembert_comparison"
+      ],
+      "correct": true,
+      "sources_supported": true
+    },
+    {
+      "question": "Pourquoi un LSTM tient-il compte de l'ordre des mots ?",
+      "category": "paraphrase",
+      "split": "calibration",
+      "expected_decision": "accept",
+      "predicted_decision": "refuse",
+      "status": "passage_without_answer",
+      "top_score": 0.2485,
+      "top_source": "lstm",
+      "coverage": 0.5,
+      "missing_terms": [
+        "tient",
+        "compte"
+      ],
+      "used_sources": [],
+      "correct": false,
+      "sources_supported": null
+    },
+    {
+      "question": "Sur quoi s'appuient les reponses generees par un RAG ?",
+      "category": "paraphrase",
+      "split": "test",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.3578,
+      "top_source": "rag",
+      "coverage": 1.0,
+      "missing_terms": [],
+      "used_sources": [
+        "rag"
+      ],
+      "correct": true,
+      "sources_supported": true
+    },
+    {
+      "question": "Quelle accuracy obtiennent la regression logistique avec 5000 avis et CamemBERT avec 200 avis sur Allocine ?",
+      "category": "multi_source",
+      "split": "calibration",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.4679,
+      "top_source": "camembert_comparison",
+      "coverage": 0.8889,
+      "missing_terms": [
+        "obtiennent"
+      ],
+      "used_sources": [
+        "camembert_comparison",
+        "bow_allocine"
+      ],
+      "correct": true,
+      "sources_supported": true
+    },
+    {
+      "question": "Comment un LSTM traite-t-il une sequence et comment l'attention calcule-t-elle ses scores ?",
+      "category": "multi_source",
+      "split": "test",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.2252,
+      "top_source": "attention",
+      "coverage": 1.0,
+      "missing_terms": [],
+      "used_sources": [
+        "attention",
+        "lstm"
+      ],
+      "correct": true,
+      "sources_supported": true
+    },
+    {
+      "question": "Que combine le RAG et que fait le chatbot RAG local de la phase 4 ?",
+      "category": "multi_source",
+      "split": "calibration",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.3225,
+      "top_source": "rag_local",
+      "coverage": 0.8,
+      "missing_terms": [
+        "combine"
+      ],
+      "used_sources": [
+        "rag_local"
+      ],
+      "correct": true,
+      "sources_supported": false
+    },
+    {
+      "question": "Qu'est-ce qu'un embedding et comment un tokenizer decoupe-t-il le texte ?",
+      "category": "multi_source",
+      "split": "test",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.2153,
+      "top_source": "tokenization",
+      "coverage": 0.75,
+      "missing_terms": [
+        "embedding"
+      ],
+      "used_sources": [
+        "tokenization"
+      ],
+      "correct": true,
+      "sources_supported": false
+    },
+    {
+      "question": "En quoi consiste le fine-tuning et qu'est-ce que le sur-apprentissage ?",
+      "category": "multi_source",
+      "split": "calibration",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.3454,
+      "top_source": "fine_tuning",
+      "coverage": 1.0,
+      "missing_terms": [],
+      "used_sources": [
+        "fine_tuning"
+      ],
+      "correct": true,
+      "sources_supported": false
+    },
+    {
+      "question": "Comment la backpropagation calcule-t-elle les gradients et pourquoi XOR demande-t-il une couche cachee ?",
+      "category": "multi_source",
+      "split": "test",
+      "expected_decision": "accept",
+      "predicted_decision": "accept",
+      "status": "answered",
+      "top_score": 0.3101,
+      "top_source": "backpropagation",
+      "coverage": 0.8571,
+      "missing_terms": [
+        "demande"
+      ],
+      "used_sources": [
+        "backpropagation",
+        "xor"
+      ],
+      "correct": true,
+      "sources_supported": true
     }
   ]
 }
