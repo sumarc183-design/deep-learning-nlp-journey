@@ -24,6 +24,7 @@ python phase3_transformers/exercices/01_multi_head_attention_numpy.py
 python phase3_transformers/src/02_fine_tuning_camembert.py
 python phase3_transformers/src/02_fine_tuning_camembert.py --epochs 20 --metrics-output reports/camembert_metrics.json --save-confusion-matrix reports/figures/camembert_confusion_matrix.png
 python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py --max-train 200 --max-validation 100 --max-test 200 --epochs 3 --metrics-output reports/allocine_model_comparison.json --save-figure reports/figures/allocine_model_comparison.png
+python phase3_transformers/exercices/03_allocine_seed_study.py --train-sizes 200 1000 --seeds 42 43 44
 ```
 
 ## Key takeaways
@@ -44,3 +45,8 @@ reaches `0.905` accuracy and `0.904` macro F1, against `0.775` and `0.772` for
 the BoW + logistic regression pipeline. The real evaluation is more informative
 than the perfect score on the small corpus, even though this sample remains
 modest.
+
+`exercices/03_allocine_seed_study.py` repeats this comparison over several
+seeds and two training sizes on 1,000 fixed test reviews. The gain of
+CamemBERT averages `+0.181` with 200 training reviews (5 seeds) and `+0.092`
+with 1,000 (3 seeds); every run's paired bootstrap interval is above zero.

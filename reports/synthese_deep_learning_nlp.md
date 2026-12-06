@@ -86,6 +86,9 @@ Important experiment:
 - on Allociné with 200 training reviews and 3 epochs, CamemBERT reaches 90.5%
   accuracy and 0.904 macro F1 on 200 test reviews, against 77.5% and 0.772 for
   the BoW + logistic regression pipeline;
+- over several seeds on 1,000 fixed test reviews, the gain stays positive in
+  every run: +18.1 points on average with 200 training reviews, +9.2 with
+  1,000, as BoW improves much more with more data;
 - a more powerful model often needs more data, more time and finer tuning.
 
 ## Phase 4 - RAG

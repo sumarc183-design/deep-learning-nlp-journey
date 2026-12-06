@@ -229,8 +229,8 @@ valid questions first.
 ### Measure the CamemBERT gain over several seeds
 
 **Decision**: keep the published one-run comparison on Allociné, and add a
-study over five seeds and two training sizes on a fixed 1,000-review test
-sample, with pinned Hugging Face revisions, the indices of every example,
+study over two training sizes (five seeds with 200 reviews, three with
+1,000) on a fixed 1,000-review test sample, with pinned Hugging Face revisions, the indices of every example,
 per-example predictions and a paired bootstrap interval.
 
 **Why**: one run with 200 training reviews and one seed cannot say how much
@@ -238,3 +238,7 @@ of the 13-point gain depends on the sample or the seed.
 
 **Rejected alternative**: rerun only the original configuration with more
 seeds. The training size matters as much as the seed for this comparison.
+
+**Result**: the gain stays positive in every run, `+0.181` on average with
+200 training reviews and `+0.092` with 1,000. Only three seeds were run
+with 1,000 reviews, as each run takes about 50 to 75 minutes on CPU.

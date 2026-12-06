@@ -18,6 +18,18 @@ documentation are in English.
 [Limitations](docs/limitations.md) · [Technical decisions](docs/decisions.md) ·
 [Roadmap](docs/roadmap.md)
 
+## At a glance
+
+- **Sentiment on Allociné**: fine-tuned CamemBERT beats a Bag of Words +
+  logistic regression pipeline in every run of a multi-seed study on 1,000
+  test reviews: `+0.181` accuracy on average with 200 training reviews,
+  `+0.092` with 1,000.
+- **Local RAG**: TF-IDF + FAISS retrieval with an extractive answer, no LLM
+  and no API key. It refuses the 10 off-topic questions, accepts 22 of the 24
+  known ones, and refuses half of the near-scope questions it cannot answer.
+- **Reproducible**: versioned metrics and figures, offline tests in CI on
+  Python 3.11 to 3.13, and an online demo.
+
 ## Quick demo
 
 These commands work in PowerShell, Bash and zsh from the repository root:
@@ -49,7 +61,7 @@ RAG without an API key and reproduce its annotated metrics.
 - [x] Reference pipeline: Bag of Words representation + logistic regression classifier (`phase2_nlp_classique/src/01_bag_of_words_baseline.py`)
 - [x] Embeddings learnt from scratch (`phase2_nlp_classique/src/02_embeddings_explained.py`)
 - [x] LSTM for text classification (`phase2_nlp_classique/src/03_lstm_classification.py`)
-- [x] Exercise: replace the small corpus with Allociné
+- [x] Exercise: replace the small corpus with Allociné ([dataset exploration notebook](phase2_nlp_classique/notebooks/exploration_dataset.ipynb))
 - [x] Exercise: compare unigrams and bigrams
 
 ### Phase 3 - Transformers and fine-tuning
@@ -253,6 +265,24 @@ test, a gain of 13 accuracy points. Its matrix `[[99, 12], [7, 82]]`
 corresponds to 181 reviews out of 200 correctly classified.
 
 ![Comparison of the BoW pipeline with the CamemBERT classifier on Allociné](reports/figures/allocine_model_comparison.png)
+
+The published comparison is a single run. A follow-up study
+([script](phase3_transformers/exercices/03_allocine_seed_study.py),
+[report](reports/allocine_seed_study.json)) repeats it on one fixed sample of
+1,000 test reviews, whose first 200 are the published test reviews: five seeds
+with 200 training reviews, three with 1,000, pinned dataset and model
+revisions, and a paired bootstrap interval for each run. CamemBERT wins every
+run, and every 95% interval stays above zero:
+
+| Training reviews | Runs | BoW accuracy | CamemBERT accuracy | Gain of CamemBERT |
+|---:|---:|---:|---:|---|
+| 200 | 5 | `0.722` (sd `0.033`) | `0.903` (sd `0.008`) | `+0.181` (`+0.154` to `+0.216`) |
+| 1,000 | 3 | `0.836` (sd `0.014`) | `0.928` (sd `0.005`) | `+0.092` (`+0.079` to `+0.100`) |
+
+The gain halves from 200 to 1,000 training reviews, because BoW benefits far
+more from the extra data; BoW also varies much more from one seed to another.
+
+![CamemBERT gain over BoW across seeds and training sizes](reports/figures/allocine_seed_study.png)
 
 ![Offline RAG retrieval metrics](reports/figures/rag_retrieval_metrics.png)
 

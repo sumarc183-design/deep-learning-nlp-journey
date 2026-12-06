@@ -30,6 +30,7 @@ not prove production performance or generalisation to large real-world data.
 | CamemBERT | Test accuracy / macro F1 | 1.000 / 1.000 | 20 final test sentences, matrix `[[10, 0], [0, 10]]` |
 | Allociné - BoW + logistic regression pipeline | Accuracy / macro F1 | 0.775 / 0.772 | 200 train, 200 final test |
 | Allociné - fine-tuned CamemBERT classifier | Accuracy / macro F1 | 0.905 / 0.904 | 200 train, 100 validation, 200 final test |
+| Allociné - gain of CamemBERT over BoW, multi-seed | Mean accuracy difference | +0.181 / +0.092 | 200 / 1,000 train, 5 / 3 seeds, 1,000 test |
 | RAG retrieval | Precision@3 | 0.333 | One relevant source out of 3 results |
 | RAG retrieval | Recall@3 / MRR | 1.000 / 1.000 | 24 questions, right source always first |
 | RAG refusal | Valid acceptance | 0.917 | 22 of 24 known questions |
@@ -92,7 +93,10 @@ degradation of the validation.
 200 test reviews. The CamemBERT classifier is tracked on 100 separate
 validation reviews. The BoW + logistic regression pipeline reaches `0.775`
 accuracy and the CamemBERT classifier `0.905`; the CamemBERT matrix
-`[[99, 12], [7, 82]]` shows 19 errors out of 200 reviews.
+`[[99, 12], [7, 82]]` shows 19 errors out of 200 reviews. A multi-seed study
+on 1,000 fixed test reviews confirms the gain in every run: `+0.181` on
+average with 200 training reviews (5 seeds) and `+0.092` with 1,000 (3
+seeds), each with a 95% paired bootstrap interval above zero.
 
 ## Accepted limitations
 
@@ -105,8 +109,8 @@ accuracy and the CamemBERT classifier `0.905`; the CamemBERT matrix
   answer, and its test figures are indicative (21 questions).
 - Lexical retrieval stays less robust to synonyms with no word or character
   overlap than a good semantic embedding model.
-- The Allociné experiment brings real evidence, but 200 training reviews and a
-  single seed are not enough to estimate performance finely.
+- The Allociné study stays far from the full corpus: at most 1,000 training
+  reviews, 3 to 5 seeds and 1,000 test reviews, on CPU with 3 epochs.
 - The Hugging Face trainings are slow on CPU and absent from CI to avoid heavy
   downloads.
 - Generation with an external LLM depends on an API key with credit; the main

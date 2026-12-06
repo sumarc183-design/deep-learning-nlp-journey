@@ -48,7 +48,8 @@ baselines.
 - embeddings learnt from scratch need more data to be stable;
 - the LSTM can be sensitive to the corpus size, padding, number of epochs and
   learning rate;
-- scores on small Allociné samples can vary a lot.
+- scores on small Allociné samples can vary a lot: with 200 training reviews,
+  the BoW accuracy ranges from 0.675 to 0.756 across five seeds.
 
 **Key takeaways**:
 - a simple baseline can be very strong;
@@ -84,8 +85,8 @@ pre-trained model.
 
 **To improve**:
 - compare several training set sizes;
-- repeat the Allociné experiment over several seeds and more than 200
-  reviews;
+- go beyond 1,000 training reviews and three seeds on Allociné (the
+  multi-seed study stops there on CPU);
 - save the fine-tuned models clearly or explain why they are not versioned.
 
 ## Phase 4 - RAG
@@ -147,7 +148,7 @@ pre-trained model.
 ## To do before a more solid version
 
 - Progressively extend the tests of the important teaching functions.
-- Increase the number of seeds to estimate the spread more finely.
+- Increase the number of seeds with 1,000 training reviews (three so far).
 - Centralise the results further in report files.
 - Add multi-source questions and recalibrate the threshold on more data.
 - Keep the pinned versions up to date when dependencies are upgraded.

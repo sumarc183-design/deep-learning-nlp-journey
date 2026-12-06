@@ -30,6 +30,8 @@ they automate and compare each approach with a simpler baseline.
 - JSON history and CamemBERT curves published for the 20 epochs.
 - Comparison on real Allociné data: CamemBERT classifier `0.905` against the BoW + logistic regression pipeline `0.775`
   accuracy on a shared final test of 200 reviews.
+- Multi-seed Allociné study on 1,000 fixed test reviews: CamemBERT gains `+0.181` accuracy on average with 200 training
+  reviews (5 seeds) and `+0.092` with 1,000 (3 seeds), with a paired bootstrap interval above zero in every run.
 - GitHub Actions with minimal dependencies, with no model download.
 - Full and light CI environments with pinned dependency versions.
 - 24 annotated RAG questions and 12 documents with stable identifiers.

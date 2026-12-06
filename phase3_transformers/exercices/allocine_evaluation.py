@@ -134,3 +134,43 @@ def paired_bootstrap_difference(
         "only_b_correct": int((correct_b & ~correct_a).sum()),
         "n_resamples": n_resamples,
     }
+
+
+def save_seed_study_figure(report: dict, output_path: Path) -> None:
+    """Accuracy difference (CamemBERT minus BoW) of each run with its paired
+    bootstrap interval, grouped by training size."""
+    import matplotlib.pyplot as plt
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    runs = sorted(report["runs"], key=lambda run: (run["train_size"], run["seed"]))
+    sizes = sorted({run["train_size"] for run in runs})
+    fig, ax = plt.subplots(figsize=(9, 4.8))
+    for position, size in enumerate(sizes):
+        selected = [run for run in runs if run["train_size"] == size]
+        offsets = np.linspace(-0.25, 0.25, len(selected)) if len(selected) > 1 else [0.0]
+        for offset, run in zip(offsets, selected):
+            boot = run["paired_bootstrap"]
+            ax.errorbar(
+                position + offset,
+                boot["difference"],
+                yerr=[[boot["difference"] - boot["ci95_low"]], [boot["ci95_high"] - boot["difference"]]],
+                fmt="o", color="#2563EB", ecolor="#93C5FD", capsize=3,
+            )
+        mean = report["summary_by_train_size"][str(size)]["difference_mean"]
+        ax.hlines(mean, position - 0.35, position + 0.35, colors="#B45309", linestyles="--")
+        ax.annotate(f"mean {mean:+.3f}", (position + 0.35, mean), xytext=(4, -3),
+                    textcoords="offset points", color="#B45309", fontsize=9)
+    ax.axhline(0, color="#6B7280", linewidth=0.8)
+    ax.set_xticks(range(len(sizes)), [f"{size} training reviews" for size in sizes])
+    ax.set_ylabel("Accuracy difference (CamemBERT − BoW)")
+    ax.grid(axis="y", color="#E5E7EB", linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout(rect=(0, 0, 1, 0.84))
+    left = ax.get_position().x0
+    fig.suptitle("CamemBERT gain over BoW on Allociné", x=left, y=0.97, ha="left",
+                 fontsize=16, weight="bold")
+    fig.text(left, 0.89, f"One point per seed · 95% paired bootstrap interval · same "
+             f"{report['configuration']['test_size']} test reviews", color="#4B5563", fontsize=10)
+    fig.savefig(output_path, dpi=160, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
