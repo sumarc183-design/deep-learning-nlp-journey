@@ -12,8 +12,13 @@ and keeps everything needed to recompute the figures:
 
 The first 200 test reviews are the same as in the published comparison
 (same shuffle, seed 42). Each seed changes both the training sample and the
-training randomness. Results of finished runs are kept in
-reports/allocine_seed_study_runs/ so that an interrupted study resumes.
+training randomness, so the study cannot tell their effects apart. The
+bootstrap interval of a run covers the choice of the test reviews only; the
+standard deviation between runs covers the sample and the training.
+
+Results of finished runs are kept in reports/allocine_seed_study_runs/ so that
+an interrupted study resumes. Each file records its configuration and the
+fingerprints of its splits: a file from another configuration is refused.
 
 CPU is enough, but slow: about 15 to 25 minutes per run with 200 training
 reviews and 50 to 75 minutes with 1,000 (max_length 128, 3 epochs).
@@ -45,7 +50,9 @@ from transformers import (
 
 from allocine_evaluation import (
     classification_metrics,
+    load_compatible_run,
     paired_bootstrap_difference,
+    rows_fingerprint,
     save_seed_study_figure,
 )
 
@@ -58,6 +65,10 @@ DATASET_REVISION = "a4654f4896408912913a62ace89614879a549287"
 MODEL_NAME = "almanach/camembert-base"
 MODEL_REVISION = "a75967561c78f2aa81cc41045378d3b4ee25af9e"
 SPLIT_SEED = 42
+LEARNING_RATE = 2e-5
+TRAIN_BATCH_SIZE = 4
+# Published study: fewer seeds with 1,000 reviews, as each run is slow on CPU.
+PUBLISHED_PLAN = {200: [42, 43, 44, 45, 46], 1000: [42, 43, 44]}
 
 
 def with_row_index(split):
@@ -94,9 +105,9 @@ def run_camembert(train, validation, test, *, seed, epochs, max_length, work_dir
     args = TrainingArguments(
         output_dir=str(work_dir),
         num_train_epochs=epochs,
-        per_device_train_batch_size=4,
+        per_device_train_batch_size=TRAIN_BATCH_SIZE,
         per_device_eval_batch_size=16,
-        learning_rate=2e-5,
+        learning_rate=LEARNING_RATE,
         eval_strategy="no",
         save_strategy="no",
         logging_strategy="no",
@@ -131,6 +142,7 @@ def summarise(runs: list[dict]) -> dict:
                 round(float(camembert.std(ddof=1)), 4) if len(selected) > 1 else None
             ),
             "difference_mean": round(float(differences.mean()), 4),
+            "difference_std": round(float(differences.std(ddof=1)), 4) if len(selected) > 1 else None,
             "difference_min": round(float(differences.min()), 4),
             "difference_max": round(float(differences.max()), 4),
             "runs_with_ci_above_zero": int(
@@ -142,8 +154,9 @@ def summarise(runs: list[dict]) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--train-sizes", type=int, nargs="+", default=[200, 1000])
-    parser.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44, 45, 46])
+    parser.add_argument("--train-sizes", type=int, nargs="+",
+                        help="with --seeds: run this grid instead of the published plan")
+    parser.add_argument("--seeds", type=int, nargs="+")
     parser.add_argument("--max-validation", type=int, default=100)
     parser.add_argument("--max-test", type=int, default=1000)
     parser.add_argument("--epochs", type=int, default=3)
@@ -154,6 +167,9 @@ def main():
                         default=ROOT / "reports" / "figures" / "allocine_seed_study.png")
     parser.add_argument("--work-dir", type=Path, default=Path("resultats_allocine_seed_study"))
     args = parser.parse_args()
+    if (args.train_sizes is None) != (args.seeds is None):
+        parser.error("--train-sizes and --seeds go together")
+    plan = PUBLISHED_PLAN if args.seeds is None else {s: args.seeds for s in args.train_sizes}
 
     dataset = load_dataset(DATASET_NAME, revision=DATASET_REVISION)
     validation = fixed_sample(dataset["validation"], args.max_validation, SPLIT_SEED)
@@ -161,14 +177,30 @@ def main():
     test_labels = np.asarray(test["label"])
     args.runs_dir.mkdir(parents=True, exist_ok=True)
 
-    for size in args.train_sizes:
-        for seed in args.seeds:
+    common_identity = {
+        "dataset": f"{DATASET_NAME}@{DATASET_REVISION}",
+        "model": f"{MODEL_NAME}@{MODEL_REVISION}",
+        "epochs": args.epochs,
+        "max_length": args.max_length,
+        "learning_rate": LEARNING_RATE,
+        "train_batch_size": TRAIN_BATCH_SIZE,
+        "validation_rows_sha256": rows_fingerprint(validation["row"]),
+        "test_rows_sha256": rows_fingerprint(test["row"]),
+    }
+
+    runs = []  # only the sizes and seeds of the plan, never the rest of the folder
+    for size, seeds in plan.items():
+        for seed in seeds:
             run_path = args.runs_dir / f"train{size}_seed{seed}.json"
-            if run_path.exists():
+            train = fixed_sample(dataset["train"], size, seed)
+            identity = {**common_identity, "train_size": size, "seed": seed,
+                        "train_rows_sha256": rows_fingerprint(train["row"])}
+            run = load_compatible_run(run_path, identity)
+            if run is not None:
                 print(f"train={size} seed={seed}: already done")
+                runs.append(run)
                 continue
             started = time.time()
-            train = fixed_sample(dataset["train"], size, seed)
             bow_predictions = run_bow(train, test, seed)
             camembert_predictions, validation_accuracy = run_camembert(
                 train, validation, test,
@@ -178,6 +210,7 @@ def main():
             run = {
                 "train_size": size,
                 "seed": seed,
+                "identity": identity,
                 "train_rows": [int(row) for row in train["row"]],
                 "bow_accuracy": round(float((bow_predictions == test_labels).mean()), 4),
                 "camembert_accuracy": round(
@@ -202,6 +235,7 @@ def main():
                 "seconds": round(time.time() - started, 1),
             }
             run_path.write_text(json.dumps(run), encoding="utf-8")
+            runs.append(run)
             print(
                 f"train={size} seed={seed}: BoW {run['bow_accuracy']:.3f} · "
                 f"CamemBERT {run['camembert_accuracy']:.3f} · "
@@ -211,10 +245,6 @@ def main():
                 flush=True,
             )
 
-    runs = [
-        json.loads(path.read_text(encoding="utf-8"))
-        for path in sorted(args.runs_dir.glob("train*_seed*.json"))
-    ]
     report = {
         "configuration": {
             "dataset": DATASET_NAME,
@@ -226,8 +256,8 @@ def main():
             "test_size": len(test),
             "epochs": args.epochs,
             "max_length": args.max_length,
-            "learning_rate": 2e-5,
-            "train_batch_size": 4,
+            "learning_rate": LEARNING_RATE,
+            "train_batch_size": TRAIN_BATCH_SIZE,
             "seed_changes": "training sample and training randomness",
         },
         "environment": {

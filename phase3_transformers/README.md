@@ -24,7 +24,7 @@ python phase3_transformers/exercices/01_multi_head_attention_numpy.py
 python phase3_transformers/src/02_fine_tuning_camembert.py
 python phase3_transformers/src/02_fine_tuning_camembert.py --epochs 20 --metrics-output reports/camembert_metrics.json --save-confusion-matrix reports/figures/camembert_confusion_matrix.png
 python phase3_transformers/exercices/02_comparer_bow_camembert_allocine.py --max-train 200 --max-validation 100 --max-test 200 --epochs 3 --metrics-output reports/allocine_model_comparison.json --save-figure reports/figures/allocine_model_comparison.png
-python phase3_transformers/exercices/03_allocine_seed_study.py --train-sizes 200 1000 --seeds 42 43 44
+python phase3_transformers/exercices/03_allocine_seed_study.py
 ```
 
 ## Key takeaways
@@ -50,3 +50,14 @@ modest.
 seeds and two training sizes on 1,000 fixed test reviews. The gain of
 CamemBERT averages `+0.181` with 200 training reviews (5 seeds) and `+0.092`
 with 1,000 (3 seeds); every run's paired bootstrap interval is above zero.
+That interval covers the choice of the test reviews only; a seed changes both
+the training sample and the training randomness, so their effects are mixed.
+
+Without arguments, the script runs the published plan and reuses the finished
+runs of `reports/allocine_seed_study_runs/`. Each run file records its
+configuration and the fingerprints of its splits; a file from another
+configuration stops the script. For another grid, give `--train-sizes` and
+`--seeds` together, with another `--runs-dir`, `--output` and `--save-figure`
+to keep the published files. The configuration of the 8 published runs was
+added afterwards (`identity_note`): their rows and BoW predictions were
+recomputed and match, but CamemBERT was not trained again.

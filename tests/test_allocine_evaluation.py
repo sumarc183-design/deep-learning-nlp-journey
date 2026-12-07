@@ -1,4 +1,7 @@
+import json
 from pathlib import Path
+
+import pytest
 
 
 def sample_results():
@@ -63,3 +66,23 @@ def test_paired_bootstrap_difference_counts_discordant_pairs(load_script):
     assert result["only_a_correct"] == 1
     assert result["only_b_correct"] == 3
     assert result["ci95_low"] <= 0.25 <= result["ci95_high"]
+
+
+def test_stored_run_is_reused_only_with_the_same_configuration(load_script, tmp_path):
+    module = load_script("phase3_transformers/exercices/allocine_evaluation.py")
+    identity = {"epochs": 3, "train_rows_sha256": module.rows_fingerprint([4, 2])}
+    path = tmp_path / "train2_seed1.json"
+    assert module.load_compatible_run(path, identity) is None
+
+    path.write_text(json.dumps({"identity": identity, "train_rows": [4, 2]}), encoding="utf-8")
+    assert module.load_compatible_run(path, identity)["train_rows"] == [4, 2]
+    with pytest.raises(ValueError, match="epochs"):
+        module.load_compatible_run(path, {**identity, "epochs": 5})
+
+    path.write_text(json.dumps({"identity": identity, "train_rows": [2, 4]}), encoding="utf-8")
+    with pytest.raises(ValueError, match="train_rows"):
+        module.load_compatible_run(path, identity)
+
+    path.write_text(json.dumps({"train_rows": [4, 2]}), encoding="utf-8")  # no identity recorded
+    with pytest.raises(ValueError, match="another configuration"):
+        module.load_compatible_run(path, identity)

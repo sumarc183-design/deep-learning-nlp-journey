@@ -1,5 +1,7 @@
 """Metrics and reporting for the Allocine classification-pipeline comparison."""
 
+import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
@@ -174,3 +176,31 @@ def save_seed_study_figure(report: dict, output_path: Path) -> None:
              f"{report['configuration']['test_size']} test reviews", color="#4B5563", fontsize=10)
     fig.savefig(output_path, dpi=160, bbox_inches="tight", facecolor="white")
     plt.close(fig)
+
+
+def rows_fingerprint(rows) -> str:
+    """SHA-256 of an ordered list of dataset row indices."""
+    return hashlib.sha256(json.dumps([int(row) for row in rows]).encode()).hexdigest()
+
+
+def load_compatible_run(path, identity: dict) -> dict | None:
+    """Finished run stored at `path`, or None if there is none.
+
+    Raises ValueError when the file was produced by another configuration or
+    other data splits: reusing it would mix two experiments in one summary.
+    """
+    if not path.exists():
+        return None
+    run = json.loads(path.read_text(encoding="utf-8"))
+    stored = run.get("identity", {})
+    different = sorted(
+        key for key in identity.keys() | stored.keys() if identity.get(key) != stored.get(key)
+    )
+    if not different and rows_fingerprint(run["train_rows"]) != identity["train_rows_sha256"]:
+        different = ["train_rows"]
+    if different:
+        raise ValueError(
+            f"{path.name} comes from another configuration ({', '.join(different)}): "
+            "use another --runs-dir, or remove the file to run it again"
+        )
+    return run

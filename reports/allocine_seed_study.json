@@ -2133,6 +2133,7 @@
       "camembert_accuracy_mean": 0.9032,
       "camembert_accuracy_std": 0.0079,
       "difference_mean": 0.181,
+      "difference_std": 0.0264,
       "difference_min": 0.154,
       "difference_max": 0.216,
       "runs_with_ci_above_zero": 5
@@ -2144,6 +2145,7 @@
       "camembert_accuracy_mean": 0.928,
       "camembert_accuracy_std": 0.0046,
       "difference_mean": 0.092,
+      "difference_std": 0.0114,
       "difference_min": 0.079,
       "difference_max": 0.1,
       "runs_with_ci_above_zero": 3
@@ -2151,164 +2153,22 @@
   },
   "runs": [
     {
-      "train_size": 1000,
-      "seed": 42,
-      "bow_accuracy": 0.835,
-      "camembert_accuracy": 0.932,
-      "camembert_validation_accuracy": 0.93,
-      "bow_metrics_test": {
-        "accuracy": 0.835,
-        "precision_macro": 0.8351131900622215,
-        "recall_macro": 0.8344785059901338,
-        "f1_macro": 0.834694349852878,
-        "confusion_matrix": [
-          [
-            439,
-            77
-          ],
-          [
-            88,
-            396
-          ]
-        ]
-      },
-      "camembert_metrics_test": {
-        "accuracy": 0.932,
-        "precision_macro": 0.9331373460004165,
-        "recall_macro": 0.9330194118777628,
-        "f1_macro": 0.9319997279989121,
-        "confusion_matrix": [
-          [
-            465,
-            51
-          ],
-          [
-            17,
-            467
-          ]
-        ]
-      },
-      "paired_bootstrap": {
-        "difference": 0.097,
-        "ci95_low": 0.07,
-        "ci95_high": 0.123,
-        "only_a_correct": 42,
-        "only_b_correct": 139,
-        "n_resamples": 2000
-      },
-      "first_200_test": {
-        "bow_accuracy": 0.825,
-        "camembert_accuracy": 0.905
-      },
-      "seconds": 174698.8
-    },
-    {
-      "train_size": 1000,
-      "seed": 43,
-      "bow_accuracy": 0.823,
-      "camembert_accuracy": 0.923,
-      "camembert_validation_accuracy": 0.93,
-      "bow_metrics_test": {
-        "accuracy": 0.823,
-        "precision_macro": 0.8228722872287229,
-        "recall_macro": 0.823170927029278,
-        "f1_macro": 0.8229219085616757,
-        "confusion_matrix": [
-          [
-            422,
-            94
-          ],
-          [
-            83,
-            401
-          ]
-        ]
-      },
-      "camembert_metrics_test": {
-        "accuracy": 0.923,
-        "precision_macro": 0.9240341835161446,
-        "recall_macro": 0.9239781536293165,
-        "f1_macro": 0.9229999229999231,
-        "confusion_matrix": [
-          [
-            461,
-            55
-          ],
-          [
-            22,
-            462
-          ]
-        ]
-      },
-      "paired_bootstrap": {
-        "difference": 0.1,
-        "ci95_low": 0.072,
-        "ci95_high": 0.127,
-        "only_a_correct": 47,
-        "only_b_correct": 147,
-        "n_resamples": 2000
-      },
-      "first_200_test": {
-        "bow_accuracy": 0.845,
-        "camembert_accuracy": 0.9
-      },
-      "seconds": 4540.7
-    },
-    {
-      "train_size": 1000,
-      "seed": 44,
-      "bow_accuracy": 0.85,
-      "camembert_accuracy": 0.929,
-      "camembert_validation_accuracy": 0.93,
-      "bow_metrics_test": {
-        "accuracy": 0.85,
-        "precision_macro": 0.8506658517756047,
-        "recall_macro": 0.8492055865205971,
-        "f1_macro": 0.8495933002839678,
-        "confusion_matrix": [
-          [
-            451,
-            65
-          ],
-          [
-            85,
-            399
-          ]
-        ]
-      },
-      "camembert_metrics_test": {
-        "accuracy": 0.929,
-        "precision_macro": 0.929866880192173,
-        "recall_macro": 0.9299202383240439,
-        "f1_macro": 0.928999928999929,
-        "confusion_matrix": [
-          [
-            465,
-            51
-          ],
-          [
-            20,
-            464
-          ]
-        ]
-      },
-      "paired_bootstrap": {
-        "difference": 0.079,
-        "ci95_low": 0.055,
-        "ci95_high": 0.106,
-        "only_a_correct": 48,
-        "only_b_correct": 127,
-        "n_resamples": 2000
-      },
-      "first_200_test": {
-        "bow_accuracy": 0.86,
-        "camembert_accuracy": 0.9
-      },
-      "seconds": 2818.2
-    },
-    {
       "train_size": 200,
       "seed": 42,
+      "identity": {
+        "dataset": "tblard/allocine@a4654f4896408912913a62ace89614879a549287",
+        "model": "almanach/camembert-base@a75967561c78f2aa81cc41045378d3b4ee25af9e",
+        "epochs": 3,
+        "max_length": 128,
+        "learning_rate": 2e-05,
+        "train_batch_size": 4,
+        "validation_rows_sha256": "cf52ddf198e1835955f0ebd99ac125b3753c87bf885b22beedbe97d27b5bf3af",
+        "test_rows_sha256": "9076d5af0993818026837a034e23122aadab0a2cd04b44f1e8adfec220159903",
+        "train_size": 200,
+        "seed": 42,
+        "train_rows_sha256": "4c7a5a6d4943111bf6919eaf67be502d6cf54b17cf90ba0e16381279cea4316b"
+      },
+      "identity_note": "Added on 2026-12-07 from the configuration of the published report. Rows and BoW predictions were recomputed and match; the CamemBERT settings were not re-verified by training again.",
       "bow_accuracy": 0.756,
       "camembert_accuracy": 0.91,
       "camembert_validation_accuracy": 0.92,
@@ -2361,6 +2221,20 @@
     {
       "train_size": 200,
       "seed": 43,
+      "identity": {
+        "dataset": "tblard/allocine@a4654f4896408912913a62ace89614879a549287",
+        "model": "almanach/camembert-base@a75967561c78f2aa81cc41045378d3b4ee25af9e",
+        "epochs": 3,
+        "max_length": 128,
+        "learning_rate": 2e-05,
+        "train_batch_size": 4,
+        "validation_rows_sha256": "cf52ddf198e1835955f0ebd99ac125b3753c87bf885b22beedbe97d27b5bf3af",
+        "test_rows_sha256": "9076d5af0993818026837a034e23122aadab0a2cd04b44f1e8adfec220159903",
+        "train_size": 200,
+        "seed": 43,
+        "train_rows_sha256": "13383ac50d0fc5e3fc29fba6c4c80e7ae55c2954e37dbf082c87cd30afda45c9"
+      },
+      "identity_note": "Added on 2026-12-07 from the configuration of the published report. Rows and BoW predictions were recomputed and match; the CamemBERT settings were not re-verified by training again.",
       "bow_accuracy": 0.675,
       "camembert_accuracy": 0.891,
       "camembert_validation_accuracy": 0.93,
@@ -2413,6 +2287,20 @@
     {
       "train_size": 200,
       "seed": 44,
+      "identity": {
+        "dataset": "tblard/allocine@a4654f4896408912913a62ace89614879a549287",
+        "model": "almanach/camembert-base@a75967561c78f2aa81cc41045378d3b4ee25af9e",
+        "epochs": 3,
+        "max_length": 128,
+        "learning_rate": 2e-05,
+        "train_batch_size": 4,
+        "validation_rows_sha256": "cf52ddf198e1835955f0ebd99ac125b3753c87bf885b22beedbe97d27b5bf3af",
+        "test_rows_sha256": "9076d5af0993818026837a034e23122aadab0a2cd04b44f1e8adfec220159903",
+        "train_size": 200,
+        "seed": 44,
+        "train_rows_sha256": "c149ad2fb4d7893dd839d548cbf293420a180b1eff33fc7970e8aa060d91c10c"
+      },
+      "identity_note": "Added on 2026-12-07 from the configuration of the published report. Rows and BoW predictions were recomputed and match; the CamemBERT settings were not re-verified by training again.",
       "bow_accuracy": 0.709,
       "camembert_accuracy": 0.9,
       "camembert_validation_accuracy": 0.89,
@@ -2465,6 +2353,20 @@
     {
       "train_size": 200,
       "seed": 45,
+      "identity": {
+        "dataset": "tblard/allocine@a4654f4896408912913a62ace89614879a549287",
+        "model": "almanach/camembert-base@a75967561c78f2aa81cc41045378d3b4ee25af9e",
+        "epochs": 3,
+        "max_length": 128,
+        "learning_rate": 2e-05,
+        "train_batch_size": 4,
+        "validation_rows_sha256": "cf52ddf198e1835955f0ebd99ac125b3753c87bf885b22beedbe97d27b5bf3af",
+        "test_rows_sha256": "9076d5af0993818026837a034e23122aadab0a2cd04b44f1e8adfec220159903",
+        "train_size": 200,
+        "seed": 45,
+        "train_rows_sha256": "596c9678bffe283b206318f684f71746a0403ad6fef5f6ffaeae4a0ee45c7a84"
+      },
+      "identity_note": "Added on 2026-12-07 from the configuration of the published report. Rows and BoW predictions were recomputed and match; the CamemBERT settings were not re-verified by training again.",
       "bow_accuracy": 0.751,
       "camembert_accuracy": 0.906,
       "camembert_validation_accuracy": 0.93,
@@ -2517,6 +2419,20 @@
     {
       "train_size": 200,
       "seed": 46,
+      "identity": {
+        "dataset": "tblard/allocine@a4654f4896408912913a62ace89614879a549287",
+        "model": "almanach/camembert-base@a75967561c78f2aa81cc41045378d3b4ee25af9e",
+        "epochs": 3,
+        "max_length": 128,
+        "learning_rate": 2e-05,
+        "train_batch_size": 4,
+        "validation_rows_sha256": "cf52ddf198e1835955f0ebd99ac125b3753c87bf885b22beedbe97d27b5bf3af",
+        "test_rows_sha256": "9076d5af0993818026837a034e23122aadab0a2cd04b44f1e8adfec220159903",
+        "train_size": 200,
+        "seed": 46,
+        "train_rows_sha256": "f39841cea396e67d29399a1323c68468cb7c21f8aedaa00c41e90512173e1d33"
+      },
+      "identity_note": "Added on 2026-12-07 from the configuration of the published report. Rows and BoW predictions were recomputed and match; the CamemBERT settings were not re-verified by training again.",
       "bow_accuracy": 0.72,
       "camembert_accuracy": 0.909,
       "camembert_validation_accuracy": 0.94,
@@ -2565,6 +2481,204 @@
         "camembert_accuracy": 0.875
       },
       "seconds": 1420.2
+    },
+    {
+      "train_size": 1000,
+      "seed": 42,
+      "identity": {
+        "dataset": "tblard/allocine@a4654f4896408912913a62ace89614879a549287",
+        "model": "almanach/camembert-base@a75967561c78f2aa81cc41045378d3b4ee25af9e",
+        "epochs": 3,
+        "max_length": 128,
+        "learning_rate": 2e-05,
+        "train_batch_size": 4,
+        "validation_rows_sha256": "cf52ddf198e1835955f0ebd99ac125b3753c87bf885b22beedbe97d27b5bf3af",
+        "test_rows_sha256": "9076d5af0993818026837a034e23122aadab0a2cd04b44f1e8adfec220159903",
+        "train_size": 1000,
+        "seed": 42,
+        "train_rows_sha256": "c483154717767f291f8bbd14b27ad126689fcd30d23d8864d1e457f90a4d423d"
+      },
+      "identity_note": "Added on 2026-12-07 from the configuration of the published report. Rows and BoW predictions were recomputed and match; the CamemBERT settings were not re-verified by training again.",
+      "bow_accuracy": 0.835,
+      "camembert_accuracy": 0.932,
+      "camembert_validation_accuracy": 0.93,
+      "bow_metrics_test": {
+        "accuracy": 0.835,
+        "precision_macro": 0.8351131900622215,
+        "recall_macro": 0.8344785059901338,
+        "f1_macro": 0.834694349852878,
+        "confusion_matrix": [
+          [
+            439,
+            77
+          ],
+          [
+            88,
+            396
+          ]
+        ]
+      },
+      "camembert_metrics_test": {
+        "accuracy": 0.932,
+        "precision_macro": 0.9331373460004165,
+        "recall_macro": 0.9330194118777628,
+        "f1_macro": 0.9319997279989121,
+        "confusion_matrix": [
+          [
+            465,
+            51
+          ],
+          [
+            17,
+            467
+          ]
+        ]
+      },
+      "paired_bootstrap": {
+        "difference": 0.097,
+        "ci95_low": 0.07,
+        "ci95_high": 0.123,
+        "only_a_correct": 42,
+        "only_b_correct": 139,
+        "n_resamples": 2000
+      },
+      "first_200_test": {
+        "bow_accuracy": 0.825,
+        "camembert_accuracy": 0.905
+      },
+      "seconds": 174698.8
+    },
+    {
+      "train_size": 1000,
+      "seed": 43,
+      "identity": {
+        "dataset": "tblard/allocine@a4654f4896408912913a62ace89614879a549287",
+        "model": "almanach/camembert-base@a75967561c78f2aa81cc41045378d3b4ee25af9e",
+        "epochs": 3,
+        "max_length": 128,
+        "learning_rate": 2e-05,
+        "train_batch_size": 4,
+        "validation_rows_sha256": "cf52ddf198e1835955f0ebd99ac125b3753c87bf885b22beedbe97d27b5bf3af",
+        "test_rows_sha256": "9076d5af0993818026837a034e23122aadab0a2cd04b44f1e8adfec220159903",
+        "train_size": 1000,
+        "seed": 43,
+        "train_rows_sha256": "f698918e509d344c7e5a272416342b0902854abe3019e354339fc1f23ec11815"
+      },
+      "identity_note": "Added on 2026-12-07 from the configuration of the published report. Rows and BoW predictions were recomputed and match; the CamemBERT settings were not re-verified by training again.",
+      "bow_accuracy": 0.823,
+      "camembert_accuracy": 0.923,
+      "camembert_validation_accuracy": 0.93,
+      "bow_metrics_test": {
+        "accuracy": 0.823,
+        "precision_macro": 0.8228722872287229,
+        "recall_macro": 0.823170927029278,
+        "f1_macro": 0.8229219085616757,
+        "confusion_matrix": [
+          [
+            422,
+            94
+          ],
+          [
+            83,
+            401
+          ]
+        ]
+      },
+      "camembert_metrics_test": {
+        "accuracy": 0.923,
+        "precision_macro": 0.9240341835161446,
+        "recall_macro": 0.9239781536293165,
+        "f1_macro": 0.9229999229999231,
+        "confusion_matrix": [
+          [
+            461,
+            55
+          ],
+          [
+            22,
+            462
+          ]
+        ]
+      },
+      "paired_bootstrap": {
+        "difference": 0.1,
+        "ci95_low": 0.072,
+        "ci95_high": 0.127,
+        "only_a_correct": 47,
+        "only_b_correct": 147,
+        "n_resamples": 2000
+      },
+      "first_200_test": {
+        "bow_accuracy": 0.845,
+        "camembert_accuracy": 0.9
+      },
+      "seconds": 4540.7
+    },
+    {
+      "train_size": 1000,
+      "seed": 44,
+      "identity": {
+        "dataset": "tblard/allocine@a4654f4896408912913a62ace89614879a549287",
+        "model": "almanach/camembert-base@a75967561c78f2aa81cc41045378d3b4ee25af9e",
+        "epochs": 3,
+        "max_length": 128,
+        "learning_rate": 2e-05,
+        "train_batch_size": 4,
+        "validation_rows_sha256": "cf52ddf198e1835955f0ebd99ac125b3753c87bf885b22beedbe97d27b5bf3af",
+        "test_rows_sha256": "9076d5af0993818026837a034e23122aadab0a2cd04b44f1e8adfec220159903",
+        "train_size": 1000,
+        "seed": 44,
+        "train_rows_sha256": "17322282e3fa0ee7a5aaef67d934298899dc201e8fc6667a21883daf1a20b855"
+      },
+      "identity_note": "Added on 2026-12-07 from the configuration of the published report. Rows and BoW predictions were recomputed and match; the CamemBERT settings were not re-verified by training again.",
+      "bow_accuracy": 0.85,
+      "camembert_accuracy": 0.929,
+      "camembert_validation_accuracy": 0.93,
+      "bow_metrics_test": {
+        "accuracy": 0.85,
+        "precision_macro": 0.8506658517756047,
+        "recall_macro": 0.8492055865205971,
+        "f1_macro": 0.8495933002839678,
+        "confusion_matrix": [
+          [
+            451,
+            65
+          ],
+          [
+            85,
+            399
+          ]
+        ]
+      },
+      "camembert_metrics_test": {
+        "accuracy": 0.929,
+        "precision_macro": 0.929866880192173,
+        "recall_macro": 0.9299202383240439,
+        "f1_macro": 0.928999928999929,
+        "confusion_matrix": [
+          [
+            465,
+            51
+          ],
+          [
+            20,
+            464
+          ]
+        ]
+      },
+      "paired_bootstrap": {
+        "difference": 0.079,
+        "ci95_low": 0.055,
+        "ci95_high": 0.106,
+        "only_a_correct": 48,
+        "only_b_correct": 127,
+        "n_resamples": 2000
+      },
+      "first_200_test": {
+        "bow_accuracy": 0.86,
+        "camembert_accuracy": 0.9
+      },
+      "seconds": 2818.2
     }
   ],
   "predictions_and_rows": "reports/allocine_seed_study_runs/"
