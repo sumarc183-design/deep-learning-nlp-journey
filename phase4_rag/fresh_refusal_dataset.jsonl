@@ -1,0 +1,36 @@
+{"question": "Combien de portes sont cachees dans une cellule LSTM ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Quel est le cout memoire du mecanisme d'attention sur une longue phrase ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Combien d'avis d'Allocine CamemBERT classe-t-il par seconde ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Quelle metrique autre que l'accuracy compare CamemBERT et le pipeline lexical ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Combien d'iterations faut-il au reseau pour apprendre XOR ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Quelle graine aleatoire est utilisee pour la regression logistique sur Allocine ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Quel type d'index FAISS utilise le mini chatbot ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Combien de documents pertinents le chatbot place-t-il dans le prompt ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Quelle valeur de similarite cosinus separe deux mots proches de deux mots eloignes ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Quel corpus a servi a apprendre les embeddings du projet ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Quelle difference de vitesse y a-t-il entre SentencePiece et BPE ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Quel modele de generation de texte est recommande pour un RAG ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Combien d'exemples faut-il au minimum pour un fine-tuning ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Quelles couches de CamemBERT sont gelees pendant le fine-tuning ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Quel ecart entre entrainement et validation signale un sur-apprentissage ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Qui a invente la backpropagation ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Quel est le prix d'une cle API pour le chatbot de la phase 4 ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Combien de mots contient en moyenne un avis Allocine ?", "expected": "refuse", "category": "near_scope_unanswerable", "split": "fresh"}
+{"question": "Pourquoi la porte XOR est-elle plus difficile que AND et OR ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["xor"], "split": "fresh"}
+{"question": "Que calcule la backpropagation pour chaque poids du reseau ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["backpropagation"], "split": "fresh"}
+{"question": "Quel outil retrouve les documents dans le chatbot local ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["rag_local"], "split": "fresh"}
+{"question": "De combien de points CamemBERT depasse-t-il le pipeline lexical avec 200 avis ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["camembert_comparison"], "split": "fresh"}
+{"question": "Que represente un embedding ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["embeddings"], "split": "fresh"}
+{"question": "En quoi un LSTM differe-t-il d'un bag-of-words ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["lstm"], "split": "fresh"}
+{"question": "Que sont Q, K et V dans l'attention ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["attention"], "split": "fresh"}
+{"question": "Pourquoi decouper un texte en sous-mots ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["tokenization"], "split": "fresh"}
+{"question": "Pourquoi un modele peut-il etre bon a l'entrainement et mauvais sur de nouvelles donnees ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["overfitting"], "split": "fresh"}
+{"question": "Faut-il beaucoup de donnees pour adapter un modele pre-entraine ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["fine_tuning"], "split": "fresh"}
+{"question": "Un classifieur lineaire peut-il etre performant sur Allocine ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["bow_allocine"], "split": "fresh"}
+{"question": "Quel est l'interet du RAG par rapport a la seule memoire du modele ?", "expected": "accept", "category": "paraphrase", "expected_sources": ["rag"], "split": "fresh"}
+{"question": "Qu'est-ce qu'un token et qu'est-ce qu'un embedding ?", "expected": "accept", "category": "multi_source", "expected_sources": ["tokenization", "embeddings"], "split": "fresh"}
+{"question": "Que fait la backpropagation et quand parle-t-on de sur-apprentissage ?", "expected": "accept", "category": "multi_source", "expected_sources": ["backpropagation", "overfitting"], "split": "fresh"}
+{"question": "Comment fonctionnent le LSTM et le fine-tuning ?", "expected": "accept", "category": "multi_source", "expected_sources": ["lstm", "fine_tuning"], "split": "fresh"}
+{"question": "Que montre XOR dans la phase 1 et que montre la regression logistique dans la phase 2 ?", "expected": "accept", "category": "multi_source", "expected_sources": ["xor", "bow_allocine"], "split": "fresh"}
+{"question": "Que calcule l'attention et que combine le RAG ?", "expected": "accept", "category": "multi_source", "expected_sources": ["attention", "rag"], "split": "fresh"}
+{"question": "Que compare la phase 3 et qu'utilise le chatbot de la phase 4 ?", "expected": "accept", "category": "multi_source", "expected_sources": ["camembert_comparison", "rag_local"], "split": "fresh"}

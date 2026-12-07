@@ -1,13 +1,16 @@
 """Evaluates acceptance and refusal of the local RAG, without an API key.
 
-Three question sets, all in French:
+Four question sets, all in French:
 
 - eval_dataset.jsonl: 24 answerable questions (expected: accept);
 - refusal_eval_dataset.jsonl: 10 questions far from the corpus (refuse);
 - hard_refusal_dataset.jsonl: 42 harder questions, split in two halves:
   near-scope questions that the corpus cannot answer ("how many parameters
   does CamemBERT have?"), paraphrases of answerable questions, and questions
-  that need two sources.
+  that need two sources;
+- fresh_refusal_dataset.jsonl: 36 questions of the same three kinds, written
+  on 7 December 2026 from the corpus alone and frozen before the engine was
+  run on them. They are only measured: no rule may be adjusted on them.
 
 The first two sets and the calibration half of the hard set choose the
 minimum coverage of the support check. The test half is only measured.
@@ -17,7 +20,8 @@ valid questions too often.
 
 Caveat: the list of generic question words in local_rag.py was written
 while reading the missing terms of the whole hard set, test half included.
-The test figures are therefore indicative, on 21 questions.
+The test figures are therefore indicative, on 21 questions; the fresh set was
+written afterwards, by an author who knew the rules of the engine.
 """
 
 import argparse
@@ -30,6 +34,7 @@ PHASE_DIR = Path(__file__).resolve().parent
 IN_SCOPE_PATH = PHASE_DIR / "eval_dataset.jsonl"
 OUT_OF_SCOPE_PATH = PHASE_DIR / "refusal_eval_dataset.jsonl"
 HARD_PATH = PHASE_DIR / "hard_refusal_dataset.jsonl"
+FRESH_PATH = PHASE_DIR / "fresh_refusal_dataset.jsonl"
 DEFAULT_OUTPUT_PATH = PHASE_DIR.parent / "reports" / "rag_refusal_metrics.json"
 DEFAULT_THRESHOLD = 0.16
 MIN_CALIBRATION_ACCEPTANCE = 0.90
@@ -59,6 +64,7 @@ def load_questions() -> list[dict]:
         for example in load_jsonl(OUT_OF_SCOPE_PATH)
     ]
     questions += load_jsonl(HARD_PATH)
+    questions += load_jsonl(FRESH_PATH)
     return questions
 
 
@@ -149,18 +155,20 @@ def evaluate(threshold: float = DEFAULT_THRESHOLD, min_coverage: float | None = 
     hard = [item for item in details if item["category"] not in ("in_scope", "out_of_scope")]
     by_split = {
         split: rates([item for item in details if item["split"] == split])
-        for split in ("calibration", "test")
+        for split in ("calibration", "test", "fresh")
     }
     by_category = {
         f"{split}/{category}": rates([
             item for item in hard if item["split"] == split and item["category"] == category
         ])
-        for split in ("calibration", "test")
+        for split in ("calibration", "test", "fresh")
         for category in ("near_scope_unanswerable", "paraphrase", "multi_source")
     }
-    without_support_check = rates([
-        decide(example, threshold, 0.0) for example in questions if example["split"] == "test"
-    ])
+    without_support_check = {
+        split: rates([decide(example, threshold, 0.0)
+                      for example in questions if example["split"] == split])
+        for split in ("test", "fresh")
+    }
     return {
         "summary": summary,
         "environment": environment(),
@@ -171,7 +179,8 @@ def evaluate(threshold: float = DEFAULT_THRESHOLD, min_coverage: float | None = 
             ),
             "by_split": by_split,
             "by_category": by_category,
-            "test_without_support_check": without_support_check,
+            "test_without_support_check": without_support_check["test"],
+            "fresh_without_support_check": without_support_check["fresh"],
             "calibration_curve": curve,
             "caveat": (
                 "The generic question words were chosen while reading the "
@@ -255,7 +264,7 @@ def main() -> None:
           f" ({summary['in_scope_count']} questions)")
     print(f"Original set refusal         : {summary['out_of_scope_refusal_rate']:.3f}"
           f" ({summary['out_of_scope_count']} questions)")
-    for split, label in (("calibration", "Calibration (all sets)"), ("test", "Hard test half")):
+    for split, label in (("calibration", "Calibration (all sets)"), ("test", "Hard test half"), ("fresh", "Fresh set")):
         values = hard["by_split"][split]
         print(f"{label:<29}: acceptance {values['acceptance_rate']:.3f}"
               f" · refusal {values['refusal_rate']:.3f}")

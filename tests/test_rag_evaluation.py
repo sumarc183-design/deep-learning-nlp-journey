@@ -51,3 +51,16 @@ def test_hard_questions_are_split_and_measured_on_the_test_half(load_script):
     assert before["refusal_rate"] == 0.0
     assert test["refusal_rate"] >= 0.5
     assert test["acceptance_rate"] >= 0.85
+
+
+def test_fresh_questions_are_measured_but_never_used_for_calibration(load_script):
+    evaluation = load_script("phase4_rag/evaluate_refusal.py")
+    questions = evaluation.load_questions()
+    fresh = [question for question in questions if question["split"] == "fresh"]
+    others = [question for question in questions if question["split"] != "fresh"]
+
+    assert len(fresh) == 36
+    assert not {q["question"] for q in fresh} & {q["question"] for q in others}
+    assert evaluation.calibrate_min_coverage(questions, 0.16) == (
+        evaluation.calibrate_min_coverage(others, 0.16)
+    )

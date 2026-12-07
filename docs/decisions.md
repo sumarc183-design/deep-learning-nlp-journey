@@ -220,7 +220,9 @@ documents are never used.
 parameters does CamemBERT have?") scored well above the threshold and were
 answered with an unrelated passage. The coverage threshold is chosen on a
 calibration half; a held-out half measures it (6 of 12 such questions
-refused, 8 of 9 answerable questions accepted).
+refused, 8 of 9 answerable questions accepted). A fresh set of 36 questions,
+frozen before the engine ran on them, gives 11 of 18 refused and 17 of 18
+accepted; it must not be used to tune the engine.
 
 **Rejected alternative**: raise the score threshold. Several of these
 questions score higher than valid ones, so a higher threshold would refuse
@@ -241,4 +243,6 @@ seeds. The training size matters as much as the seed for this comparison.
 
 **Result**: the gain stays positive in every run, `+0.181` on average with
 200 training reviews and `+0.092` with 1,000. Only three seeds were run
-with 1,000 reviews, as each run takes about 50 to 75 minutes on CPU.
+with 1,000 reviews, as each run takes about 50 to 75 minutes on CPU. A
+finished run is reused only if its recorded configuration and splits match,
+and only the requested sizes and seeds are summarised.

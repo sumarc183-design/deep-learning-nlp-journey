@@ -87,6 +87,8 @@ pre-trained model.
 - compare several training set sizes;
 - go beyond 1,000 training reviews and three seeds on Allociné (the
   multi-seed study stops there on CPU);
+- cross training samples and training seeds: today one seed changes both, so
+  the study cannot tell which one explains the spread between runs;
 - save the fine-tuned models clearly or explain why they are not versioned.
 
 ## Phase 4 - RAG
@@ -104,8 +106,12 @@ pre-trained model.
   less fluent than a real LLM;
 - the extractive engine refuses when the best score is below `0.16` or when
   the passages cover less than 60% of the question's terms; this lexical
-  check refuses only half of the near-scope questions without an answer
-  (6 of 12 in the held-out test half);
+  check misses many near-scope questions without an answer (it refuses 6 of
+  12 in the held-out test half and 11 of 18 in the fresh set);
+- a question that needs two sources is often answered from one only (both
+  sources used in 6 of 12 such questions);
+- the citation check of the optional generation covers the form of the
+  citations, not their truth;
 - the published RAG metrics cover the extractive engine only, not the
   optional generation with Anthropic.
 

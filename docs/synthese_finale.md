@@ -14,7 +14,7 @@ finds the right source in first place on 24 annotated questions. The
 extractive engine refuses the 10 off-topic questions and accepts 22 of the
 24 known ones. On near-scope questions the corpus cannot answer, its support
 check refuses 6 of 12 in a held-out test half (0 of 12 with the score
-threshold alone).
+threshold alone) and 11 of 18 in a fresh set written afterwards.
 
 These results validate how the project works on its teaching corpus. They do
 not prove production performance or generalisation to large real-world data.
@@ -36,6 +36,7 @@ not prove production performance or generalisation to large real-world data.
 | RAG refusal | Valid acceptance | 0.917 | 22 of 24 known questions |
 | RAG refusal | Out-of-corpus refusal | 1.000 | 10 off-topic questions |
 | RAG refusal | Near-scope refusal | 0.500 | 6 of 12, held-out test half, support check |
+| RAG refusal | Near-scope refusal, fresh set | 0.611 | 11 of 18, questions never used for tuning |
 
 The Precision@3 of `0.333` is mechanical: each question has a single expected
 relevant source and the engine returns three documents. Recall@3 and MRR are
@@ -79,7 +80,8 @@ check targets questions on the project that ask for a detail the corpus does
 not contain: their score is often high (CamemBERT, Allociné), but the
 passage does not answer. The coverage threshold is chosen on a calibration
 half; the test half gives 8 of 9 answerable questions accepted and 6 of 12
-near-scope questions refused. The check is lexical and remains partial.
+near-scope questions refused, and the fresh set 17 of 18 and 11 of 18. The
+check is lexical and remains partial.
 
 **CamemBERT**: the pre-trained model gets a new binary classification head.
 Fine-tuning uses a fixed seed, a low learning rate and 20 epochs on 20
@@ -105,12 +107,13 @@ seeds), each with a 95% paired bootstrap interval above zero.
 - The 10 out-of-corpus questions do not represent every possible adversarial
   wording.
 - The `0.16` threshold and the 60% coverage are calibrated on small sets;
-  the support check refuses only half of the near-scope questions without an
-  answer, and its test figures are indicative (21 questions).
+  the support check still answers 7 of the 18 fresh near-scope questions it
+  should refuse, and all these sets are small.
 - Lexical retrieval stays less robust to synonyms with no word or character
   overlap than a good semantic embedding model.
 - The Allociné study stays far from the full corpus: at most 1,000 training
-  reviews, 3 to 5 seeds and 1,000 test reviews, on CPU with 3 epochs.
+  reviews, 3 to 5 seeds and 1,000 test reviews, on CPU with 3 epochs. A seed
+  changes both the training sample and the training randomness.
 - The Hugging Face trainings are slow on CPU and absent from CI to avoid heavy
   downloads.
 - Generation with an external LLM depends on an API key with credit; the main

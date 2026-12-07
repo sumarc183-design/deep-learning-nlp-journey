@@ -22,7 +22,7 @@ are in French.
 - `src/02_rag_pipeline.py`: optional generation with Anthropic, citations checked.
 - `eval_dataset.jsonl`: annotated questions and expected sources.
 - `evaluate_retrieval.py`: Precision@K, Recall@K and MRR without an API key.
-- `refusal_eval_dataset.jsonl`, `hard_refusal_dataset.jsonl`: off-topic and near-scope questions.
+- `refusal_eval_dataset.jsonl`, `hard_refusal_dataset.jsonl`, `fresh_refusal_dataset.jsonl`: off-topic and near-scope questions.
 - `evaluate_refusal.py`: acceptance and refusal, calibration and test halves.
 - `exercices/01_rag_sans_cle_api.py`: local RAG without an API key.
 - `exercices/02_embeddings_semantiques.py`: TF-IDF lexical vectors vs semantic embeddings.
@@ -73,14 +73,32 @@ the answerable calibration questions accepted).
 | Original set (24 known, 10 off-topic) | 22 / 24 | 10 / 10 |
 | Hard test half, score threshold only | 9 / 9 | 0 / 12 |
 | Hard test half, with the support check | 8 / 9 | 6 / 12 |
+| Fresh set, score threshold only | 18 / 18 | 1 / 18 |
+| Fresh set, with the support check | 17 / 18 | 11 / 18 |
 
 The support check is lexical: it catches half of the near-scope questions
 of the test half, not all of them ("which GPU trained CamemBERT?" is still
 answered with the Allociné comparison). The 6 two-source questions are all
 accepted, but the answer uses both expected sources in only 3 of them. The
 list of generic question words was written while reading the whole hard set,
-so the test figures are indicative, on 21 questions. Details per question:
-`reports/rag_refusal_metrics.json`.
+so the test figures are indicative, on 21 questions.
+
+`fresh_refusal_dataset.jsonl` answers that last point: 36 questions (18
+near-scope without an answer, 12 paraphrases, 6 that need two sources),
+written from the corpus and frozen before running the engine on them. They
+are measured only; no rule was adjusted afterwards. Their author knew how the
+engine works, so they are not questions from real users. The engine still
+answers 7 of the 18 questions it should refuse.
+
+Accepting a question is not the same as answering all of it. Completeness is
+counted separately, on the two-source questions:
+
+| Two-source questions | Accepted | Answer uses both expected sources |
+|---|---:|---:|
+| Hard set (both halves) | 6 / 6 | 3 / 6 |
+| Fresh set | 5 / 6 | 3 / 6 |
+
+Details per question: `reports/rag_refusal_metrics.json`.
 
 ## Optional generation (Anthropic)
 
@@ -88,7 +106,9 @@ so the test figures are indicative, on 21 questions. Details per question:
 the same retrieval and support check, does not call the LLM when the engine
 refuses, asks for a `[Document n]` citation after each sentence and withholds
 an answer whose citations are missing or point to a document that was not
-provided. The prompt is printed only with `--show-prompt`. The only provider
+provided. This checks the form of the citations, not their truth: a false
+sentence followed by a valid `[Document n]` passes, so the cited passage must
+be read to verify the answer. The prompt is printed only with `--show-prompt`. The only provider
 implemented is Anthropic; it needs credentials (`ANTHROPIC_API_KEY` or an
 `ant auth login` profile).
 

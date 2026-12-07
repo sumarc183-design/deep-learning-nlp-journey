@@ -53,3 +53,11 @@ def test_prompt_is_printed_only_on_request(load_script, capsys):
         "Comment un LSTM conserve-t-il l'ordre des mots ?", generate=answer, show_prompt=True
     )
     assert "Prompt sent" in capsys.readouterr().out
+
+
+def test_citation_check_covers_the_form_not_the_truth(load_script):
+    """Known limit, stated in the documentation: a false sentence with a valid
+    citation passes."""
+    pipeline = _pipeline(load_script)
+
+    assert pipeline.verifier_citations("La tour Eiffel mesure 12 metres [Document 1].", 1) == []

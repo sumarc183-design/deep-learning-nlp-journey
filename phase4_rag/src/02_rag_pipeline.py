@@ -19,7 +19,9 @@ Guarantees, in order:
     3. The answer is checked: it must cite at least one document, every
        citation must point to a document that was provided, and every
        sentence must carry a citation (or the answer must say the documents
-       do not contain the information). Otherwise it is withheld.
+       do not contain the information). Otherwise it is withheld. This checks
+       the form of the citations, not their truth: a false sentence followed
+       by a valid [Document n] passes. Read the cited passage to verify it.
     4. The prompt is printed only with --show-prompt.
 
 The prompt and the answers are in French, like the corpus.
@@ -60,7 +62,10 @@ Question : {question}"""
 
 
 def verifier_citations(answer: str, document_count: int) -> list[str]:
-    """Problems found in the citations of a generated answer (empty if none)."""
+    """Problems found in the citations of a generated answer (empty if none).
+
+    Presence and numbering only: the passages are not compared with the text.
+    """
     text = answer.strip()
     if text == NO_INFORMATION:
         return []

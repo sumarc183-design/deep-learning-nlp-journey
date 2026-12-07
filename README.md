@@ -26,7 +26,7 @@ documentation are in English.
   `+0.092` with 1,000.
 - **Local RAG**: TF-IDF + FAISS retrieval with an extractive answer, no LLM
   and no API key. It refuses the 10 off-topic questions, accepts 22 of the 24
-  known ones, and refuses half of the near-scope questions it cannot answer.
+  known ones, and refuses 11 of 18 fresh near-scope questions it cannot answer.
 - **Reproducible**: versioned metrics and figures, offline tests in CI on
   Python 3.11 to 3.13, and an online demo.
 
@@ -281,6 +281,10 @@ run, and every 95% interval stays above zero:
 
 The gain halves from 200 to 1,000 training reviews, because BoW benefits far
 more from the extra data; BoW also varies much more from one seed to another.
+The bootstrap interval covers the choice of the test reviews only. The spread
+between runs (sd of the gain: `0.026` with 200 reviews, `0.011` with 1,000)
+mixes the training sample and the training randomness, since a seed changes
+both; three to five runs only give an order of magnitude.
 
 ![CamemBERT gain over BoW across seeds and training sizes](reports/figures/allocine_seed_study.png)
 
@@ -292,7 +296,9 @@ passages cover at least 60% of the question's content terms. It refuses the
 split into calibration and test halves, it refuses 6 of the 12 near-scope
 test questions that the corpus cannot answer ("which GPU trained
 CamemBERT?"), against 0 of 12 with the score threshold alone, and accepts 8
-of 9 answerable ones. The check is lexical and partial; details in
+of 9 answerable ones. On 36 fresh questions, written before running the engine
+on them and never used for tuning, it refuses 11 of 18 near-scope questions and
+accepts 17 of 18 answerable ones. The check is lexical and partial; details in
 [phase4_rag/README.md](phase4_rag/README.md).
 
 ![RAG refusal evaluation](reports/figures/rag_refusal_metrics.png)

@@ -115,7 +115,8 @@ Key points:
   Recall@3 = 1.000 and MRR = 1.000;
 - the extractive engine refuses the 10 off-topic questions and accepts 22
   of the 24 known ones; its support check refuses 6 of 12 near-scope
-  questions without an answer in a held-out test half.
+  questions without an answer in a held-out test half and 11 of 18 in a fresh
+  set never used for tuning.
 
 ## Skills acquired
 
